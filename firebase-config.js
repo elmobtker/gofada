@@ -1,15 +1,14 @@
 // إعدادات قاعدة بيانات Firebase — دليل قفادة
-// الخطوات في README.md، وتستغرق 5 دقائق بحساب Google الخاص بك mobtker@gmail.com
-// بعد إنشاء المشروع، انسخ القيم من Firebase Console ثم الصقها هنا بدلا من كلمة ضع-هنا
+// مشروع gofada-bf0b7، أنشئ بحساب elmobtker911@gmail.com في 2026-12-10
 // هذه القيم علنية وتظهر في كود الموقع، وليست كلمة مرور، فلا ترسل كلمة مرورك أبدا
 var FIREBASE_CONFIG = {
-  apiKey: "ضع-هنا",
-  authDomain: "ضع-هنا",
-  databaseURL: "ضع-هنا",
-  projectId: "ضع-هنا",
-  storageBucket: "ضع-هنا",
-  messagingSenderId: "ضع-هنا",
-  appId: "ضع-هنا"
+  apiKey: "AIzaSyD3UcVKe_0Q56UhNVxe7ffRGOjIX756E7Y",
+  authDomain: "gofada-bf0b7.firebaseapp.com",
+  databaseURL: "https://gofada-bf0b7-default-rtdb.firebaseio.com",
+  projectId: "gofada-bf0b7",
+  storageBucket: "gofada-bf0b7.firebasestorage.app",
+  messagingSenderId: "323670110332",
+  appId: "1:323670110332:web:e873c0239f34b3fa9c99f9"
 };
 // كلمة مرور لوحة تحكم المدير — للحذف وتعديل الأخبار والصورة فقط، وليست للموافقة على النشر
 // النشر الآن فوري من المستخدمين بدون موافقة، والمدير يحذف فقط ما هو مخالف إن وجد
