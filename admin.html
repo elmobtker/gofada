@@ -96,6 +96,40 @@ input,select,textarea{background:#fffdf8;border:2px solid #ddd6c4;border-radius:
 .btn2{background:linear-gradient(135deg,#f87171,#dc2626) !important;color:#fff !important;border-color:#dc2626 !important}
 .btn-ghost{background:linear-gradient(180deg,#f1f5f9,#e2e8f0) !important;color:#334155 !important;border-color:#94a3b8 !important}
 </style>
+
+<style>
+/* تحديث هادئ ورقيق 2026-12-10: بلا فواصل، خلفيات منسقة، خطوط رقيقة، عناوين مميزة، أزرار صغيرة بأيقونات */
+body{font-family:'Tajawal','Cairo',system-ui,sans-serif !important;font-weight:400 !important;color:#5a5850 !important;background:#fbfaf7 !important;background-image:linear-gradient(180deg,#fbfaf7,#f6f4ee) !important}
+h1,h2{font-family:'ae_AlMateen','Aref Ruqaa',serif !important;font-weight:700 !important;color:#33584e !important}
+input,select,textarea{font-family:'Tajawal','Cairo',sans-serif !important;font-weight:400 !important}
+header{background:#f2f0e8 !important;color:#33584e !important;border:0 !important}
+.card,.item,.note{background:#fffdf9 !important;border:0 !important;box-shadow:0 2px 10px rgba(90,95,85,.07) !important}
+input,select,textarea{background:#fff !important;border:1px solid #e6e0d2 !important}
+button,.btn,.btn2,.btn-ghost{padding:7px 13px !important;font-size:14px !important;font-weight:600 !important;min-width:0 !important;border-radius:999px !important;border:0 !important;box-shadow:0 1px 4px rgba(60,70,60,.08) !important;display:inline-flex !important;align-items:center !important;gap:6px !important;justify-content:center !important;transform:none !important}
+.btn{background:#dcebe4 !important;color:#33584e !important}
+.btn2{background:#fbe3e0 !important;color:#8a4a42 !important}
+.btn-ghost{background:#f2f0e8 !important;color:#5a5850 !important}
+.note{background:#f4f6f1 !important}
+</style>
+
+<style>
+/* تحديث Smart و Smooth 2026-12-10: ناعم ورقيق وراق، حركات انسيابية خفيفة */
+html{scroll-behavior:smooth !important}
+*{transition:background-color .3s ease,color .3s ease,box-shadow .3s ease,transform .3s ease !important}
+body{letter-spacing:.1px !important}
+.card,.service,.cat-btn{transition:transform .3s ease,box-shadow .3s ease !important}
+.card:hover,.service:hover{transform:translateY(-2px) !important;box-shadow:0 6px 18px rgba(90,95,85,.10) !important}
+.cat-btn:hover{transform:translateY(-2px) scale(1.02) !important}
+button,.btn,.btn2,.btn-ghost,.add-btn,.icon-btn,.nav-pill a{transition:all .25s ease !important}
+button:hover,.btn:hover,.nav-pill a:hover{transform:translateY(-1px) !important}
+button:active{transform:translateY(0) scale(.98) !important}
+input,select,textarea{transition:border-color .3s ease,box-shadow .3s ease !important}
+input:focus,select:focus,textarea:focus{outline:0 !important;border-color:#a8c8bc !important;box-shadow:0 0 0 3px rgba(168,200,188,.25) !important}
+.hero-img img{transition:transform .6s ease !important}
+.hero-img:hover img{transform:scale(1.02) !important}
+.ticker-move{animation-duration:48s !important}
+h1,h2,h3{letter-spacing:.2px !important}
+</style>
 </head>
 <body>
 <header><h1 style="margin:0">لوحة تحكم المدير — دليل قفادة</h1><p style="margin:6px 0 0">للحذف وتعديل الأخبار والصورة فقط — النشر فوري من المستخدمين ولا يحتاج موافقتك</p></header>
@@ -200,7 +234,7 @@ function renderAdmin(){
     var v=snap.val()||{}; var el=document.getElementById("newsList"); el.innerHTML="";
     Object.keys(v).forEach(function(k){
       var d=document.createElement("div"); d.className="item"; d.textContent=v[k].text||v[k];
-      var b=document.createElement("button"); b.className="btn2"; b.textContent="حذف"; b.onclick=function(){db.ref("news/"+k).remove();};
+      var b=document.createElement("button"); b.className="btn2"; b.textContent="🗑️ حذف"; b.onclick=function(){db.ref("news/"+k).remove();};
       d.appendChild(b); el.appendChild(d);
     });
   });
@@ -208,7 +242,7 @@ function renderAdmin(){
     var v=snap.val()||{}; var el=document.getElementById("published"); el.innerHTML=Object.keys(v).length?"":"لا توجد خدمات منشورة بعد.";
     Object.keys(v).forEach(function(k){
       var s=v[k]; var d=document.createElement("div"); d.className="item"; d.textContent=(s.name||"")+" — "+(s.category||"")+" — "+(s.phone||"");
-      var b=document.createElement("button"); b.className="btn2"; b.textContent="حذف"; b.onclick=function(){if(confirm("حذف هذه الخدمة نهائيا؟")) db.ref("services/"+k).remove();};
+      var b=document.createElement("button"); b.className="btn2"; b.textContent="🗑️ حذف"; b.onclick=function(){if(confirm("حذف هذه الخدمة نهائيا؟")) db.ref("services/"+k).remove();};
       d.appendChild(b); el.appendChild(d);
     });
   });
@@ -216,7 +250,7 @@ function renderAdmin(){
     var v=snap.val()||{}; var el=document.getElementById("publishedAds"); el.innerHTML=Object.keys(v).length?"":"لا توجد إعلانات منشورة بعد.";
     Object.keys(v).forEach(function(k){
       var s=v[k]; var d=document.createElement("div"); d.className="item"; d.textContent=(s.title||s.description||"")+" — "+(s.phone||"");
-      var b=document.createElement("button"); b.className="btn2"; b.textContent="حذف"; b.onclick=function(){if(confirm("حذف هذا الإعلان نهائيا؟")) db.ref("ads/"+k).remove();};
+      var b=document.createElement("button"); b.className="btn2"; b.textContent="🗑️ حذف"; b.onclick=function(){if(confirm("حذف هذا الإعلان نهائيا؟")) db.ref("ads/"+k).remove();};
       d.appendChild(b); el.appendChild(d);
     });
   });
@@ -226,7 +260,7 @@ function renderAdmin(){
       var s=v[k]; var files=(s.files||[]).map(function(f){return f.name+" ("+f.size+" بايت)";}).join("، ");
       var d=document.createElement("div"); d.className="item";
       d.innerHTML="<b>"+(s.name||"")+"</b> — "+(s.method==="whatsapp"?"واتساب":"إيميل")+" — "+(s.contactInfo||"")+"<br>الموضوع: "+(s.subject||"")+"<br>"+(s.message||"")+(files?"<br>الملف المرفق: "+files:"");
-      var b=document.createElement("button"); b.className="btn2"; b.textContent="حذف"; b.onclick=function(){if(confirm("حذف هذه الرسالة نهائيا؟")) db.ref("contacts/"+k).remove();};
+      var b=document.createElement("button"); b.className="btn2"; b.textContent="🗑️ حذف"; b.onclick=function(){if(confirm("حذف هذه الرسالة نهائيا؟")) db.ref("contacts/"+k).remove();};
       d.appendChild(b); el.appendChild(d);
     });
   });
