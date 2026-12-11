@@ -521,10 +521,12 @@ body .cat-btn.on{outline-color:#7b241c !important}
 <a href="#lost">🔍 مفقودات</a>
 <a href="#jobs">💼 وظائف</a>
 <a href="#inquiry">❓ استفسارات</a>
+<a href="#tools">🧰 خدمات مفيدة</a>
 <a href="#ethics">🤝 أخلاقيات الاستخدام</a>
 <a href="#contact">📩 اتصل بنا</a>
 </nav>
 <div class="actions">
+<span id="clockChip" title="الوقت الآن" style="display:inline-flex;align-items:center;gap:6px;background:#14532d;color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #052e16">🕐 <span id="clockNow">--:--</span></span>
 <button class="icon-btn" onclick="toggleDark()" title="الوضع الليلي">🌙</button>
 <a class="icon-btn" href="admin.html" title="لوحة الإدارة" style="text-decoration:none">🛡️</a>
 <a class="add-btn" href="#" onclick="openModal('serviceModal');return false">+ أضف للدليل</a>
@@ -635,6 +637,77 @@ body .cat-btn.on{outline-color:#7b241c !important}
 <div class="prayer" id="prayer"><div>جاري تحميل المواقيت...</div></div>
 </div>
 
+
+
+<div class="card" id="tools">
+<h2>🧰 خدمات مفيدة لأهل قفادة</h2>
+<p>أدوات يومية سريعة في مكان واحد: الوقت الآن، وآلة حاسبة، وأسعار العملات والذهب اليوم، والطقس، والتاريخ الهجري، وحاسبة الزكاة والعمر.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+
+<div class="note" style="text-align:center">
+<h3>🕐 الوقت الآن</h3>
+<div id="bigClock" style="font-size:40px;font-weight:900;color:#14532d;line-height:1.3">--:--:--</div>
+<div id="clockDate"></div>
+<div id="hijriDate"></div>
+</div>
+
+<div class="note">
+<h3>🧮 آلة حاسبة</h3>
+<input id="calcDisplay" readonly style="text-align:left;font-size:22px;font-weight:800" placeholder="0">
+<div id="calcKeys" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px"></div>
+</div>
+
+<div class="note">
+<h3>💱 أسعار العملات اليوم</h3>
+<div id="currencyBox">جاري تحميل الأسعار...</div>
+<small>السعر بالجنيه المصري تقريبا، ويتحدث تلقائيا من مصدر عالمي، وقد يختلف قليلا عن سعر البنك أو الصرافة.</small>
+</div>
+
+<div class="note">
+<h3>🪙 سعر الذهب اليوم</h3>
+<div id="goldBox">جاري تحميل سعر الذهب...</div>
+<small>سعر تقريبي محسوب من السعر العالمي وسعر الدولار، بدون مصنعية، وقد يختلف عن محلات الصاغة.</small>
+</div>
+
+<div class="note">
+<h3>🌤️ طقس مغاغة اليوم</h3>
+<div id="weatherBox">جاري تحميل الطقس...</div>
+</div>
+
+<div class="note">
+<h3>💰 حاسبة الزكاة</h3>
+<label>المبلغ الذي حال عليه الحول بالجنيه</label>
+<input id="zakatAmount" type="number" min="0" placeholder="مثال: 100000">
+<button class="btn" onclick="calcZakat()">احسب الزكاة 2.5%</button>
+<div id="zakatResult" style="font-weight:800;margin-top:8px"></div>
+</div>
+
+<div class="note">
+<h3>🎂 حاسبة العمر</h3>
+<label>تاريخ الميلاد</label>
+<input id="birthDate" type="date">
+<button class="btn" onclick="calcAge()">احسب العمر</button>
+<div id="ageResult" style="font-weight:800;margin-top:8px"></div>
+</div>
+
+<div class="note">
+<h3>📏 محول وحدات سريع</h3>
+<label>القيمة</label>
+<input id="unitValue" type="number" placeholder="مثال: 100">
+<label>التحويل</label>
+<select id="unitType">
+<option value="feddan">فدان إلى متر مربع وقيراط</option>
+<option value="qirat">قيراط إلى متر مربع</option>
+<option value="kg">كيلوجرام إلى جرام</option>
+<option value="km">كيلومتر إلى متر</option>
+<option value="temp">درجة مئوية إلى فهرنهايت</option>
+</select>
+<button class="btn" onclick="convertUnit()">حوّل</button>
+<div id="unitResult" style="font-weight:800;margin-top:8px"></div>
+</div>
+
+</div>
+</div>
 
 <div class="card" id="ethics">
 <h2>🤝 أخلاقيات الاستخدام</h2>
@@ -963,11 +1036,12 @@ if(dbReady){
   services=JSON.parse(localStorage.getItem("gofada_demo_services")||"[]");
   ads=JSON.parse(localStorage.getItem("gofada_demo_ads")||"[]");
 }
+function fmt12(s){var m=String(s).match(/(\d{1,2}):(\d{2})/); if(!m)return s; var h=parseInt(m[1],10); var ap=h<12?"صباحا":"مساء"; h=h%12; if(h===0)h=12; return h+":"+m[2]+" "+ap;}
 fetch("https://api.aladhan.com/v1/timingsByCity?city=Minya&country=Egypt&method=5").then(function(r){return r.json();}).then(function(j){
   var t=j.data.timings; var el=document.getElementById("prayer");
   var names={Fajr:"الفجر",Sunrise:"الشروق",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
   el.innerHTML="";
-  Object.keys(names).forEach(function(k){var d=document.createElement("div"); d.innerHTML="<span>"+names[k]+"</span><b>"+t[k]+"</b>"; el.appendChild(d);});
+  Object.keys(names).forEach(function(k){var d=document.createElement("div"); d.innerHTML="<span>"+names[k]+"</span><b>"+fmt12(t[k])+"</b>"; el.appendChild(d);});
 }).catch(function(){document.getElementById("prayer").innerHTML="<div>تعذر تحميل المواقيت الآن</div>";});
 
 var ADMIN_EMAIL="mobtker@gmail.com";
@@ -1023,6 +1097,96 @@ var init=getParams();
 if(init.q) document.getElementById("q").value=init.q;
 if(init.cat) activeCat=init.cat;
 fillCats(); fillTicker(); render();
+</script>
+
+<script>
+(function(){
+function pad(n){return (n<10?"0":"")+n;}
+function tickClock(){
+  var d=new Date(), h=d.getHours(), ap=h<12?"صباحا":"مساء", h12=h%12; if(h12===0)h12=12;
+  var txt=h12+":"+pad(d.getMinutes())+" "+ap;
+  var c=document.getElementById("clockNow"); if(c)c.textContent=txt;
+  var b=document.getElementById("bigClock"); if(b)b.textContent=h12+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())+" "+ap;
+  var cd=document.getElementById("clockDate");
+  if(cd)cd.textContent=d.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  var hd=document.getElementById("hijriDate");
+  if(hd){try{hd.textContent="الموافق هجريا: "+new Intl.DateTimeFormat("ar-EG-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(d);}catch(e){hd.textContent="";}}
+}
+tickClock(); setInterval(tickClock,1000);
+
+var disp=document.getElementById("calcDisplay"), keys=document.getElementById("calcKeys");
+["7","8","9","÷","4","5","6","×","1","2","3","-","0",".","=","+","C","⌫","%","00"].forEach(function(k){
+  var btn=document.createElement("button"); btn.type="button"; btn.textContent=k; btn.style.padding="10px 0"; btn.style.fontSize="17px";
+  btn.onclick=function(){
+    if(k==="C"){disp.value="";}
+    else if(k==="⌫"){disp.value=disp.value.slice(0,-1);}
+    else if(k==="="){
+      var expr=disp.value.replace(/×/g,"*").replace(/÷/g,"/").replace(/%/g,"/100");
+      if(!/^[0-9+\-*/.() ]+$/.test(expr)){disp.value="خطأ";return;}
+      try{var v=Function("return ("+expr+")")(); disp.value=(Math.round(v*1000000)/1000000);}catch(e){disp.value="خطأ";}
+    }
+    else{disp.value+=k;}
+  };
+  keys.appendChild(btn);
+});
+
+window.calcZakat=function(){
+  var v=parseFloat(document.getElementById("zakatAmount").value);
+  document.getElementById("zakatResult").textContent=isNaN(v)||v<0?"اكتب المبلغ أولا":"زكاة مالك = "+(v*0.025).toLocaleString("ar-EG",{maximumFractionDigits:2})+" جنيه";
+};
+window.calcAge=function(){
+  var v=document.getElementById("birthDate").value, out=document.getElementById("ageResult");
+  if(!v){out.textContent="اختر تاريخ الميلاد أولا";return;}
+  var b=new Date(v), n=new Date(), y=n.getFullYear()-b.getFullYear(), m=n.getMonth()-b.getMonth(), d=n.getDate()-b.getDate();
+  if(d<0){m--; d+=new Date(n.getFullYear(),n.getMonth(),0).getDate();}
+  if(m<0){y--; m+=12;}
+  out.textContent=y<0?"تاريخ الميلاد في المستقبل":"عمرك "+y+" سنة و"+m+" شهر و"+d+" يوم";
+};
+window.convertUnit=function(){
+  var v=parseFloat(document.getElementById("unitValue").value), type=document.getElementById("unitType").value, out=document.getElementById("unitResult");
+  if(isNaN(v)){out.textContent="اكتب القيمة أولا";return;}
+  var r="";
+  if(type==="feddan")r=v+" فدان = "+(v*4200.83).toLocaleString("ar-EG",{maximumFractionDigits:1})+" متر مربع = "+(v*24)+" قيراط";
+  else if(type==="qirat")r=v+" قيراط = "+(v*175.03).toLocaleString("ar-EG",{maximumFractionDigits:1})+" متر مربع";
+  else if(type==="kg")r=v+" كيلوجرام = "+(v*1000).toLocaleString("ar-EG")+" جرام";
+  else if(type==="km")r=v+" كيلومتر = "+(v*1000).toLocaleString("ar-EG")+" متر";
+  else if(type==="temp")r=v+" درجة مئوية = "+(v*9/5+32).toFixed(1)+" فهرنهايت";
+  out.textContent=r;
+};
+
+var usdEgp=null, goldUsdOz=null;
+function renderGold(){
+  var box=document.getElementById("goldBox"); if(!box)return;
+  if(!usdEgp||!goldUsdOz)return;
+  var gram24=goldUsdOz/31.1035*usdEgp;
+  function f(n){return n.toLocaleString("ar-EG",{maximumFractionDigits:0});}
+  box.innerHTML="جرام عيار 24: <b>"+f(gram24)+" جنيه</b><br>جرام عيار 21: <b>"+f(gram24*21/24)+" جنيه</b><br>جرام عيار 18: <b>"+f(gram24*18/24)+" جنيه</b><br>الجنيه الذهب 8 جرام عيار 21: <b>"+f(gram24*21/24*8)+" جنيه</b>";
+}
+fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json();}).then(function(j){
+  var rates=j.rates||{}; usdEgp=rates.EGP;
+  var names={USD:"الدولار الأمريكي",EUR:"اليورو",GBP:"الجنيه الإسترليني",SAR:"الريال السعودي",KWD:"الدينار الكويتي",AED:"الدرهم الإماراتي",QAR:"الريال القطري"};
+  var html="";
+  Object.keys(names).forEach(function(code){
+    if(!rates[code]||!usdEgp)return;
+    var price=code==="USD"?usdEgp:usdEgp/rates[code];
+    html+=names[code]+": <b>"+price.toLocaleString("ar-EG",{maximumFractionDigits:2})+" جنيه</b><br>";
+  });
+  document.getElementById("currencyBox").innerHTML=html||"تعذر تحميل الأسعار الآن";
+  renderGold();
+}).catch(function(){document.getElementById("currencyBox").textContent="تعذر تحميل أسعار العملات الآن، حاول لاحقا";});
+
+fetch("https://api.gold-api.com/price/XAU").then(function(r){return r.json();}).then(function(j){
+  goldUsdOz=j.price; renderGold();
+  setTimeout(function(){if(!usdEgp)document.getElementById("goldBox").textContent="تعذر حساب سعر الذهب بالجنيه الآن";},4000);
+}).catch(function(){document.getElementById("goldBox").textContent="تعذر تحميل سعر الذهب الآن، حاول لاحقا";});
+
+fetch("https://api.open-meteo.com/v1/forecast?latitude=28.65&longitude=30.83&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Africa%2FCairo")
+.then(function(r){return r.json();}).then(function(j){
+  var c=j.current||{}, d=j.daily||{};
+  var codes={0:"صافي ☀️",1:"صافي غالبا 🌤️",2:"غائم جزئيا ⛅",3:"غائم ☁️",45:"ضباب 🌫️",48:"ضباب 🌫️",51:"رذاذ 🌦️",61:"مطر خفيف 🌧️",63:"مطر 🌧️",65:"مطر غزير 🌧️",80:"زخات مطر 🌦️",95:"عواصف رعدية ⛈️"};
+  document.getElementById("weatherBox").innerHTML="الحالة الآن: <b>"+(codes[c.weather_code]||"")+"</b><br>الحرارة الآن: <b>"+c.temperature_2m+" درجة</b><br>العظمى اليوم: <b>"+(d.temperature_2m_max||[])[0]+"</b> — الصغرى: <b>"+(d.temperature_2m_min||[])[0]+"</b><br>الرطوبة: <b>"+c.relative_humidity_2m+"%</b> — الرياح: <b>"+c.wind_speed_10m+" كم/ساعة</b>";
+}).catch(function(){document.getElementById("weatherBox").textContent="تعذر تحميل الطقس الآن، حاول لاحقا";});
+})();
 </script>
 </body>
 </html>
