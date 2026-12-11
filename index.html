@@ -494,6 +494,15 @@ body input[type=file]::file-selector-button{background:#bbf7d0 !important;backgr
 .menu-btn{display:none !important}
 @media(max-width:760px){.nav-pill{display:flex !important;flex-wrap:wrap !important;width:100% !important}}
 </style>
+
+<style>
+/* إصلاح أخير: خلفية زرقاء خفيفة للجسم وأخضر أوضح للبطاقات */
+body:not(.dark){background:#e8f3fe !important;background-image:linear-gradient(180deg,#eaf4ff,#d9ecfc) !important}
+body .cat-btn,body:not(.dark) .emerg a,body:not(.dark) .prayer div,body .method-choice label,body .quick-links a,body #contact .btn{background:#a7f3c7 !important;background-image:linear-gradient(180deg,#bbf7d0,#4ade80) !important;color:#14532d !important}
+body .cat-btn{border:3px solid #c0392b !important}
+body .nav-pill a.on,body .cat-btn.on{outline:2px solid #16a34a !important;outline-offset:1px !important}
+body .cat-btn.on{outline-color:#7b241c !important}
+</style>
 </head>
 <body>
 
@@ -512,7 +521,8 @@ body input[type=file]::file-selector-button{background:#bbf7d0 !important;backgr
 <a href="#lost">🔍 مفقودات</a>
 <a href="#jobs">💼 وظائف</a>
 <a href="#inquiry">❓ استفسارات</a>
-<a href="#ethics">🤝 أخلاقيات الاستخدام</a> | <a href="#contact">📩 اتصل بنا</a>
+<a href="#ethics">🤝 أخلاقيات الاستخدام</a>
+<a href="#contact">📩 اتصل بنا</a>
 </nav>
 <div class="actions">
 <button class="icon-btn" onclick="toggleDark()" title="الوضع الليلي">🌙</button>
@@ -683,7 +693,7 @@ body input[type=file]::file-selector-button{background:#bbf7d0 !important;backgr
 
 <footer>
 <b>Gofada</b> — دليل خدمات قرية قفادة، مركز مغاغة، المنيا<br>
-<a href="#home">الرئيسية</a> | <a href="#services">🛎️ الخدمات</a> | <a href="#emergency">أرقام الطوارئ</a> | <a href="#contact">📩 اتصل بنا</a> | <a href="admin.html">لوحة الإدارة</a><br>
+<a href="#home">الرئيسية</a> | <a href="#services">🛎️ الخدمات</a> | <a href="#emergency">أرقام الطوارئ</a> | <a href="#ethics">🤝 أخلاقيات الاستخدام</a> | <a href="#contact">📩 اتصل بنا</a> | <a href="admin.html">لوحة الإدارة</a><br>
 ©2026 Gofada — كل الحقوق محفوظة | صنع بحب لأهل قفادة
 </footer>
 
