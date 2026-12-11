@@ -625,6 +625,38 @@ img,video{max-width:100%}
   .prayer{grid-template-columns:repeat(2,1fr) !important}
 }
 </style>
+
+<style>
+/* ترتيب الأزرار العلوية ومساحة الحكمة وبرواز يافطة قفادة 2026-12-12 */
+.top-in{flex-direction:column !important;align-items:center !important;gap:10px !important;padding:14px 12px !important}
+.top-in .logo{order:1;justify-content:center}
+.top-in .nav-pill{order:2;display:flex !important;flex-wrap:wrap !important;justify-content:center !important;gap:8px !important;width:100% !important;background:transparent !important;box-shadow:none !important;padding:0 !important}
+.top-in .nav-pill a{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px !important;font-size:14px !important}
+.top-in .actions{order:3;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:100%}
+.top-in .actions .add-btn,.top-in .actions .icon-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.hero{align-items:stretch !important}
+.hero-img{position:relative !important;height:100% !important;min-height:340px !important;border:4px double #b8860b !important;outline:2px solid #14532d !important;outline-offset:5px !important;border-radius:120px 120px 24px 24px !important;box-shadow:0 16px 34px rgba(90,70,20,.25) !important;overflow:hidden !important;background:#14532d !important;margin:6px}
+.hero-img::before{content:"۞";position:absolute;top:10px;inset-inline-start:16px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);font-size:26px;z-index:2}
+.hero-img::after{content:"۞";position:absolute;top:10px;inset-inline-end:16px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);font-size:26px;z-index:2}
+.hero-img img{width:100% !important;height:100% !important;min-height:340px !important;object-fit:cover !important;object-position:center top !important;display:block !important}
+@media(min-width:1280px){
+  body{padding-left:292px !important}
+  #wisdomFrame{position:fixed !important;left:16px !important;top:118px !important;width:252px !important;max-width:252px !important;margin:0 !important;z-index:55}
+  .wrap,.top-in,.hero{max-width:1120px !important}
+}
+@media(max-width:1279px){
+  body{padding-left:0 !important}
+}
+@media(max-width:900px){
+  .hero-img{min-height:280px !important}
+  .hero-img img{min-height:280px !important;height:280px !important}
+}
+@media(max-width:640px){
+  .top-in .nav-pill a{font-size:13px !important;padding:7px 10px !important;min-height:40px}
+  .hero-img{min-height:240px !important;border-radius:80px 80px 20px 20px !important}
+  .hero-img img{min-height:240px !important;height:240px !important}
+}
+</style>
 </head>
 <body>
 
