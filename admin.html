@@ -6,248 +6,212 @@
 <title>لوحة تحكم المدير | دليل قفادة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;600;700&display=swap" rel="stylesheet">
 <style>@font-face{font-family:'ae_AlMateen';src:url('ae-almateen.ttf') format('truetype');font-weight:700;font-display:swap}</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
 <style>
 *{box-sizing:border-box}
-body{font-family:'ae_AlMateen','Cairo',system-ui,Tahoma,Arial,sans-serif;margin:0;color:#1f2937;line-height:1.8;text-align:right;background:#fdf6ec;background-image:radial-gradient(circle at 15% 10%,rgba(249,115,22,.14),transparent 32%),radial-gradient(circle at 85% 20%,rgba(15,118,110,.16),transparent 34%),linear-gradient(180deg,#fdf6ec,#ecfdf5)}
-h1,h2{font-family:'ae_AlMateen','Aref Ruqaa','Cairo',serif;text-align:right}
-header{background:linear-gradient(135deg,#111827,#0f766e);color:#fff;padding:20px 16px;text-align:right}
-.wrap{max-width:900px;margin:0 auto;padding:16px}
-.card{background:linear-gradient(180deg,#ffffff,#fffbeb);border:1px solid #fde68a;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 10px 24px rgba(15,118,110,.12);text-align:right}
-input,select,textarea{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:12px;font-size:16px;font-family:'ae_AlMateen','Cairo',sans-serif;margin:6px 0 12px;text-align:right}
-button{cursor:pointer;border:0;border-radius:14px;padding:11px 18px;font-size:15px;font-weight:800;font-family:'ae_AlMateen','Cairo',sans-serif;margin:4px;text-align:right;transition:transform .18s,box-shadow .18s}
-button:hover{transform:translateY(-3px)}
-button:active{transform:translateY(2px)}
-.btn{background:linear-gradient(135deg,#14b8a6,#0f766e,#115e59);color:#fff;box-shadow:0 6px 0 #134e4a,0 12px 22px rgba(15,118,110,.35)}
-.btn2{background:linear-gradient(135deg,#ef4444,#b91c1c,#7f1d1d);color:#fff;box-shadow:0 6px 0 #450a0a,0 12px 22px rgba(185,28,28,.35)}
-.btn-ghost{background:linear-gradient(135deg,#ffffff,#e5e7eb);color:#111827;box-shadow:0 5px 0 #9ca3af,0 10px 18px rgba(0,0,0,.12)}
-.item{border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin:10px 0}
-.note{background:#dcfce7;border:1px solid #86efac;border-radius:10px;padding:12px;font-size:14px}
-a{color:#0f766e}
-
-
-/* بداية كل شيء من اليمين: اتجاه عربي طبيعي بدون قلب الترتيب */
-html, body { direction: rtl !important; unicode-bidi: plaintext; }
-body, .card, .service, .modal .box, footer, .empty, .cta, .hero, header, .top-in, .nav-pill, .search-row, .share-row, .quick-links, .stats, .chips { text-align: right !important; direction: rtl !important; }
-.top-in, .search-row, .share-row, .quick-links, .stats, .chips, .nav-pill { display: flex; flex-direction: row; justify-content: flex-start; align-items: center; }
-.top-in { flex-wrap: wrap; }
-.nav-pill { margin: 0; }
-.actions { margin: 0; }
-button, .btn, .btn2, .btn-ghost, .add-btn, .icon-btn, .chip { text-align: right; }
-
-/* لكل عناصر الموقع حدود خارجية ناعمة وخلفيات مميزة خفيفة متناسقة */
-body{background:#faf8f2;color:#4b4a44}
-header{background:linear-gradient(180deg,#e9f2e7,#f6f1e3);border-bottom:1px solid #e2ddd0}
-.topbar{background:#f8f6ef;border-bottom:1px solid #e6e0d0}
-.ticker{background:#eef0e6;color:#4b5a52}
-.ticker-label{background:#e8c9a8;color:#5a3a28}
-footer{background:#eef0e6;color:#4b5a52}
-footer a{color:#2f5a50}
-.card{border:2px solid #e8e2d3;border-radius:22px;box-shadow:0 4px 14px rgba(90,80,60,.06)}
-#add{background:linear-gradient(180deg,#fef6e7,#fdf1d7)}
-#near{background:linear-gradient(180deg,#eef6fd,#e2f0fb)}
-#emergency{background:linear-gradient(180deg,#fdf0ec,#fbe9e2)}
-#services{background:linear-gradient(180deg,#eef7f0,#e0f2e4)}
-#ads-section{background:linear-gradient(180deg,#fdf3e7,#fbeed6)}
-#lost{background:linear-gradient(180deg,#f1eefb,#e9e4f8)}
-#jobs{background:linear-gradient(180deg,#eef4f8,#e0edf5)}
-#inquiry{background:linear-gradient(180deg,#f6f1e7,#efe8d6)}
-#prayer-section{background:linear-gradient(180deg,#eaf5ec,#dcf0de)}
-#contact{background:linear-gradient(180deg,#f0f6f3,#e2efe8)}
-.service{border:2px solid #dfe8d8;border-radius:18px;background:linear-gradient(180deg,#f7fbf5,#eef7ec);box-shadow:0 4px 12px rgba(90,110,90,.07)}
-.chips .chip{border:2px solid #c8d0c2;background:#f4f8f2;color:#4a6b5e}
-.chips .chip.on{background:#cde6d8;color:#2f5a50}
-.btn{background:linear-gradient(180deg,#d6ece6,#c2e0d6);color:#2f5a50;box-shadow:0 3px 0 #a8c8bc,0 6px 12px rgba(90,120,110,.12)}
-.btn2{background:linear-gradient(180deg,#fbeecd,#f7ddab);color:#5a4a2a;box-shadow:0 3px 0 #d9c08a,0 6px 12px rgba(160,130,80,.12)}
-.btn-ghost{background:linear-gradient(180deg,#fdfcf8,#f1eee4);color:#4b5a52;box-shadow:0 3px 0 #ddd6c4,0 6px 12px rgba(0,0,0,.06)}
-.add-btn{background:linear-gradient(180deg,#fde8d8,#fbd9b8);color:#6b3a22;box-shadow:0 3px 0 #e0b890,0 6px 12px rgba(180,130,90,.14)}
-.icon-btn{background:#fdfcf8;color:#5a6b62;border:2px solid #ddd6c4;box-shadow:0 3px 0 #ddd6c4,0 6px 12px rgba(0,0,0,.06)}
-.nav-pill{background:#fdfcf8;border:2px solid #ddd6c4;box-shadow:0 3px 0 #e8e2d3,0 6px 12px rgba(0,0,0,.05)}
-.nav-pill a,.nav-pill a:nth-child(1),.nav-pill a:nth-child(2),.nav-pill a:nth-child(3),.nav-pill a:nth-child(4),.nav-pill a:nth-child(5),.nav-pill a:nth-child(6),.nav-pill a:nth-child(7){background:linear-gradient(180deg,#d6ece6,#c2e0d6);color:#2f5a50 !important;box-shadow:0 3px 0 #a8c8bc,0 6px 12px rgba(90,120,110,.12)}
-.nav-pill a.on{outline:2px solid #7aa396}
-.stats div{background:linear-gradient(180deg,#fdf6e7,#fbeed6);border:2px solid #e8dcc0;box-shadow:0 3px 0 #e0d6b8,0 6px 12px rgba(0,0,0,.06)}
-.emerg a{background:#fdf0ec;border:2px solid #e8d5c8;color:#8a5a4a}
-.prayer div{background:#eef7f0;border:2px solid #dfe8d8}
-.cta{background:linear-gradient(180deg,#e6efe8,#d8e8dc);border:2px solid #c8d0c2;box-shadow:0 6px 16px rgba(90,110,100,.12)}
-.cta h2{color:#2f5a50 !important}
-.cta p{color:#4b5a52}
-.cta a{background:#fdfcf8;color:#2f5a50;box-shadow:0 3px 0 #b39a6a,0 6px 12px rgba(0,0,0,.1)}
-.modal .box{background:#fdfcf8;border:2px solid #e8e2d3;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-input,select,textarea{background:#fffdf8;border:2px solid #ddd6c4;border-radius:14px}
-.note{background:#fef9e7;border:2px solid #e8dcc0}
-.db-banner{background:#eef7f0;border:2px solid #dfe8d8}
-.hero-img{border:3px solid #dfe8d8;outline:2px solid #e8dcc0}
-.method-choice label{border:2px solid #ddd6c4;background:#fdfcf8}
-.method-choice label:has(input:checked){border-color:#7aa396;background:#e2efe8}
-
-/* الحدود الخارجية بلون أحمر مميز */
-.card,.service,.nav-pill,.hero-img,input,select,textarea,.chip,.stats div,.emerg a,.prayer div,.cta,.modal .box,.method-choice label,.db-banner,.note{border-color:#c0392b !important}
-.topbar,header{border-bottom-color:#c0392b !important}
-.hero-img{border:3px solid #c0392b;outline-color:#c0392b}
-.nav-pill a{border:2px solid #c0392b}
-.btn,.btn2,.btn-ghost,.add-btn,.icon-btn{border:2px solid #c0392b}
-
-/* أزرار لوحة التحكم بألوان وأيقونات مميزة */
-.btn{background:linear-gradient(135deg,#14b8a6,#0f766e) !important;color:#fff !important;border-color:#0f766e !important}
-.btn2{background:linear-gradient(135deg,#f87171,#dc2626) !important;color:#fff !important;border-color:#dc2626 !important}
-.btn-ghost{background:linear-gradient(180deg,#f1f5f9,#e2e8f0) !important;color:#334155 !important;border-color:#94a3b8 !important}
-</style>
-
-<style>
-/* تحديث هادئ ورقيق 2026-12-10: بلا فواصل، خلفيات منسقة، خطوط رقيقة، عناوين مميزة، أزرار صغيرة بأيقونات */
-body{font-family:'Tajawal','Cairo',system-ui,sans-serif !important;font-weight:400 !important;color:#5a5850 !important;background:#fbfaf7 !important;background-image:linear-gradient(180deg,#fbfaf7,#f6f4ee) !important}
-h1,h2{font-family:'ae_AlMateen','Aref Ruqaa',serif !important;font-weight:700 !important;color:#33584e !important}
-input,select,textarea{font-family:'Tajawal','Cairo',sans-serif !important;font-weight:400 !important}
-header{background:#f2f0e8 !important;color:#33584e !important;border:0 !important}
-.card,.item,.note{background:#fffdf9 !important;border:0 !important;box-shadow:0 2px 10px rgba(90,95,85,.07) !important}
-input,select,textarea{background:#fff !important;border:1px solid #e6e0d2 !important}
-button,.btn,.btn2,.btn-ghost{padding:7px 13px !important;font-size:14px !important;font-weight:600 !important;min-width:0 !important;border-radius:999px !important;border:0 !important;box-shadow:0 1px 4px rgba(60,70,60,.08) !important;display:inline-flex !important;align-items:center !important;gap:6px !important;justify-content:center !important;transform:none !important}
-.btn{background:#dcebe4 !important;color:#33584e !important}
-.btn2{background:#fbe3e0 !important;color:#8a4a42 !important}
-.btn-ghost{background:#f2f0e8 !important;color:#5a5850 !important}
-.note{background:#f4f6f1 !important}
-</style>
-
-<style>
-/* تحديث Smart و Smooth 2026-12-10: ناعم ورقيق وراق، حركات انسيابية خفيفة */
-html{scroll-behavior:smooth !important}
-*{transition:background-color .3s ease,color .3s ease,box-shadow .3s ease,transform .3s ease !important}
-body{letter-spacing:.1px !important}
-.card,.service,.cat-btn{transition:transform .3s ease,box-shadow .3s ease !important}
-.card:hover,.service:hover{transform:translateY(-2px) !important;box-shadow:0 6px 18px rgba(90,95,85,.10) !important}
-.cat-btn:hover{transform:translateY(-2px) scale(1.02) !important}
-button,.btn,.btn2,.btn-ghost,.add-btn,.icon-btn,.nav-pill a{transition:all .25s ease !important}
-button:hover,.btn:hover,.nav-pill a:hover{transform:translateY(-1px) !important}
-button:active{transform:translateY(0) scale(.98) !important}
-input,select,textarea{transition:border-color .3s ease,box-shadow .3s ease !important}
-input:focus,select:focus,textarea:focus{outline:0 !important;border-color:#a8c8bc !important;box-shadow:0 0 0 3px rgba(168,200,188,.25) !important}
-.hero-img img{transition:transform .6s ease !important}
-.hero-img:hover img{transform:scale(1.02) !important}
-.ticker-move{animation-duration:48s !important}
-h1,h2,h3{letter-spacing:.2px !important}
-</style>
-
-<style>
-/* إصلاح 2026-12-10 من الفحص الحي: تباين الوضع الليلي، وموضع التمرير للأقسام */
-section,.card,#emergency,#services,#lost,#jobs,#inquiry,#contact,#add,#near,#ads-section,#prayer-section{scroll-margin-top:90px !important}
-body.dark{background:#1f2937 !important;background-image:none !important;color:#e5e7eb !important}
-body.dark h1,body.dark h2,body.dark h3{color:#d6ece6 !important}
-body.dark .card,body.dark .service,body.dark .modal .box,body.dark #add,body.dark #near,body.dark #emergency,body.dark #services,body.dark #ads-section,body.dark #lost,body.dark #jobs,body.dark #inquiry,body.dark #prayer-section,body.dark #contact{background:#2a3441 !important;color:#e5e7eb !important;box-shadow:0 2px 10px rgba(0,0,0,.3) !important}
-body.dark header,body.dark .topbar,body.dark footer,body.dark .ticker{background:#111827 !important;color:#e5e7eb !important}
-body.dark .ticker-label{background:#374151 !important;color:#fff !important}
-body.dark input,body.dark select,body.dark textarea{background:#111827 !important;color:#e5e7eb !important;border-color:#4b5563 !important}
-body.dark label{color:#d1d5db !important}
-body.dark .nav-pill{background:transparent !important}
-body.dark .cat-btn{background:#2a3441 !important;color:#e5e7eb !important}
-body.dark .hero-img{background:#111827 !important}
-body.dark .note,body.dark .db-banner,body.dark .prayer div,body.dark .emerg a{background:#2a3441 !important;color:#e5e7eb !important}
-body.dark .cta{background:#2a3441 !important}
-body.dark .cta h2{color:#d6ece6 !important}
-body.dark .cta p{color:#d1d5db !important}
-</style>
-
-<style>
-/* إصلاح بطاقات الإحصاءات في الوضع الليلي 2026-12-10 */
-body.dark .stats div{background:#2a3441 !important;color:#e5e7eb !important;box-shadow:0 2px 10px rgba(0,0,0,.3) !important}
-body.dark .stats b{color:#fff !important}
-body.dark .stats div small,body.dark .stats div span{color:#d1d5db !important}
-</style>
-
-<style>
-/* تحديث 2026-12-11: خلفية زرقاء خفيفة، أيقونات تصنيفات أكبر، أزرار موحدة بلون زهري */
-body:not(.dark){background:#e8f3fe !important;background-image:linear-gradient(180deg,#eaf4ff,#d9ecfc) !important;color:#33475b !important}
-body:not(.dark) header{background:#dbeafe !important}
-body:not(.dark) .topbar{background:#eaf4ff !important}
-body:not(.dark) footer,body:not(.dark) .ticker{background:#dbeafe !important;color:#3a5a7a !important}
-body:not(.dark) .ticker-label{background:#bfdbfe !important;color:#1e3a5f !important}
-body:not(.dark) .card,body:not(.dark) .service,body:not(.dark) .modal .box,body:not(.dark) #add,body:not(.dark) #near,body:not(.dark) #emergency,body:not(.dark) #services,body:not(.dark) #ads-section,body:not(.dark) #lost,body:not(.dark) #jobs,body:not(.dark) #inquiry,body:not(.dark) #prayer-section,body:not(.dark) #contact,body:not(.dark) .stats div{background:#f4f9ff !important}
-body:not(.dark) .emerg a,body:not(.dark) .prayer div,body:not(.dark) .note,body:not(.dark) .db-banner{background:#eaf4ff !important}
-body:not(.dark) .cta{background:#dbeafe !important}
-body:not(.dark) input,body:not(.dark) select,body:not(.dark) textarea{background:#ffffff !important;border-color:#bfdbfe !important}
-/* كل الأزرار بخلفية واحدة مميزة بلون زهري */
-button,.btn,.btn2,.btn-ghost,.add-btn,.icon-btn,.nav-pill a,.chip,.cta a,.search-row .btn,.share-row button,#contact .btn,.modal .btn,.modal .btn2,.modal .btn-ghost,.cat-btn{background:#f9c5d5 !important;background-image:linear-gradient(180deg,#fbcfe8,#f9a8c9) !important;color:#7a2340 !important;border:0 !important;box-shadow:0 2px 8px rgba(190,90,130,.22) !important}
-button:hover,.btn:hover,.nav-pill a:hover,.cat-btn:hover{background:#f9a8c9 !important;background-image:linear-gradient(180deg,#f9a8c9,#f472b6) !important;color:#831843 !important}
-.nav-pill a.on,.cat-btn.on{outline:2px solid #db2777 !important;outline-offset:1px !important}
-/* أيقونات تصنيفات الخدمات أكبر */
-#cats{gap:12px !important}
-.cat-btn{padding:16px 8px !important;font-size:15px !important;font-weight:700 !important;border-radius:20px !important;gap:10px !important}
-.cat-icon{width:64px !important;height:64px !important;font-size:32px !important;border-radius:18px !important}
-@media(max-width:760px){.cat-btn{padding:12px 4px !important;font-size:14px !important}.cat-icon{width:52px !important;height:52px !important;font-size:26px !important;border-radius:14px !important}}
-/* الوضع الليلي يبقى مقروءا */
-body.dark{background:#1f2937 !important;background-image:none !important;color:#e5e7eb !important}
-body.dark .cat-btn{background:#f9c5d5 !important;background-image:linear-gradient(180deg,#fbcfe8,#f9a8c9) !important;color:#7a2340 !important}
-</style>
-
-<style>
-/* إصلاح 2026-12-11: توحيد خلفية كل الأزرار بلون زهري بلا استثناء */
-body button,body .btn,body .btn2,body .btn-ghost,body .add-btn,body .icon-btn,body .chip,body .cta a,body .search-row .btn,body #contact .btn,body .modal .btn,body .modal .btn2,body .modal .btn-ghost,body .nav-pill a,body .nav-pill a:nth-child(1),body .nav-pill a:nth-child(2),body .nav-pill a:nth-child(3),body .nav-pill a:nth-child(4),body .nav-pill a:nth-child(5),body .nav-pill a:nth-child(6),body .nav-pill a:nth-child(7),body .share-row button,body .share-row button:nth-child(1),body .share-row button:nth-child(2),body #contact .share-row a,body #contact .share-row a:nth-child(1),body #contact .share-row a:nth-child(2){background:#f9c5d5 !important;background-image:linear-gradient(180deg,#fbcfe8,#f9a8c9) !important;color:#7a2340 !important;border-color:transparent !important}
-body .cat-btn{background:#f9c5d5 !important;background-image:linear-gradient(180deg,#fbcfe8,#f9a8c9) !important;color:#7a2340 !important;border:3px solid #c0392b !important}
-body button:hover,body .btn:hover,body .nav-pill a:hover,body .cat-btn:hover{background:#f9a8c9 !important;background-image:linear-gradient(180deg,#f9a8c9,#f472b6) !important;color:#831843 !important}
+html,body{direction:rtl}
+body{font-family:'Tajawal','Cairo',system-ui,sans-serif;margin:0;color:#33475b;line-height:1.9;text-align:right;background:#e8f3fe;background-image:linear-gradient(180deg,#eaf4ff,#d9ecfc)}
+h1,h2,h3{font-family:'ae_AlMateen','Aref Ruqaa',serif;color:#33584e;margin:0 0 8px}
+header{background:#dbeafe;padding:20px 16px;text-align:right}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.card{background:#f4f9ff;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(90,95,85,.10);text-align:right}
+label{display:block;font-weight:700;color:#3a5a7a;margin-top:10px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #bfdbfe;border-radius:12px;font-size:16px;font-family:'Tajawal','Cairo',sans-serif;margin:4px 0 8px;text-align:right;background:#fff;color:#33475b}
+input[type=color]{height:52px;padding:4px;cursor:pointer}
+input[type=file]::file-selector-button{background:#f9c5d5;background-image:linear-gradient(180deg,#fbcfe8,#f9a8c9);color:#7a2340;border:0;border-radius:999px;padding:7px 13px;font-family:inherit;font-weight:700;cursor:pointer}
+button{cursor:pointer;border:0;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;font-family:'Tajawal','Cairo',sans-serif;margin:4px;background:#f9c5d5;background-image:linear-gradient(180deg,#fbcfe8,#f9a8c9);color:#7a2340;box-shadow:0 2px 8px rgba(190,90,130,.22);display:inline-flex;align-items:center;gap:6px;justify-content:center}
+button:hover{background:#f9a8c9;background-image:linear-gradient(180deg,#f9a8c9,#f472b6);color:#831843}
+.item{border:3px solid #c0392b;border-radius:16px;padding:12px;margin:10px 0;background:#fff}
+.item img{max-width:180px;max-height:140px;border-radius:12px;display:block;margin:8px 0;object-fit:cover}
+.preview{max-width:100%;max-height:280px;border-radius:14px;display:none;margin:8px 0}
+.note{background:#eaf4ff;border-radius:14px;padding:12px;font-size:15px}
+.msg{color:#0f766e;font-weight:700;min-height:28px}
+.err{color:#b91c1c;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stats div{background:#f9c5d5;border-radius:16px;padding:10px 16px;color:#7a2340;font-weight:700}
+a{color:#33584e;font-weight:700}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><h1 style="margin:0">لوحة تحكم المدير — دليل قفادة</h1><p style="margin:6px 0 0">للحذف وتعديل الأخبار والصورة فقط — النشر فوري من المستخدمين ولا يحتاج موافقتك</p></header>
+<header><h1>لوحة تحكم المدير — دليل قفادة</h1><p style="margin:6px 0 0">تحكم كامل: إضافة وحذف وتعديل الخدمات والإعلانات والوظائف والمفقودات والاستفسارات والأخبار، ورفع الصور، وتغيير شكل الموقع وألوانه ونصوصه. كل تغيير يظهر فورا لكل الزوار.</p></header>
 <div class="wrap">
 
 <div class="card" id="loginCard">
 <h2>دخول المدير</h2>
-<p>أدخل كلمة مرور المدير التي حددتها أنت.</p>
-<input id="pw" type="password" placeholder="كلمة المرور">
-<button class="btn" onclick="login()">🔑 دخول</button>
-<p id="loginMsg" style="color:#b91c1c"></p>
+<p>أدخل كلمة مرور المدير.</p>
+<input id="pw" type="password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')login()">
+<button onclick="login()">🔑 دخول</button>
+<p id="loginMsg" class="err"></p>
 <p><a href="index.html">عودة للموقع</a></p>
 </div>
 
 <div id="panel" style="display:none">
 
 <div class="card note">
-النشر الآن فوري ومباشر من قاعدة البيانات: أي شخص يملأ نموذج خدمة أو إعلان تظهر بياناته فورا في الموقع لكل الزوار، ويمكن البحث عنها مباشرة، بدون موافقة منك وبدون ترحيل يدوي وبدون تصدير ملفات. دورك هنا فقط: حذف أي بيانات مخالفة أو خاطئة إن وجدت، وتعديل الشريط الإخباري وصورة الواجهة. إن لم تربط Firebase بعد، راجع خطوات README — الموقع لن يشارك البيانات بين الزوار قبل الربط.
+النشر فوري من المستخدمين بدون موافقة، وأنت هنا تتحكم في كل شيء: تضيف وتعدل وتحذف، وترفع الصور من جهازك، وتغير الألوان والشكل والنصوص، وكل ذلك يحفظ في قاعدة البيانات ويظهر فورا في الموقع.
 </div>
 
 <div class="card">
-<h2>صورة الواجهة الرئيسية</h2>
-<p>ضع رابط صورة وسيحفظ في قاعدة البيانات ويظهر فورا لكل الزوار. أو ارفع صورتك إلى GitHub باسم hero.jpg.</p>
-<img id="heroPreview" style="max-width:100%;border-radius:10px;display:none">
-<input id="heroUrl" placeholder="رابط الصورة، مثال: https://... أو hero.jpg">
-<button class="btn" onclick="saveHero()">🖼️ حفظ صورة الواجهة في قاعدة البيانات</button>
-<p id="heroMsg" style="color:#0f766e;font-weight:700"></p>
+<h2>📊 إحصاءات الدليل</h2>
+<div class="stats" id="statsBox"></div>
 </div>
 
 <div class="card">
-<h2>الشريط الإخباري — آخر الأخبار</h2>
-<p>الأخبار هنا تحفظ في قاعدة البيانات وتظهر فورا في الشريط المتحرك.</p>
-<input id="newsText" placeholder="اكتب خبرا جديدا">
-<button class="btn" onclick="addNews()">📰 أضف خبرا</button>
+<h2>🖼️ صور الموقع — رفع من جهازك</h2>
+<h3>صورة الواجهة الرئيسية</h3>
+<img id="heroPreview" class="preview" alt="صورة الواجهة">
+<label>ارفع صورة واجهة جديدة من جهازك</label>
+<input id="heroFile" type="file" accept="image/*">
+<label>أو ضع رابط صورة</label>
+<input id="heroUrl" placeholder="https://... أو hero.jpg">
+<button onclick="saveHero()">🖼️ حفظ صورة الواجهة</button>
+<button onclick="resetHero()">↩️ إرجاع الصورة الأصلية</button>
+<p id="heroMsg" class="msg"></p>
+<h3 style="margin-top:22px">صورة اللوجو</h3>
+<img id="logoPreview" class="preview" style="max-height:140px" alt="اللوجو">
+<label>ارفع لوجو جديدا من جهازك</label>
+<input id="logoFile" type="file" accept="image/*">
+<label>أو ضع رابط صورة اللوجو</label>
+<input id="logoUrl" placeholder="https://...">
+<button onclick="saveLogo()">🎨 حفظ اللوجو</button>
+<button onclick="resetLogo()">↩️ إرجاع اللوجو الأصلي</button>
+<p id="logoMsg" class="msg"></p>
+</div>
+
+<div class="card">
+<h2>🎨 شكل الموقع وألوانه ونصوصه</h2>
+<div class="grid2">
+<div><label>لون خلفية الموقع</label><input id="thBg" type="color" value="#e8f3fe"></div>
+<div><label>لون كل الأزرار</label><input id="thButton" type="color" value="#f9c5d5"></div>
+<div><label>لون نص الأزرار</label><input id="thButtonText" type="color" value="#7a2340"></div>
+<div><label>لون حدود أزرار التصنيفات</label><input id="thBorder" type="color" value="#c0392b"></div>
+<div><label>لون العناوين</label><input id="thHeading" type="color" value="#33584e"></div>
+<div><label>حجم أيقونات التصنيفات: <span id="thIconVal">64</span> بكسل</label><input id="thIcon" type="range" min="36" max="96" step="2" value="64" oninput="document.getElementById('thIconVal').textContent=this.value"></div>
+</div>
+<label>عنوان الموقع بجانب اللوجو</label>
+<input id="txtSiteTitle" placeholder="دليل خدمات قرية قفادة - مركز مغاغة - محافظة المنيا">
+<label>العنوان الرئيسي في الواجهة</label>
+<input id="txtHeroTitle" placeholder="كل خدمات قفادة… في جيبك">
+<label>النص تحت العنوان الرئيسي</label>
+<textarea id="txtHeroSubtitle" rows="2" placeholder="ابحث عن أي خدمة في القرية، أو أضف خدمتك مباشرة وتظهر فورا في الدليل بدون انتظار موافقة."></textarea>
+<button onclick="saveTheme()">🎨 حفظ الشكل والألوان والنصوص</button>
+<button onclick="resetTheme()">↩️ إرجاع الشكل الأصلي</button>
+<p id="themeMsg" class="msg"></p>
+</div>
+
+<div class="card">
+<h2>📰 الشريط الإخباري — آخر الأخبار</h2>
+<input id="newsText" placeholder="اكتب خبرا">
+<button id="newsSaveBtn" onclick="saveNews()">📰 أضف خبرا</button>
+<button onclick="cancelNewsEdit()">❌ إلغاء التعديل</button>
 <div id="newsList"></div>
 </div>
 
 <div class="card">
-<h2>كل الخدمات المنشورة في قاعدة البيانات</h2>
+<h2>🛎️ الخدمات — إضافة وتعديل وحذف</h2>
+<form id="serviceForm">
+<label>اسم الخدمة أو المحل *</label><input name="name" required>
+<label>التصنيف *</label><select name="category" id="svcCat"></select>
+<label>رقم الهاتف *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}" title="رقم مصري يبدأ بـ 01 ويتكون من 11 رقما">
+<label>رقم واتساب</label><input name="whatsapp" inputmode="tel">
+<label>العنوان في القرية *</label><input name="address" required>
+<label>مواعيد العمل</label><input name="hours">
+<label>وصف مختصر</label><textarea name="description" rows="3"></textarea>
+<label>اسم صاحب الخدمة</label><input name="owner">
+<label>صورة الخدمة — ارفع من جهازك</label><input id="svcFile" type="file" accept="image/*">
+<label>أو رابط صورة الخدمة</label><input name="image" id="svcImageUrl" placeholder="https://...">
+<img id="svcPreview" class="preview" alt="صورة الخدمة">
+<button type="button" onclick="clearImage('svc')">🧹 حذف صورة الخدمة</button>
+<br><button type="submit" id="svcSaveBtn">➕ أضف الخدمة</button>
+<button type="button" onclick="cancelEdit('services')">❌ إلغاء التعديل</button>
+</form>
+<p id="svcMsg" class="msg"></p>
 <div id="published"></div>
-<h2 style="margin-top:20px">كل الإعلانات المنشورة</h2>
+</div>
+
+<div class="card">
+<h2>📢 الإعلانات — إضافة وتعديل وحذف</h2>
+<form id="adForm">
+<label>عنوان الإعلان *</label><input name="title" required>
+<label>تفاصيل الإعلان *</label><textarea name="description" rows="4" required></textarea>
+<label>رقم الهاتف *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}" title="رقم مصري يبدأ بـ 01 ويتكون من 11 رقما">
+<label>مدة الإعلان</label><select name="duration"><option>أسبوع</option><option>أسبوعان</option><option>شهر</option></select>
+<label>اسم المعلن</label><input name="owner">
+<label>صورة الإعلان — ارفع من جهازك</label><input id="adFile" type="file" accept="image/*">
+<label>أو رابط صورة الإعلان</label><input name="image" id="adImageUrl" placeholder="https://...">
+<img id="adPreview" class="preview" alt="صورة الإعلان">
+<button type="button" onclick="clearImage('ad')">🧹 حذف صورة الإعلان</button>
+<br><button type="submit" id="adSaveBtn">➕ أضف الإعلان</button>
+<button type="button" onclick="cancelEdit('ads')">❌ إلغاء التعديل</button>
+</form>
+<p id="adMsg" class="msg"></p>
 <div id="publishedAds"></div>
 </div>
 
 <div class="card">
-<h2>رسائل اتصل بنا</h2>
-<p>رسائل المستخدمين من نموذج اتصل بنا، مع وسيلة الاتصال واسم الملف المرفق إن وجد. الملف نفسه لا يُحفظ في قاعدة البيانات، بل يُرسل مع الإيميل أو واتساب، وهنا يظهر اسمه فقط.</p>
+<h2>💼 الوظائف — إضافة وتعديل وحذف</h2>
+<form id="jobForm">
+<label>المسمى الوظيفي *</label><input name="title" required>
+<label>تفاصيل الوظيفة *</label><textarea name="description" rows="3" required></textarea>
+<label>رقم الهاتف *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}">
+<br><button type="submit" id="jobSaveBtn">➕ أضف الوظيفة</button>
+<button type="button" onclick="cancelEdit('jobs')">❌ إلغاء التعديل</button>
+</form>
+<p id="jobMsg" class="msg"></p>
+<div id="jobList"></div>
+</div>
+
+<div class="card">
+<h2>🔍 المفقودات والموجودات — إضافة وتعديل وحذف</h2>
+<form id="lostForm">
+<label>نوع البلاغ *</label><select name="type"><option>مفقود</option><option>موجود</option></select>
+<label>وصف الشيء *</label><textarea name="description" rows="3" required></textarea>
+<label>رقم الهاتف *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}">
+<br><button type="submit" id="lostSaveBtn">➕ أضف البلاغ</button>
+<button type="button" onclick="cancelEdit('lost')">❌ إلغاء التعديل</button>
+</form>
+<p id="lostMsg" class="msg"></p>
+<div id="lostList"></div>
+</div>
+
+<div class="card">
+<h2>❓ الاستفسارات — إضافة وتعديل وحذف</h2>
+<form id="inquiryForm">
+<label>السؤال *</label><textarea name="description" rows="3" required></textarea>
+<label>رقم الهاتف</label><input name="phone" inputmode="tel">
+<br><button type="submit" id="inqSaveBtn">➕ أضف الاستفسار</button>
+<button type="button" onclick="cancelEdit('inquiries')">❌ إلغاء التعديل</button>
+</form>
+<p id="inqMsg" class="msg"></p>
+<div id="inqList"></div>
+</div>
+
+<div class="card">
+<h2>📩 رسائل اتصل بنا</h2>
 <div id="contactList"></div>
 </div>
 
 <div class="card">
-<h2>نسخة احتياطية</h2>
-<button class="btn" onclick="exportBackup()">💾 تنزيل نسخة احتياطية JSON من قاعدة البيانات</button>
-<pre id="exportOut" style="white-space:pre-wrap;background:#f9fafb;padding:10px;border-radius:8px"></pre>
+<h2>💾 نسخة احتياطية واستعادة</h2>
+<button onclick="exportBackup()">💾 تنزيل نسخة احتياطية JSON</button>
+<label>استعادة نسخة احتياطية — اختر ملف JSON سبق تنزيله، وسيستبدل كل بيانات قاعدة البيانات الحالية</label>
+<input id="restoreFile" type="file" accept=".json,application/json">
+<button onclick="restoreBackup()">♻️ استعادة النسخة الاحتياطية</button>
+<p id="backupMsg" class="msg"></p>
+<pre id="exportOut" style="white-space:pre-wrap;background:#fff;padding:10px;border-radius:8px;max-height:300px;overflow:auto"></pre>
 </div>
 
 </div>
 </div>
 
 <script>
+var CATS=["المدارس","الجمعيات الخيرية","الصيدليات","المخابز","المكتبات","المحامين","المدرسين","الدكاترة","مواد البناء","المهنيين","محلات","البقالات","المطاعم","معامل وأشعة","مستشفيات ووحدات صحية","نقل وتوصيل ومواصلات","خضار وفاكهة","جزارة ودواجن","ملابس وأحذية","موبايلات وإلكترونيات","حضانات","حلاقة وتجميل","زراعة وبيطري","قاعات وتصوير ومناسبات","صيانة أجهزة وتكييف","نظافة منزلية","خدمات حكومية","أخرى"];
 var db=null, dbReady=false;
 try{
   if(typeof FIREBASE_CONFIG!=="undefined" && FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.indexOf("ضع-هنا")<0){
@@ -255,82 +219,351 @@ try{
   }
 }catch(e){}
 var ADMIN_PW=(typeof ADMIN_PASSWORD!=="undefined")?ADMIN_PASSWORD:"gofada2026";
+var DATA={services:{},ads:{},jobs:{},lost:{},inquiries:{},news:{},contacts:{}};
+var EDIT={services:null,ads:null,jobs:null,lost:null,inquiries:null,news:null};
+var IMG={svc:"",ad:"",hero:"",logo:""};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function login(){
   if(document.getElementById("pw").value===ADMIN_PW){
     document.getElementById("loginCard").style.display="none";
     document.getElementById("panel").style.display="block";
     renderAdmin();
-  } else {
-    document.getElementById("loginMsg").textContent="كلمة المرور غير صحيحة";
-  }
+  } else document.getElementById("loginMsg").textContent="كلمة المرور غير صحيحة";
 }
+function needDB(){if(!dbReady){alert("قاعدة البيانات غير مربوطة — راجع firebase-config.js");return true;}return false;}
+
+/* رفع الصور: تصغير وضغط قبل الحفظ في قاعدة البيانات */
+function compressImage(file,maxDim,cb){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+      var w=Math.max(1,Math.round(img.width*scale)), h=Math.max(1,Math.round(img.height*scale));
+      var quality=0.82, out="";
+      for(var i=0;i<6;i++){
+        var c=document.createElement("canvas"); c.width=w; c.height=h;
+        c.getContext("2d").drawImage(img,0,0,w,h);
+        out=c.toDataURL("image/jpeg",quality);
+        if(out.length<900000) break;
+        quality-=0.12; w=Math.round(w*0.8); h=Math.round(h*0.8);
+      }
+      cb(out);
+    };
+    img.onerror=function(){alert("تعذر قراءة الصورة، جرب صورة أخرى");};
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function bindImageFile(inputId,key,previewId,maxDim,urlInputId){
+  var el=document.getElementById(inputId);
+  el.addEventListener("change",function(){
+    if(!el.files||!el.files[0])return;
+    compressImage(el.files[0],maxDim,function(dataUrl){
+      IMG[key]=dataUrl;
+      var p=document.getElementById(previewId); p.src=dataUrl; p.style.display="block";
+      if(urlInputId)document.getElementById(urlInputId).value="";
+    });
+  });
+}
+function clearImage(key){
+  IMG[key]="";
+  var map={svc:["svcPreview","svcImageUrl","svcFile"],ad:["adPreview","adImageUrl","adFile"]};
+  var m=map[key]; if(!m)return;
+  document.getElementById(m[0]).style.display="none";
+  document.getElementById(m[1]).value="";
+  document.getElementById(m[2]).value="";
+}
+
+/* صورة الواجهة واللوجو */
 function saveHero(){
-  var url=document.getElementById("heroUrl").value.trim(); if(!url){alert("اكتب رابط صورة"); return;}
-  if(!dbReady){alert("اربط Firebase أولا من firebase-config.js"); return;}
-  db.ref("settings/heroImage").set(url).then(function(){document.getElementById("heroMsg").textContent="تم حفظ الصورة في قاعدة البيانات وظهرت فورا لكل الزوار"; showHeroPreview();});
+  if(needDB())return;
+  var url=document.getElementById("heroUrl").value.trim();
+  var value=IMG.hero||url;
+  if(!value){alert("ارفع صورة من جهازك أو اكتب رابط صورة");return;}
+  db.ref("settings/heroImage").set(value).then(function(){
+    document.getElementById("heroMsg").textContent="تم حفظ صورة الواجهة وظهرت فورا لكل الزوار";
+    var p=document.getElementById("heroPreview"); p.src=value; p.style.display="block";
+  }).catch(function(e){alert("تعذر الحفظ: "+e.message);});
 }
-function showHeroPreview(){
-  var img=document.getElementById("heroPreview");
-  if(!dbReady){img.src="hero.jpg"; img.style.display="block"; return;}
-  db.ref("settings/heroImage").once("value").then(function(s){var v=s.val()||"hero.jpg"; img.src=v; img.style.display="block";});
+function resetHero(){
+  if(needDB())return;
+  if(!confirm("إرجاع صورة الواجهة الأصلية؟"))return;
+  db.ref("settings/heroImage").remove().then(function(){
+    IMG.hero=""; document.getElementById("heroFile").value=""; document.getElementById("heroUrl").value="";
+    var p=document.getElementById("heroPreview"); p.src="hero.jpg"; p.style.display="block";
+    document.getElementById("heroMsg").textContent="تم إرجاع صورة الواجهة الأصلية";
+  });
 }
-function addNews(){
-  var t=document.getElementById("newsText").value.trim(); if(!t) return;
-  if(!dbReady){alert("اربط Firebase أولا"); return;}
-  db.ref("news").push({text:t}).then(function(){document.getElementById("newsText").value="";});
+function saveLogo(){
+  if(needDB())return;
+  var url=document.getElementById("logoUrl").value.trim();
+  var value=IMG.logo||url;
+  if(!value){alert("ارفع لوجو من جهازك أو اكتب رابط صورة");return;}
+  db.ref("settings/logoImage").set(value).then(function(){
+    document.getElementById("logoMsg").textContent="تم حفظ اللوجو وظهر فورا لكل الزوار";
+    var p=document.getElementById("logoPreview"); p.src=value; p.style.display="block";
+  }).catch(function(e){alert("تعذر الحفظ: "+e.message);});
+}
+function resetLogo(){
+  if(needDB())return;
+  if(!confirm("إرجاع اللوجو الأصلي؟"))return;
+  db.ref("settings/logoImage").remove().then(function(){
+    IMG.logo=""; document.getElementById("logoFile").value=""; document.getElementById("logoUrl").value="";
+    document.getElementById("logoPreview").style.display="none";
+    document.getElementById("logoMsg").textContent="تم إرجاع اللوجو الأصلي";
+  });
+}
+
+/* الشكل والألوان والنصوص */
+function saveTheme(){
+  if(needDB())return;
+  var theme={
+    bg:document.getElementById("thBg").value,
+    button:document.getElementById("thButton").value,
+    buttonText:document.getElementById("thButtonText").value,
+    border:document.getElementById("thBorder").value,
+    heading:document.getElementById("thHeading").value,
+    iconSize:parseInt(document.getElementById("thIcon").value,10)||64
+  };
+  var texts={
+    siteTitle:document.getElementById("txtSiteTitle").value.trim(),
+    heroTitle:document.getElementById("txtHeroTitle").value.trim(),
+    heroSubtitle:document.getElementById("txtHeroSubtitle").value.trim()
+  };
+  db.ref("settings/theme").set(theme).then(function(){return db.ref("settings/texts").set(texts);}).then(function(){
+    document.getElementById("themeMsg").textContent="تم حفظ الشكل والألوان والنصوص وظهرت فورا في الموقع";
+  }).catch(function(e){alert("تعذر الحفظ: "+e.message);});
+}
+function resetTheme(){
+  if(needDB())return;
+  if(!confirm("إرجاع شكل الموقع الأصلي: خلفية زرقاء خفيفة وأزرار زهرية وحدود حمراء؟"))return;
+  db.ref("settings/theme").remove().then(function(){return db.ref("settings/texts").remove();}).then(function(){
+    document.getElementById("thBg").value="#e8f3fe";
+    document.getElementById("thButton").value="#f9c5d5";
+    document.getElementById("thButtonText").value="#7a2340";
+    document.getElementById("thBorder").value="#c0392b";
+    document.getElementById("thHeading").value="#33584e";
+    document.getElementById("thIcon").value="64";
+    document.getElementById("thIconVal").textContent="64";
+    document.getElementById("txtSiteTitle").value="";
+    document.getElementById("txtHeroTitle").value="";
+    document.getElementById("txtHeroSubtitle").value="";
+    document.getElementById("themeMsg").textContent="تم إرجاع الشكل الأصلي";
+  });
+}
+function loadSettings(){
+  db.ref("settings/heroImage").once("value").then(function(s){
+    var v=s.val(); var p=document.getElementById("heroPreview");
+    p.src=v||"hero.jpg"; p.style.display="block";
+    if(v&&v.indexOf("data:")!==0)document.getElementById("heroUrl").value=v;
+  });
+  db.ref("settings/logoImage").once("value").then(function(s){
+    var v=s.val(); if(!v)return;
+    var p=document.getElementById("logoPreview"); p.src=v; p.style.display="block";
+    if(v.indexOf("data:")!==0)document.getElementById("logoUrl").value=v;
+  });
+  db.ref("settings/theme").once("value").then(function(s){
+    var t=s.val(); if(!t)return;
+    if(t.bg)document.getElementById("thBg").value=t.bg;
+    if(t.button)document.getElementById("thButton").value=t.button;
+    if(t.buttonText)document.getElementById("thButtonText").value=t.buttonText;
+    if(t.border)document.getElementById("thBorder").value=t.border;
+    if(t.heading)document.getElementById("thHeading").value=t.heading;
+    if(t.iconSize){document.getElementById("thIcon").value=t.iconSize;document.getElementById("thIconVal").textContent=t.iconSize;}
+  });
+  db.ref("settings/texts").once("value").then(function(s){
+    var t=s.val(); if(!t)return;
+    document.getElementById("txtSiteTitle").value=t.siteTitle||"";
+    document.getElementById("txtHeroTitle").value=t.heroTitle||"";
+    document.getElementById("txtHeroSubtitle").value=t.heroSubtitle||"";
+  });
+}
+
+/* الأخبار: إضافة وتعديل وحذف */
+function saveNews(){
+  if(needDB())return;
+  var t=document.getElementById("newsText").value.trim(); if(!t)return;
+  var done=function(){document.getElementById("newsText").value="";cancelNewsEdit();};
+  if(EDIT.news)db.ref("news/"+EDIT.news).set({text:t}).then(done);
+  else db.ref("news").push({text:t}).then(done);
+}
+function cancelNewsEdit(){EDIT.news=null;document.getElementById("newsSaveBtn").textContent="📰 أضف خبرا";}
+
+/* نماذج عامة: خدمات وإعلانات ووظائف ومفقودات واستفسارات */
+var FORMS={
+  services:{form:"serviceForm",msg:"svcMsg",saveBtn:"svcSaveBtn",addLabel:"➕ أضف الخدمة",imgKey:"svc"},
+  ads:{form:"adForm",msg:"adMsg",saveBtn:"adSaveBtn",addLabel:"➕ أضف الإعلان",imgKey:"ad"},
+  jobs:{form:"jobForm",msg:"jobMsg",saveBtn:"jobSaveBtn",addLabel:"➕ أضف الوظيفة"},
+  lost:{form:"lostForm",msg:"lostMsg",saveBtn:"lostSaveBtn",addLabel:"➕ أضف البلاغ"},
+  inquiries:{form:"inquiryForm",msg:"inqMsg",saveBtn:"inqSaveBtn",addLabel:"➕ أضف الاستفسار"}
+};
+function bindCrud(path){
+  var cfg=FORMS[path]; var f=document.getElementById(cfg.form);
+  f.addEventListener("submit",function(e){
+    e.preventDefault(); if(needDB())return;
+    var fd=new FormData(f); var data={};
+    fd.forEach(function(v,k){data[k]=v;});
+    if(cfg.imgKey&&IMG[cfg.imgKey])data.image=IMG[cfg.imgKey];
+    data.updatedAt=new Date().toISOString();
+    var done=function(){
+      document.getElementById(cfg.msg).textContent=EDIT[path]?"تم حفظ التعديل وظهر فورا في الموقع":"تمت الإضافة وظهرت فورا في الموقع";
+      cancelEdit(path);
+    };
+    if(EDIT[path]){
+      var old=DATA[path][EDIT[path]]||{};
+      if(old.createdAt)data.createdAt=old.createdAt;
+      db.ref(path+"/"+EDIT[path]).set(data).then(done).catch(function(err){alert("تعذر الحفظ: "+err.message);});
+    }else{
+      data.createdAt=new Date().toISOString();
+      db.ref(path).push(data).then(done).catch(function(err){alert("تعذر الحفظ: "+err.message);});
+    }
+  });
+}
+function startEdit(path,key){
+  var cfg=FORMS[path]; var item=DATA[path][key]; if(!item)return;
+  EDIT[path]=key;
+  var f=document.getElementById(cfg.form);
+  Array.prototype.forEach.call(f.elements,function(el){
+    if(el.name&&item[el.name]!=null&&el.type!=="file")el.value=item[el.name];
+  });
+  if(cfg.imgKey){
+    IMG[cfg.imgKey]=(item.image&&item.image.indexOf("data:")===0)?item.image:"";
+    var p=document.getElementById(cfg.imgKey+"Preview");
+    if(item.image){p.src=item.image;p.style.display="block";}else p.style.display="none";
+  }
+  document.getElementById(cfg.saveBtn).textContent="💾 حفظ التعديل";
+  document.getElementById(cfg.msg).textContent="أنت الآن تعدل عنصرا موجودا، عدّل ثم اضغط حفظ التعديل";
+  f.scrollIntoView({behavior:"smooth"});
+}
+function cancelEdit(path){
+  var cfg=FORMS[path]; EDIT[path]=null;
+  document.getElementById(cfg.form).reset();
+  document.getElementById(cfg.saveBtn).textContent=cfg.addLabel;
+  if(cfg.imgKey)clearImage(cfg.imgKey);
+}
+function deleteItem(path,key,label){
+  if(needDB())return;
+  if(!confirm("حذف "+label+" نهائيا من الموقع؟"))return;
+  db.ref(path+"/"+key).remove();
+}
+function itemBox(html,path,key,label){
+  var d=document.createElement("div"); d.className="item"; d.innerHTML=html;
+  var e=document.createElement("button"); e.textContent="✏️ تعديل";
+  e.onclick=function(){startEdit(path,key);};
+  var b=document.createElement("button"); b.textContent="🗑️ حذف";
+  b.onclick=function(){deleteItem(path,key,label);};
+  d.appendChild(document.createElement("br")); d.appendChild(e); d.appendChild(b);
+  return d;
+}
+function renderStats(){
+  var names={services:"خدمة",ads:"إعلان",jobs:"وظيفة",lost:"بلاغ مفقودات",inquiries:"استفسار",news:"خبر",contacts:"رسالة"};
+  var box=document.getElementById("statsBox"); box.innerHTML="";
+  Object.keys(names).forEach(function(k){
+    var d=document.createElement("div");
+    d.textContent=Object.keys(DATA[k]||{}).length+" "+names[k];
+    box.appendChild(d);
+  });
+}
+function renderLists(){
+  renderStats();
+  var el=document.getElementById("published"); el.innerHTML="";
+  var keys=Object.keys(DATA.services).reverse();
+  if(!keys.length)el.textContent="لا توجد خدمات منشورة بعد.";
+  keys.forEach(function(k){var s=DATA.services[k];
+    el.appendChild(itemBox((s.image?"<img src='"+esc(s.image)+"' alt=''>":"")+"<b>"+esc(s.name)+"</b> — "+esc(s.category)+" — "+esc(s.phone)+"<br>"+esc(s.address||"")+"<br>"+esc(s.description||""),"services",k,"هذه الخدمة"));
+  });
+  el=document.getElementById("publishedAds"); el.innerHTML="";
+  keys=Object.keys(DATA.ads).reverse();
+  if(!keys.length)el.textContent="لا توجد إعلانات منشورة بعد.";
+  keys.forEach(function(k){var s=DATA.ads[k];
+    el.appendChild(itemBox((s.image?"<img src='"+esc(s.image)+"' alt=''>":"")+"<b>"+esc(s.title||s.description||"")+"</b> — "+esc(s.phone||"")+"<br>"+esc(s.description||""),"ads",k,"هذا الإعلان"));
+  });
+  el=document.getElementById("jobList"); el.innerHTML="";
+  keys=Object.keys(DATA.jobs).reverse();
+  if(!keys.length)el.textContent="لا توجد وظائف منشورة بعد.";
+  keys.forEach(function(k){var s=DATA.jobs[k];
+    el.appendChild(itemBox("<b>"+esc(s.title||"")+"</b> — "+esc(s.phone||"")+"<br>"+esc(s.description||""),"jobs",k,"هذه الوظيفة"));
+  });
+  el=document.getElementById("lostList"); el.innerHTML="";
+  keys=Object.keys(DATA.lost).reverse();
+  if(!keys.length)el.textContent="لا توجد بلاغات منشورة بعد.";
+  keys.forEach(function(k){var s=DATA.lost[k];
+    el.appendChild(itemBox("<b>"+esc(s.type||"")+"</b> — "+esc(s.phone||"")+"<br>"+esc(s.description||""),"lost",k,"هذا البلاغ"));
+  });
+  el=document.getElementById("inqList"); el.innerHTML="";
+  keys=Object.keys(DATA.inquiries).reverse();
+  if(!keys.length)el.textContent="لا توجد استفسارات بعد.";
+  keys.forEach(function(k){var s=DATA.inquiries[k];
+    el.appendChild(itemBox(esc(s.description||"")+"<br>"+esc(s.phone||""),"inquiries",k,"هذا الاستفسار"));
+  });
+  el=document.getElementById("newsList"); el.innerHTML="";
+  keys=Object.keys(DATA.news).reverse();
+  if(!keys.length)el.textContent="لا توجد أخبار مضافة، ويظهر الشريط الافتراضي.";
+  keys.forEach(function(k){var s=DATA.news[k];
+    var d=document.createElement("div"); d.className="item"; d.textContent=s.text||s;
+    var e=document.createElement("button"); e.textContent="✏️ تعديل";
+    e.onclick=function(){EDIT.news=k;document.getElementById("newsText").value=s.text||s;document.getElementById("newsSaveBtn").textContent="💾 حفظ تعديل الخبر";};
+    var b=document.createElement("button"); b.textContent="🗑️ حذف";
+    b.onclick=function(){deleteItem("news",k,"هذا الخبر");};
+    d.appendChild(document.createElement("br")); d.appendChild(e); d.appendChild(b); el.appendChild(d);
+  });
+  el=document.getElementById("contactList"); el.innerHTML="";
+  keys=Object.keys(DATA.contacts).reverse();
+  if(!keys.length)el.textContent="لا توجد رسائل بعد.";
+  keys.forEach(function(k){var s=DATA.contacts[k];
+    var files=(s.files||[]).map(function(f){return f.name;}).join("، ");
+    var d=document.createElement("div"); d.className="item";
+    d.innerHTML="<b>"+esc(s.name||"")+"</b> — "+(s.method==="whatsapp"?"واتساب":"إيميل")+" — "+esc(s.contactInfo||"")+"<br>الموضوع: "+esc(s.subject||"")+"<br>"+esc(s.message||"")+(files?"<br>الملف المرفق: "+esc(files):"");
+    var b=document.createElement("button"); b.textContent="🗑️ حذف";
+    b.onclick=function(){deleteItem("contacts",k,"هذه الرسالة");};
+    d.appendChild(document.createElement("br")); d.appendChild(b); el.appendChild(d);
+  });
 }
 function renderAdmin(){
-  showHeroPreview();
+  var sel=document.getElementById("svcCat"); sel.innerHTML="";
+  CATS.forEach(function(cat){var o=document.createElement("option");o.textContent=cat;sel.appendChild(o);});
+  bindImageFile("heroFile","hero","heroPreview",1600,"heroUrl");
+  bindImageFile("logoFile","logo","logoPreview",512,"logoUrl");
+  bindImageFile("svcFile","svc","svcPreview",1000,"svcImageUrl");
+  bindImageFile("adFile","ad","adPreview",1000,"adImageUrl");
+  Object.keys(FORMS).forEach(bindCrud);
   if(!dbReady){
-    document.getElementById("published").textContent="قاعدة البيانات لم تربط بعد — ضع إعدادات Firebase في firebase-config.js";
-    document.getElementById("publishedAds").textContent="قاعدة البيانات لم تربط بعد";
-    document.getElementById("newsList").textContent="قاعدة البيانات لم تربط بعد";
-    document.getElementById("contactList").textContent="قاعدة البيانات لم تربط بعد";
+    document.getElementById("published").textContent="قاعدة البيانات غير مربوطة — راجع firebase-config.js";
     return;
   }
-  db.ref("news").on("value",function(snap){
-    var v=snap.val()||{}; var el=document.getElementById("newsList"); el.innerHTML="";
-    Object.keys(v).forEach(function(k){
-      var d=document.createElement("div"); d.className="item"; d.textContent=v[k].text||v[k];
-      var b=document.createElement("button"); b.className="btn2"; b.textContent="🗑️ حذف"; b.onclick=function(){db.ref("news/"+k).remove();};
-      d.appendChild(b); el.appendChild(d);
-    });
-  });
-  db.ref("services").on("value",function(snap){
-    var v=snap.val()||{}; var el=document.getElementById("published"); el.innerHTML=Object.keys(v).length?"":"لا توجد خدمات منشورة بعد.";
-    Object.keys(v).forEach(function(k){
-      var s=v[k]; var d=document.createElement("div"); d.className="item"; d.textContent=(s.name||"")+" — "+(s.category||"")+" — "+(s.phone||"");
-      var b=document.createElement("button"); b.className="btn2"; b.textContent="🗑️ حذف"; b.onclick=function(){if(confirm("حذف هذه الخدمة نهائيا؟")) db.ref("services/"+k).remove();};
-      d.appendChild(b); el.appendChild(d);
-    });
-  });
-  db.ref("ads").on("value",function(snap){
-    var v=snap.val()||{}; var el=document.getElementById("publishedAds"); el.innerHTML=Object.keys(v).length?"":"لا توجد إعلانات منشورة بعد.";
-    Object.keys(v).forEach(function(k){
-      var s=v[k]; var d=document.createElement("div"); d.className="item"; d.textContent=(s.title||s.description||"")+" — "+(s.phone||"");
-      var b=document.createElement("button"); b.className="btn2"; b.textContent="🗑️ حذف"; b.onclick=function(){if(confirm("حذف هذا الإعلان نهائيا؟")) db.ref("ads/"+k).remove();};
-      d.appendChild(b); el.appendChild(d);
-    });
-  });
-  db.ref("contacts").on("value",function(snap){
-    var v=snap.val()||{}; var el=document.getElementById("contactList"); el.innerHTML=Object.keys(v).length?"":"لا توجد رسائل بعد.";
-    Object.keys(v).reverse().forEach(function(k){
-      var s=v[k]; var files=(s.files||[]).map(function(f){return f.name+" ("+f.size+" بايت)";}).join("، ");
-      var d=document.createElement("div"); d.className="item";
-      d.innerHTML="<b>"+(s.name||"")+"</b> — "+(s.method==="whatsapp"?"واتساب":"إيميل")+" — "+(s.contactInfo||"")+"<br>الموضوع: "+(s.subject||"")+"<br>"+(s.message||"")+(files?"<br>الملف المرفق: "+files:"");
-      var b=document.createElement("button"); b.className="btn2"; b.textContent="🗑️ حذف"; b.onclick=function(){if(confirm("حذف هذه الرسالة نهائيا؟")) db.ref("contacts/"+k).remove();};
-      d.appendChild(b); el.appendChild(d);
-    });
+  loadSettings();
+  ["services","ads","jobs","lost","inquiries","news","contacts"].forEach(function(path){
+    db.ref(path).on("value",function(snap){DATA[path]=snap.val()||{};renderLists();});
   });
 }
 function exportBackup(){
-  if(!dbReady){alert("اربط Firebase أولا"); return;}
+  if(needDB())return;
   db.ref().once("value").then(function(snap){
     var txt=JSON.stringify(snap.val()||{},null,2);
     document.getElementById("exportOut").textContent=txt;
     var blob=new Blob([txt],{type:"application/json"}); var a=document.createElement("a");
     a.href=URL.createObjectURL(blob); a.download="gofada-backup.json"; a.click();
+    document.getElementById("backupMsg").textContent="تم تنزيل النسخة الاحتياطية";
   });
+}
+function restoreBackup(){
+  if(needDB())return;
+  var f=document.getElementById("restoreFile").files[0];
+  if(!f){alert("اختر ملف النسخة الاحتياطية JSON أولا");return;}
+  if(!confirm("تحذير: الاستعادة ستستبدل كل بيانات قاعدة البيانات الحالية بمحتوى الملف. هل أنت متأكد؟"))return;
+  if(!confirm("تأكيد أخير: هل تريد فعلا استبدال كل البيانات الحالية؟"))return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      db.ref().set(data).then(function(){
+        document.getElementById("backupMsg").textContent="تمت استعادة النسخة الاحتياطية بنجاح";
+        loadSettings();
+      }).catch(function(e){alert("تعذرت الاستعادة: "+e.message);});
+    }catch(e){alert("الملف ليس JSON صحيحا");}
+  };
+  reader.readAsText(f);
 }
 </script>
 </body>
