@@ -503,6 +503,35 @@ body .cat-btn{border:3px solid #c0392b !important}
 body .nav-pill a.on,body .cat-btn.on{outline:2px solid #16a34a !important;outline-offset:1px !important}
 body .cat-btn.on{outline-color:#7b241c !important}
 </style>
+
+<style>
+/* ترقية 2026-12-12: خلفيات معبرة للخدمات والإعلانات وتعليقات ومساحات ملائمة */
+#list,#ads{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:14px}
+@media(max-width:640px){#list,#ads{grid-template-columns:1fr}}
+body .service{position:relative;overflow:hidden;border:2px solid rgba(192,57,43,.45) !important;border-radius:20px !important;padding:18px !important;box-shadow:0 6px 18px rgba(90,40,30,.10) !important;line-height:1.8}
+body .service::before{content:attr(data-icon);position:absolute;inset-inline-end:-14px;bottom:-34px;font-size:128px;line-height:1;opacity:.15;transform:rotate(-12deg);pointer-events:none}
+body .service>*{position:relative;z-index:1}
+body .service img{width:100%;height:170px;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.svc-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.svc-logo{flex:0 0 64px;width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18),0 10px 18px rgba(0,0,0,.15)}
+.svc-cat{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800;color:#fff}
+.svc-name{margin:4px 0 0;font-size:20px}
+.svc-meta{font-size:15px}
+.svc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.svc-actions a,.svc-actions button{flex:1 1 auto;text-align:center;text-decoration:none}
+.ad-ribbon{position:absolute;top:14px;inset-inline-start:-34px;transform:rotate(-35deg);background:#c0392b;color:#fff;font-weight:900;font-size:13px;padding:3px 40px;z-index:2}
+.new-badge{display:inline-block;background:#16a34a;color:#fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:900;margin-inline-start:6px}
+.stars{color:#f59e0b;font-size:17px;letter-spacing:1px}
+.comments-box{margin-top:12px;border-top:1px dashed rgba(192,57,43,.4);padding-top:10px}
+.comment-item{background:rgba(255,255,255,.75);border:1px solid rgba(192,57,43,.25);border-radius:14px;padding:8px 12px;margin:8px 0}
+body.dark .comment-item{background:#1f2937}
+.comment-item b{color:#14532d}
+body.dark .comment-item b{color:#86efac}
+.comment-form input,.comment-form select,.comment-form textarea{margin:4px 0}
+#toTop{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;width:52px;height:52px;border-radius:50%;font-size:22px;display:none;align-items:center;justify-content:center}
+.grid{gap:16px}
+.cat-btn{min-height:118px}
+</style>
 </head>
 <body>
 
@@ -522,6 +551,7 @@ body .cat-btn.on{outline-color:#7b241c !important}
 <a href="#jobs">💼 وظائف</a>
 <a href="#inquiry">❓ استفسارات</a>
 <a href="#tools">🧰 خدمات مفيدة</a>
+<a href="#site-comments">💬 التعليقات</a>
 <a href="#ethics">🤝 أخلاقيات الاستخدام</a>
 <a href="#contact">📩 اتصل بنا</a>
 <a href="add-service.mp4" target="_blank" rel="noopener">🎬 كيف تضيف خدمتك</a>
@@ -532,6 +562,7 @@ body .cat-btn.on{outline-color:#7b241c !important}
 <button class="icon-btn" onclick="toggleDark()" title="الوضع الليلي">🌙</button>
 <a class="icon-btn" href="admin.html" title="لوحة الإدارة" style="text-decoration:none">🛡️</a>
 <a class="add-btn" href="#" onclick="openModal('serviceModal');return false">+ أضف للدليل</a>
+<a class="add-btn" href="#" onclick="openModal('adModal');return false">📢 أضف إعلانك</a>
 </div>
 </div>
 </div>
@@ -709,6 +740,19 @@ body .cat-btn.on{outline-color:#7b241c !important}
 </div>
 
 </div>
+</div>
+
+
+<div class="card" id="site-comments">
+<h2>💬 تعليقات أهل قفادة</h2>
+<p>قول رأيك في الدليل، أو اقترح خدمة جديدة، أو اشكر صاحب خدمة أفادك. تعليقك يظهر فورا.</p>
+<div class="comment-form">
+<input id="siteCommentName" placeholder="اسمك (اختياري)">
+<textarea id="siteCommentText" rows="3" placeholder="اكتب تعليقك هنا..."></textarea>
+<button class="btn" onclick="sendSiteComment()">💬 انشر تعليقي</button>
+<div id="siteCommentMsg"></div>
+</div>
+<div id="siteCommentsList"></div>
 </div>
 
 <div class="card" id="ethics">
@@ -918,7 +962,7 @@ function updateUrl(){
   var url=new URL(location.href); url.searchParams.set("q",q); url.searchParams.set("cat",activeCat);
   history.replaceState(null,"",url.toString());
 }
-function onSearch(){render(); updateUrl();}
+var searchTimer=null; function onSearch(){clearTimeout(searchTimer); searchTimer=setTimeout(function(){render(); updateUrl();},250);}
 function doSearch(){render(); updateUrl(); document.getElementById("services").scrollIntoView({behavior:"smooth"});}
 function shareSearch(){
   var link=location.href;
@@ -931,6 +975,90 @@ function shareWhatsApp(){
   window.open("https://wa.me/?text="+text,"_blank");
 }
 function escHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var comments=[];
+var openCommentPanels={};
+function catStyle(cat){return CAT_STYLE[cat]||["📌","#374151","#e9edf1"];}
+function waNumber(phone){var n=String(phone||"").replace(/\D/g,""); if(n.indexOf("20")===0)return n; if(n.indexOf("0")===0)return "2"+n; return n;}
+function isNew(x){if(!x.createdAt)return false; return (Date.now()-new Date(x.createdAt).getTime())<7*24*3600*1000;}
+function itemComments(type,id){return comments.filter(function(c){return c.targetType===type && c.targetId===id;});}
+function ratingHtml(type,id){
+  var rated=itemComments(type,id).filter(function(c){return c.rating;});
+  if(!rated.length)return "";
+  var avg=rated.reduce(function(s,c){return s+Number(c.rating);},0)/rated.length;
+  var full=Math.round(avg), stars="";
+  for(var i=1;i<=5;i++)stars+=i<=full?"★":"☆";
+  return "<div class='stars'>"+stars+" <small>("+avg.toFixed(1)+" من "+rated.length+" تقييم)</small></div>";
+}
+function commentsHtml(type,id){
+  var list=itemComments(type,id);
+  var html=list.length?list.map(function(c){
+    var st=""; if(c.rating){for(var i=1;i<=5;i++)st+=i<=Number(c.rating)?"★":"☆";}
+    return "<div class='comment-item'><b>"+escHtml(c.name||"من أهل قفادة")+"</b> <span class='stars'>"+st+"</span><div>"+escHtml(c.text||"")+"</div></div>";
+  }).join(""):"<div>لا توجد تعليقات بعد، كن أول من يعلق.</div>";
+  return html;
+}
+function commentPanel(type,id){
+  var key=type+"_"+id;
+  var open=openCommentPanels[key]?"block":"none";
+  return "<div class='comments-box' id='cp_"+key+"' style='display:"+open+"'>"
+    +"<div id='cl_"+key+"'>"+commentsHtml(type,id)+"</div>"
+    +"<div class='comment-form'>"
+    +"<input id='cn_"+key+"' placeholder='اسمك (اختياري)'>"
+    +"<select id='cr_"+key+"'><option value=''>قيّم الخدمة (اختياري)</option><option value='5'>★★★★★ ممتاز</option><option value='4'>★★★★ جيد جدا</option><option value='3'>★★★ جيد</option><option value='2'>★★ مقبول</option><option value='1'>★ ضعيف</option></select>"
+    +"<textarea id='ct_"+key+"' rows='2' placeholder='اكتب تعليقك...'></textarea>"
+    +"<button class='btn' onclick=\"sendComment('"+type+"','"+id+"')\">💬 انشر التعليق</button>"
+    +"<div id='cm_"+key+"'></div></div></div>";
+}
+function toggleComments(type,id){
+  var key=type+"_"+id;
+  openCommentPanels[key]=!openCommentPanels[key];
+  var el=document.getElementById("cp_"+key);
+  if(el)el.style.display=openCommentPanels[key]?"block":"none";
+}
+function sendComment(type,id){
+  var key=type+"_"+id;
+  var text=document.getElementById("ct_"+key).value.trim();
+  var msg=document.getElementById("cm_"+key);
+  if(!text){msg.textContent="اكتب تعليقك أولا";return;}
+  var data={targetType:type,targetId:id,name:document.getElementById("cn_"+key).value.trim(),rating:document.getElementById("cr_"+key).value,text:text,createdAt:new Date().toISOString()};
+  if(dbReady){db.ref("comments").push(data).then(function(){msg.textContent="تم نشر تعليقك، شكرا لك";document.getElementById("ct_"+key).value="";}).catch(function(e){msg.textContent="تعذر النشر: "+e.message;});}
+  else{msg.textContent="التعليقات تحتاج الاتصال بقاعدة البيانات";}
+}
+function sendSiteComment(){
+  var text=document.getElementById("siteCommentText").value.trim();
+  var msg=document.getElementById("siteCommentMsg");
+  if(!text){msg.textContent="اكتب تعليقك أولا";return;}
+  var data={targetType:"site",targetId:"site",name:document.getElementById("siteCommentName").value.trim(),rating:"",text:text,createdAt:new Date().toISOString()};
+  if(dbReady){db.ref("comments").push(data).then(function(){msg.textContent="تم نشر تعليقك، شكرا لك";document.getElementById("siteCommentText").value="";}).catch(function(e){msg.textContent="تعذر النشر: "+e.message;});}
+  else{msg.textContent="التعليقات تحتاج الاتصال بقاعدة البيانات";}
+}
+function shareItem(name){
+  var url=location.origin+location.pathname+"?q="+encodeURIComponent(name);
+  var text="شوف خدمة «"+name+"» في دليل خدمات قرية قفادة: "+url;
+  if(navigator.share){navigator.share({title:name,text:text,url:url}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text);alert("تم نسخ رابط الخدمة، الصقه وشاركه");}
+  else{prompt("انسخ الرابط وشاركه",url);}
+}
+function updateCommentsUI(){
+  document.querySelectorAll("[data-comment-count]").forEach(function(el){
+    var parts=el.getAttribute("data-comment-count").split("_");
+    el.textContent="💬 التعليقات ("+itemComments(parts[0],parts.slice(1).join("_")).length+")";
+  });
+  document.querySelectorAll("[id^='cl_']").forEach(function(el){
+    var key=el.id.slice(3), idx=key.indexOf("_");
+    el.innerHTML=commentsHtml(key.slice(0,idx),key.slice(idx+1));
+  });
+  var site=document.getElementById("siteCommentsList");
+  if(site)site.innerHTML=commentsHtml("site","site");
+}
+function actionButtons(type,id,name,phone){
+  return "<div class='svc-actions'>"
+    +(phone?"<a class='btn' href='tel:"+escHtml(phone)+"'>📞 اتصال</a>":"")
+    +(phone?"<a class='btn' target='_blank' rel='noopener' href='https://wa.me/"+waNumber(phone)+"'>💬 واتساب</a>":"")
+    +"<button class='btn' onclick=\"shareItem('"+escHtml(name).replace(/'/g,"")+"')\">🔗 مشاركة</button>"
+    +"<button class='btn' data-comment-count='"+type+"_"+id+"' onclick=\"toggleComments('"+type+"','"+id+"')\">💬 التعليقات ("+itemComments(type,id).length+")</button>"
+    +"</div>";
+}
 function render(){
   var q=(document.getElementById("q").value||"").trim();
   var list=document.getElementById("list"); list.innerHTML="";
@@ -939,27 +1067,50 @@ function render(){
   });
   document.getElementById("empty").style.display = items.length ? "none" : "block";
   items.forEach(function(s){
-    var d=document.createElement("div"); d.className="service";
-    var img=s.image ? "<img src='"+escHtml(s.image)+"' alt=''>" : "";
-    d.innerHTML=img+"<div class='cat'>"+escHtml(s.category||"")+"</div><h3>"+escHtml(s.name||"")+"</h3><div>"+escHtml(s.description||"")+"</div><div>"+escHtml(s.address||"")+"</div><div>"+escHtml(s.hours||"")+"</div><div><a href='tel:"+escHtml(s.phone||"")+"'>"+escHtml(s.phone||"")+"</a></div>";
+    var st=catStyle(s.category);
+    var d=document.createElement("div"); d.className="service"; d.setAttribute("data-icon",st[0]);
+    d.style.background="linear-gradient(135deg,"+st[2]+",#ffffff 75%)";
+    var img=s.image ? "<img loading='lazy' decoding='async' src='"+escHtml(s.image)+"' alt=''>" : "";
+    d.innerHTML=img
+      +"<div class='svc-head'><div class='svc-logo' style='background:"+st[1]+"'>"+st[0]+"</div>"
+      +"<div><span class='svc-cat' style='background:"+st[1]+"'>"+escHtml(s.category||"")+"</span>"
+      +(isNew(s)?"<span class='new-badge'>جديد</span>":"")
+      +"<h3 class='svc-name'>"+escHtml(s.name||"")+"</h3>"+ratingHtml("service",s._id)+"</div></div>"
+      +(s.description?"<div class='svc-meta'>"+escHtml(s.description)+"</div>":"")
+      +(s.address?"<div class='svc-meta'>📍 "+escHtml(s.address)+"</div>":"")
+      +(s.hours?"<div class='svc-meta'>🕐 "+escHtml(s.hours)+"</div>":"")
+      +(s.phone?"<div class='svc-meta'>📞 <a href='tel:"+escHtml(s.phone)+"'>"+escHtml(s.phone)+"</a></div>":"")
+      +actionButtons("service",s._id,s.name||"",s.phone||"")
+      +commentPanel("service",s._id);
     list.appendChild(d);
   });
-  var st=document.getElementById("statServices"); if(st) st.textContent=services.length;
+  var stEl=document.getElementById("statServices"); if(stEl) stEl.textContent=services.length;
   var adsEl=document.getElementById("ads"); adsEl.innerHTML="";
   document.getElementById("adsEmpty").style.display = ads.length ? "none" : "block";
   ads.forEach(function(a){
-    var d=document.createElement("div"); d.className="service";
-    var aimg=a.image ? "<img src='"+escHtml(a.image)+"' alt=''>" : "";
-    d.innerHTML=aimg+"<h3>"+escHtml(a.title||"")+"</h3><div>"+escHtml(a.description||"")+"</div><div><a href='tel:"+escHtml(a.phone||"")+"'>"+escHtml(a.phone||"")+"</a></div>";
+    var d=document.createElement("div"); d.className="service"; d.setAttribute("data-icon","📢");
+    d.style.background="linear-gradient(135deg,#fdf0d7,#ffffff 75%)";
+    var aimg=a.image ? "<img loading='lazy' decoding='async' src='"+escHtml(a.image)+"' alt=''>" : "";
+    d.innerHTML="<div class='ad-ribbon'>إعلان</div>"+aimg
+      +"<div class='svc-head'><div class='svc-logo' style='background:#d97706'>📢</div>"
+      +"<div><span class='svc-cat' style='background:#d97706'>إعلان</span>"
+      +(isNew(a)?"<span class='new-badge'>جديد</span>":"")
+      +"<h3 class='svc-name'>"+escHtml(a.title||"")+"</h3>"+ratingHtml("ad",a._id)+"</div></div>"
+      +(a.description?"<div class='svc-meta'>"+escHtml(a.description)+"</div>":"")
+      +(a.duration?"<div class='svc-meta'>⏳ مدة الإعلان: "+escHtml(a.duration)+"</div>":"")
+      +(a.phone?"<div class='svc-meta'>📞 <a href='tel:"+escHtml(a.phone)+"'>"+escHtml(a.phone)+"</a></div>":"")
+      +actionButtons("ad",a._id,a.title||"",a.phone||"")
+      +commentPanel("ad",a._id);
     adsEl.appendChild(d);
   });
-  renderSimple("lostList",lost,function(x){return (x.type||"")+" — "+x.description+" — "+(x.phone||"");});
-  renderSimple("jobList",jobs,function(x){return x.title+" — "+x.description+" — "+x.phone;});
-  renderSimple("inqList",inquiries,function(x){return x.description;});
+  renderSimple("lostList",lost,"🔍",function(x){return (x.type||"")+" — "+x.description+" — "+(x.phone||"");});
+  renderSimple("jobList",jobs,"💼",function(x){return x.title+" — "+x.description+" — "+x.phone;});
+  renderSimple("inqList",inquiries,"❓",function(x){return x.description;});
+  updateCommentsUI();
 }
-function renderSimple(id,arr,fn){
+function renderSimple(id,arr,icon,fn){
   var el=document.getElementById(id); if(!el) return; el.innerHTML="";
-  arr.forEach(function(x){var d=document.createElement("div"); d.className="service"; d.textContent=fn(x); el.appendChild(d);});
+  arr.forEach(function(x){var d=document.createElement("div"); d.className="service"; d.setAttribute("data-icon",icon); d.textContent=fn(x); el.appendChild(d);});
 }
 function openModal(id){document.getElementById(id).classList.add("open");}
 function closeModal(id){document.getElementById(id).classList.remove("open");}
@@ -1024,6 +1175,7 @@ if(dbReady){
   listen("jobs",function(a){jobs=a;});
   listen("lost",function(a){lost=a;});
   listen("inquiries",function(a){inquiries=a;});
+  db.ref("comments").on("value",function(snap){var v=snap.val()||{}; comments=Object.keys(v).map(function(k){var o=v[k]; o._id=k; return o;}).reverse(); updateCommentsUI();});
   db.ref("news").on("value",function(snap){var v=snap.val(); if(v){NEWS=Object.keys(v).map(function(k){return v[k].text||v[k];});} fillTicker();});
   db.ref("settings/heroImage").on("value",function(snap){var v=snap.val(); if(v){var hi=document.getElementById("heroImg"); hi.src=v; hi.style.display="block"; var hf=document.getElementById("heroFallback"); if(hf) hf.style.display="none";}});
   db.ref("settings/logoImage").on("value",function(snap){var v=snap.val(); if(v){document.getElementById("logoImg").src=v;}});
@@ -1115,6 +1267,7 @@ function tickClock(){
   if(hd){try{hd.textContent="الموافق هجريا: "+new Intl.DateTimeFormat("ar-EG-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(d);}catch(e){hd.textContent="";}}
 }
 tickClock(); setInterval(tickClock,1000);
+window.addEventListener("scroll",function(){var b=document.getElementById("toTop"); if(b)b.style.display=window.scrollY>600?"flex":"none";});
 
 var disp=document.getElementById("calcDisplay"), keys=document.getElementById("calcKeys");
 ["7","8","9","÷","4","5","6","×","1","2","3","-","0",".","=","+","C","⌫","%","00"].forEach(function(k){
@@ -1190,5 +1343,6 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=28.65&longitude=30.83&cur
 }).catch(function(){document.getElementById("weatherBox").textContent="تعذر تحميل الطقس الآن، حاول لاحقا";});
 })();
 </script>
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="العودة للأعلى">⬆️</button>
 </body>
 </html>

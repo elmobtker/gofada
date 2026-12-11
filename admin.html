@@ -200,6 +200,12 @@ a{color:#33584e;font-weight:700}
 <div id="contactList"></div>
 </div>
 
+
+<div class="card" id="commentsCard">
+<h2>💬 تعليقات الزوار</h2>
+<p>تعليقات على الموقع والخدمات والإعلانات، مع حذف المخالف منها.</p>
+<div id="commentsList">جاري التحميل...</div>
+</div>
 <div class="card">
 <h2>💾 نسخة احتياطية واستعادة</h2>
 <button onclick="exportBackup()">💾 تنزيل نسخة احتياطية JSON</button>
@@ -571,6 +577,31 @@ function restoreBackup(){
   };
   reader.readAsText(f);
 }
+</script>
+
+<script>
+(function(){
+function escC(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function startComments(){
+  if(typeof db==="undefined"||!db){setTimeout(startComments,800);return;}
+  db.ref("comments").on("value",function(snap){
+    var v=snap.val()||{}, el=document.getElementById("commentsList");
+    var keys=Object.keys(v).reverse();
+    if(!keys.length){el.innerHTML="لا توجد تعليقات بعد";return;}
+    el.innerHTML="";
+    keys.forEach(function(k){
+      var c=v[k], d=document.createElement("div");
+      d.style.cssText="border:1px solid rgba(192,57,43,.35);border-radius:14px;padding:10px 12px;margin:8px 0";
+      var where=c.targetType==="site"?"على الموقع":(c.targetType==="service"?"على خدمة":"على إعلان");
+      d.innerHTML="<b>"+escC(c.name||"من أهل قفادة")+"</b> — "+where+(c.rating?" — تقييم "+escC(c.rating)+"/5":"")+"<div>"+escC(c.text)+"</div>";
+      var btn=document.createElement("button"); btn.textContent="🗑️ حذف التعليق";
+      btn.onclick=function(){if(confirm("حذف هذا التعليق؟"))db.ref("comments/"+k).remove();};
+      d.appendChild(btn); el.appendChild(d);
+    });
+  });
+}
+startComments();
+})();
 </script>
 </body>
 </html>
