@@ -101,6 +101,8 @@ a{color:#33584e;font-weight:700}
 <input id="txtHeroTitle" placeholder="كل خدمات قفادة… في جيبك">
 <label>النص تحت العنوان الرئيسي</label>
 <textarea id="txtHeroSubtitle" rows="2" placeholder="ابحث عن أي خدمة في القرية، أو أضف خدمتك مباشرة وتظهر فورا في الدليل بدون انتظار موافقة."></textarea>
+<label>أخلاقيات الاستخدام — اكتب كل بند في سطر مستقل، واتركها فارغة لاستخدام النص الأصلي</label>
+<textarea id="txtEthics" rows="8" placeholder="اكتب بيانات صحيحة وحقيقية عن خدمتك أو إعلانك&#10;لا تنشر باسم غيرك&#10;احترم أهل القرية في كلامك"></textarea>
 <button onclick="saveTheme()">🎨 حفظ الشكل والألوان والنصوص</button>
 <button onclick="resetTheme()">↩️ إرجاع الشكل الأصلي</button>
 <p id="themeMsg" class="msg"></p>
@@ -330,7 +332,8 @@ function saveTheme(){
   var texts={
     siteTitle:document.getElementById("txtSiteTitle").value.trim(),
     heroTitle:document.getElementById("txtHeroTitle").value.trim(),
-    heroSubtitle:document.getElementById("txtHeroSubtitle").value.trim()
+    heroSubtitle:document.getElementById("txtHeroSubtitle").value.trim(),
+    ethics:document.getElementById("txtEthics").value.trim()
   };
   db.ref("settings/theme").set(theme).then(function(){return db.ref("settings/texts").set(texts);}).then(function(){
     document.getElementById("themeMsg").textContent="تم حفظ الشكل والألوان والنصوص وظهرت فورا في الموقع";
@@ -350,6 +353,7 @@ function resetTheme(){
     document.getElementById("txtSiteTitle").value="";
     document.getElementById("txtHeroTitle").value="";
     document.getElementById("txtHeroSubtitle").value="";
+    document.getElementById("txtEthics").value="";
     document.getElementById("themeMsg").textContent="تم إرجاع الشكل الأصلي";
   });
 }
@@ -378,6 +382,7 @@ function loadSettings(){
     document.getElementById("txtSiteTitle").value=t.siteTitle||"";
     document.getElementById("txtHeroTitle").value=t.heroTitle||"";
     document.getElementById("txtHeroSubtitle").value=t.heroSubtitle||"";
+    document.getElementById("txtEthics").value=t.ethics||"";
   });
 }
 
