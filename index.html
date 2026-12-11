@@ -692,6 +692,26 @@ img,video{max-width:100%}
 #tools .note:nth-child(8)::before{content:"📏"}
 body.dark #tools .note{background:#243040 !important}
 </style>
+
+<style>
+/* حكمة اليوم أصغر وعائمة دون مساحة جانبية */
+body{padding-left:0 !important}
+@media(min-width:1024px){
+  #wisdomFrame{position:fixed !important;left:12px !important;top:112px !important;width:212px !important;max-width:212px !important;margin:0 !important;z-index:55;padding:16px 12px 12px !important;border-radius:64px 64px 18px 18px !important;box-shadow:0 14px 30px rgba(90,70,20,.30) !important;background:linear-gradient(180deg,rgba(255,253,244,.96),rgba(243,236,215,.96)) !important}
+  #wisdomFrame h2{font-size:17px !important;margin-bottom:2px !important}
+  #wisdomDate{font-size:13px}
+  #wisdomHijri{font-size:12px}
+  .wisdom-divider{margin:3px 0 !important;font-size:12px}
+  #wisdomTheme{font-size:12px;padding:1px 10px}
+  #wisdomText{font-size:15px !important;line-height:1.75 !important;margin:6px 0 2px !important}
+  #wisdomSource{font-size:11px}
+  #wisdomNext{margin-top:7px !important;min-height:36px !important;padding:5px 12px !important;font-size:13px !important}
+}
+@media(max-width:1023px){
+  #wisdomFrame{position:relative !important;width:auto !important;max-width:560px !important;margin:14px auto !important;padding:18px 14px 14px !important}
+  #wisdomText{font-size:16px !important;line-height:1.8 !important}
+}
+</style>
 </head>
 <body>
 
