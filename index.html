@@ -545,6 +545,28 @@ body.dark .share-box{background:#1f2937}
 .share-grid .s-ico{font-size:30px;line-height:1}
 .share-close{width:100%;margin-top:14px}
 </style>
+
+<style>
+/* برواز إسلامي: تاريخ اليوم وحكمة يومية في يسار المستخدم */
+#wisdomFrame{position:relative;background:linear-gradient(180deg,#fffdf4,#f3ecd7);border:3px double #b8860b;outline:2px solid #14532d;outline-offset:4px;border-radius:90px 90px 22px 22px;padding:26px 18px 18px;text-align:center;box-shadow:0 10px 26px rgba(90,70,20,.22);margin:18px auto;max-width:640px}
+body.dark #wisdomFrame{background:linear-gradient(180deg,#243428,#1c2a20);color:#f3ecd7}
+#wisdomFrame::before{content:"۞";position:absolute;top:6px;inset-inline-start:14px;color:#b8860b;font-size:22px}
+#wisdomFrame::after{content:"۞";position:absolute;top:6px;inset-inline-end:14px;color:#b8860b;font-size:22px}
+#wisdomFrame h2{margin:0 0 6px;color:#14532d;font-size:21px}
+body.dark #wisdomFrame h2{color:#f3ecd7}
+#wisdomDate{font-weight:800;color:#7a5a12}
+body.dark #wisdomDate{color:#e7cf8a}
+#wisdomHijri{font-size:14px;opacity:.85}
+.wisdom-divider{color:#b8860b;letter-spacing:6px;margin:8px 0}
+#wisdomTheme{display:inline-block;background:#14532d;color:#fff;border-radius:999px;padding:2px 14px;font-weight:800;font-size:13px}
+#wisdomText{font-size:19px;line-height:2;font-weight:700;margin:10px 0 4px}
+#wisdomSource{font-size:13px;opacity:.8}
+#wisdomNext{margin-top:12px}
+#wisdomClose{position:absolute;bottom:8px;inset-inline-end:10px;background:transparent;border:0;box-shadow:none;color:#7a5a12;font-size:15px;cursor:pointer;padding:2px 6px}
+@media(min-width:1280px){
+  #wisdomFrame{position:fixed;left:14px;top:128px;width:238px;max-width:238px;margin:0;z-index:55}
+}
+</style>
 </head>
 <body>
 
@@ -755,6 +777,19 @@ body.dark .share-box{background:#1f2937}
 </div>
 </div>
 
+
+
+<aside id="wisdomFrame" aria-label="حكمة اليوم">
+<h2>🌙 حكمة اليوم</h2>
+<div id="wisdomDate"></div>
+<div id="wisdomHijri"></div>
+<div class="wisdom-divider">✦ ✦ ✦</div>
+<span id="wisdomTheme"></span>
+<div id="wisdomText"></div>
+<div id="wisdomSource"></div>
+<button class="btn" id="wisdomNext" onclick="nextWisdom()">📖 حكمة أخرى</button>
+<button id="wisdomClose" onclick="document.getElementById('wisdomFrame').style.display='none'" title="إخفاء البرواز">✕</button>
+</aside>
 
 <div class="card" id="site-comments">
 <h2>💬 تعليقات أهل قفادة</h2>
@@ -1388,5 +1423,53 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=28.65&longitude=30.83&cur
 <button class="btn share-close" onclick="closeShare()">إغلاق</button>
 </div>
 </div>
+
+<script>
+var WISDOMS=[
+["الصدق","«عليكم بالصدق، فإن الصدق يهدي إلى البر، وإن البر يهدي إلى الجنة»","متفق عليه"],
+["الأمانة","«أدِّ الأمانة إلى من ائتمنك، ولا تخن من خانك»","رواه أبو داود والترمذي"],
+["حسن الخلق","«أكمل المؤمنين إيمانا أحسنهم خلقا»","رواه الترمذي"],
+["الأخوة","«المؤمن للمؤمن كالبنيان يشد بعضه بعضا»","متفق عليه"],
+["حب الخير للآخرين","«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»","متفق عليه"],
+["علو الهمة","«احرص على ما ينفعك، واستعن بالله ولا تعجز»","رواه مسلم"],
+["حقوق الجار","«ما زال جبريل يوصيني بالجار حتى ظننت أنه سيورثه»","متفق عليه"],
+["الدين المعاملة","«الدين النصيحة»","رواه مسلم"],
+["الصدق","﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ﴾","سورة التوبة، الآية 119"],
+["الأمانة","﴿وَأَوْفُوا بِالْعَهْدِ ۖ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا﴾","سورة الإسراء، الآية 34"],
+["حسن الخلق","«اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن»","رواه الترمذي"],
+["الأخوة","﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾","سورة المائدة، الآية 2"],
+["حب الخير للآخرين","«المسلم من سلم المسلمون من لسانه ويده»","متفق عليه"],
+["علو الهمة","﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾","سورة طه، الآية 114"],
+["حقوق الجار","«من كان يؤمن بالله واليوم الآخر فليكرم جاره»","متفق عليه"],
+["الدين المعاملة","﴿إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ﴾","سورة النحل، الآية 90"],
+["الإخلاص","«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»","متفق عليه"],
+["الصبر","﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾","سورة البقرة، الآية 153"],
+["بر الوالدين","﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾","سورة الإسراء، الآية 23"],
+["الكلمة الطيبة","«من كان يؤمن بالله واليوم الآخر فليقل خيرا أو ليصمت»","متفق عليه"],
+["المداومة على الخير","«أحب الأعمال إلى الله أدومها وإن قل»","متفق عليه"],
+["طلب العلم","«خيركم من تعلم القرآن وعلّمه»","رواه البخاري"],
+["الطهارة","«الطهور شطر الإيمان»","رواه مسلم"],
+["الأمل","﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾","سورة الشرح، الآية 6"],
+["الصدق","«دع ما يريبك إلى ما لا يريبك، فإن الصدق طمأنينة»","رواه الترمذي"],
+["حسن الخلق","«ما من شيء أثقل في ميزان المؤمن يوم القيامة من خلق حسن»","رواه أبو داود والترمذي"],
+["الأخوة","«مثل المؤمنين في توادهم وتراحمهم وتعاطفهم مثل الجسد»","متفق عليه"],
+["علو الهمة","«المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف، وفي كل خير»","رواه مسلم"],
+["الدين المعاملة","«يسّروا ولا تعسّروا، وبشّروا ولا تنفّروا»","متفق عليه"],
+["حب الخير للآخرين","«أحب الناس إلى الله أنفعهم للناس»","رواه الطبراني"]
+];
+var wisdomOffset=0;
+function showWisdom(){
+  var now=new Date();
+  var dayNum=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+  var w=WISDOMS[(dayNum+wisdomOffset)%WISDOMS.length];
+  document.getElementById("wisdomTheme").textContent=w[0];
+  document.getElementById("wisdomText").textContent=w[1];
+  document.getElementById("wisdomSource").textContent=w[2];
+  document.getElementById("wisdomDate").textContent=now.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  try{document.getElementById("wisdomHijri").textContent="الموافق "+new Intl.DateTimeFormat("ar-EG-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now);}catch(e){}
+}
+function nextWisdom(){wisdomOffset++;showWisdom();}
+showWisdom();
+</script>
 </body>
 </html>
