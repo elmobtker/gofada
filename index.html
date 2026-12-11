@@ -532,6 +532,19 @@ body.dark .comment-item b{color:#86efac}
 .grid{gap:16px}
 .cat-btn{min-height:118px}
 </style>
+
+<style>
+/* مشاركة على وسائل التواصل */
+#shareSheet{position:fixed;inset:0;background:rgba(15,40,30,.55);z-index:200;display:none;align-items:flex-end;justify-content:center}
+#shareSheet.open{display:flex}
+.share-box{background:#f4f9ff;width:min(480px,94vw);border-radius:24px 24px 0 0;padding:20px 18px 26px;border:2px solid rgba(192,57,43,.45);border-bottom:0;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+body.dark .share-box{background:#1f2937}
+.share-box h3{margin:0 0 14px;text-align:center}
+.share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.share-grid a,.share-grid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:18px;text-decoration:none;font-weight:800;font-size:15px;color:#14532d;background:#bbf7d0;background-image:linear-gradient(180deg,#dcfce7,#86efac);box-shadow:0 5px 0 #22c55e;border:0;cursor:pointer;font-family:inherit}
+.share-grid .s-ico{font-size:30px;line-height:1}
+.share-close{width:100%;margin-top:14px}
+</style>
 </head>
 <body>
 
@@ -1032,12 +1045,27 @@ function sendSiteComment(){
   if(dbReady){db.ref("comments").push(data).then(function(){msg.textContent="تم نشر تعليقك، شكرا لك";document.getElementById("siteCommentText").value="";}).catch(function(e){msg.textContent="تعذر النشر: "+e.message;});}
   else{msg.textContent="التعليقات تحتاج الاتصال بقاعدة البيانات";}
 }
+var shareData={title:"",text:"",url:""};
 function shareItem(name){
   var url=location.origin+location.pathname+"?q="+encodeURIComponent(name);
-  var text="شوف خدمة «"+name+"» في دليل خدمات قرية قفادة: "+url;
-  if(navigator.share){navigator.share({title:name,text:text,url:url}).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(text);alert("تم نسخ رابط الخدمة، الصقه وشاركه");}
-  else{prompt("انسخ الرابط وشاركه",url);}
+  shareData={title:name,text:"شوف «"+name+"» في دليل خدمات قرية قفادة",url:url};
+  var full=shareData.text+": "+url;
+  document.getElementById("shareFb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)+"&quote="+encodeURIComponent(shareData.text);
+  document.getElementById("shareWa").href="https://wa.me/?text="+encodeURIComponent(full);
+  document.getElementById("shareTg").href="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(shareData.text);
+  document.getElementById("shareX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(shareData.text)+"&url="+encodeURIComponent(url);
+  document.getElementById("shareMsg").textContent="";
+  document.getElementById("shareNative").style.display=navigator.share?"flex":"none";
+  document.getElementById("shareSheet").classList.add("open");
+}
+function closeShare(){document.getElementById("shareSheet").classList.remove("open");}
+function copyShareLink(){
+  var full=shareData.text+": "+shareData.url;
+  if(navigator.clipboard){navigator.clipboard.writeText(full).then(function(){document.getElementById("shareMsg").textContent="تم نسخ الرابط، الصقه في أي مكان";});}
+  else{prompt("انسخ الرابط وشاركه",shareData.url);}
+}
+function nativeShare(){
+  if(navigator.share){navigator.share({title:shareData.title,text:shareData.text,url:shareData.url}).then(closeShare).catch(function(){});}
 }
 function updateCommentsUI(){
   document.querySelectorAll("[data-comment-count]").forEach(function(el){
@@ -1344,5 +1372,21 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=28.65&longitude=30.83&cur
 })();
 </script>
 <button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="العودة للأعلى">⬆️</button>
+
+<div id="shareSheet" onclick="if(event.target===this)closeShare()">
+<div class="share-box">
+<h3>🔗 شارك على وسائل التواصل</h3>
+<div class="share-grid">
+<a id="shareFb" target="_blank" rel="noopener" href="#"><span class="s-ico">📘</span>فيسبوك</a>
+<a id="shareWa" target="_blank" rel="noopener" href="#"><span class="s-ico">💬</span>واتساب</a>
+<a id="shareTg" target="_blank" rel="noopener" href="#"><span class="s-ico">✈️</span>تيليجرام</a>
+<a id="shareX" target="_blank" rel="noopener" href="#"><span class="s-ico">🐦</span>إكس</a>
+<button type="button" onclick="copyShareLink()"><span class="s-ico">📋</span>نسخ الرابط</button>
+<button type="button" id="shareNative" onclick="nativeShare()"><span class="s-ico">📤</span>مشاركة أخرى</button>
+</div>
+<div id="shareMsg" style="text-align:center;margin-top:10px;font-weight:700"></div>
+<button class="btn share-close" onclick="closeShare()">إغلاق</button>
+</div>
+</div>
 </body>
 </html>
