@@ -426,6 +426,31 @@ body.dark .stats div{background:#2a3441 !important;color:#e5e7eb !important;box-
 body.dark .stats b{color:#fff !important}
 body.dark .stats div small,body.dark .stats div span{color:#d1d5db !important}
 </style>
+
+<style>
+/* تحديث 2026-12-11: خلفية زرقاء خفيفة، أيقونات تصنيفات أكبر، أزرار موحدة بلون زهري */
+body:not(.dark){background:#e8f3fe !important;background-image:linear-gradient(180deg,#eaf4ff,#d9ecfc) !important;color:#33475b !important}
+body:not(.dark) header{background:#dbeafe !important}
+body:not(.dark) .topbar{background:#eaf4ff !important}
+body:not(.dark) footer,body:not(.dark) .ticker{background:#dbeafe !important;color:#3a5a7a !important}
+body:not(.dark) .ticker-label{background:#bfdbfe !important;color:#1e3a5f !important}
+body:not(.dark) .card,body:not(.dark) .service,body:not(.dark) .modal .box,body:not(.dark) #add,body:not(.dark) #near,body:not(.dark) #emergency,body:not(.dark) #services,body:not(.dark) #ads-section,body:not(.dark) #lost,body:not(.dark) #jobs,body:not(.dark) #inquiry,body:not(.dark) #prayer-section,body:not(.dark) #contact,body:not(.dark) .stats div{background:#f4f9ff !important}
+body:not(.dark) .emerg a,body:not(.dark) .prayer div,body:not(.dark) .note,body:not(.dark) .db-banner{background:#eaf4ff !important}
+body:not(.dark) .cta{background:#dbeafe !important}
+body:not(.dark) input,body:not(.dark) select,body:not(.dark) textarea{background:#ffffff !important;border-color:#bfdbfe !important}
+/* كل الأزرار بخلفية واحدة مميزة بلون زهري */
+button,.btn,.btn2,.btn-ghost,.add-btn,.icon-btn,.nav-pill a,.chip,.cta a,.search-row .btn,.share-row button,#contact .btn,.modal .btn,.modal .btn2,.modal .btn-ghost,.cat-btn{background:#f9c5d5 !important;background-image:linear-gradient(180deg,#fbcfe8,#f9a8c9) !important;color:#7a2340 !important;border:0 !important;box-shadow:0 2px 8px rgba(190,90,130,.22) !important}
+button:hover,.btn:hover,.nav-pill a:hover,.cat-btn:hover{background:#f9a8c9 !important;background-image:linear-gradient(180deg,#f9a8c9,#f472b6) !important;color:#831843 !important}
+.nav-pill a.on,.cat-btn.on{outline:2px solid #db2777 !important;outline-offset:1px !important}
+/* أيقونات تصنيفات الخدمات أكبر */
+#cats{gap:12px !important}
+.cat-btn{padding:16px 8px !important;font-size:15px !important;font-weight:700 !important;border-radius:20px !important;gap:10px !important}
+.cat-icon{width:64px !important;height:64px !important;font-size:32px !important;border-radius:18px !important}
+@media(max-width:760px){.cat-btn{padding:12px 4px !important;font-size:14px !important}.cat-icon{width:52px !important;height:52px !important;font-size:26px !important;border-radius:14px !important}}
+/* الوضع الليلي يبقى مقروءا */
+body.dark{background:#1f2937 !important;background-image:none !important;color:#e5e7eb !important}
+body.dark .cat-btn{background:#f9c5d5 !important;background-image:linear-gradient(180deg,#fbcfe8,#f9a8c9) !important;color:#7a2340 !important}
+</style>
 </head>
 <body>
 
