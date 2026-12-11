@@ -479,6 +479,15 @@ body .quick-links a{padding:7px 13px !important;border-radius:999px !important;t
 body input[type=file]::file-selector-button{background:#f9c5d5 !important;background-image:linear-gradient(180deg,#fbcfe8,#f9a8c9) !important;color:#7a2340 !important;border:0 !important;border-radius:999px !important;padding:7px 13px !important;font-family:inherit !important;font-weight:600 !important;cursor:pointer !important}
 body:not(.dark) .emerg a:hover,body .method-choice label:hover,body .quick-links a:hover{background:#f9a8c9 !important;background-image:linear-gradient(180deg,#f9a8c9,#f472b6) !important;color:#831843 !important}
 </style>
+
+<style>
+/* تحديث 2026-12-11: أزرار خضراء خفيفة بارزة */
+body button,body .btn,body .btn2,body .btn-ghost,body .add-btn,body .icon-btn,body .chip,body .cta a,body .search-row .btn,body #contact .btn,body .modal .btn,body .modal .btn2,body .modal .btn-ghost,body .nav-pill a,body .nav-pill a:nth-child(1),body .nav-pill a:nth-child(2),body .nav-pill a:nth-child(3),body .nav-pill a:nth-child(4),body .nav-pill a:nth-child(5),body .nav-pill a:nth-child(6),body .nav-pill a:nth-child(7),body .share-row button,body .share-row button:nth-child(1),body .share-row button:nth-child(2),body #contact .share-row a,body #contact .share-row a:nth-child(1),body #contact .share-row a:nth-child(2),body #add .btn,body #add .btn2,body #add .btn-ghost,body #add .btn-ghost:nth-of-type(1),body #add .btn-ghost:nth-of-type(2),body #near .btn-ghost,body #lost .btn,body #jobs .btn,body #inquiry .btn-ghost,body #adsEmpty .btn2,body:not(.dark) .emerg a,body .emerg a,body .method-choice label,body .quick-links a,body:not(.dark) .prayer div,body .prayer div{background:#bbf7d0 !important;background-image:linear-gradient(180deg,#dcfce7,#86efac) !important;color:#14532d !important;border-color:transparent !important;box-shadow:0 5px 0 #22c55e,0 10px 18px rgba(34,197,94,.35) !important;transform:translateY(0) !important}
+body .cat-btn{background:#bbf7d0 !important;background-image:linear-gradient(180deg,#dcfce7,#86efac) !important;color:#14532d !important;border:3px solid #c0392b !important;box-shadow:0 5px 0 #22c55e,0 10px 18px rgba(34,197,94,.35) !important}
+body button:hover,body .btn:hover,body .nav-pill a:hover,body .cat-btn:hover,body .emerg a:hover,body .quick-links a:hover{background:#86efac !important;background-image:linear-gradient(180deg,#bbf7d0,#4ade80) !important;color:#14532d !important;transform:translateY(-2px) !important;box-shadow:0 7px 0 #22c55e,0 14px 22px rgba(34,197,94,.40) !important}
+body button:active,body .btn:active,body .cat-btn:active{transform:translateY(3px) !important;box-shadow:0 2px 0 #22c55e,0 6px 12px rgba(34,197,94,.30) !important}
+body input[type=file]::file-selector-button{background:#bbf7d0 !important;background-image:linear-gradient(180deg,#dcfce7,#86efac) !important;color:#14532d !important;box-shadow:0 4px 0 #22c55e !important}
+</style>
 </head>
 <body>
 
@@ -885,7 +894,7 @@ function nearest(){
 function applyAdminTheme(t){
   var old=document.getElementById("adminTheme"); if(old)old.remove();
   if(!t)return;
-  var bg=t.bg||"#e8f3fe", btn=t.button||"#f9c5d5", btnText=t.buttonText||"#7a2340",
+  var bg=t.bg||"#e8f3fe", btn=t.button||"#bbf7d0", btnText=t.buttonText||"#14532d",
       border=t.border||"#c0392b", heading=t.heading||"#33584e", icon=parseInt(t.iconSize,10)||64;
   var css="body:not(.dark){background:"+bg+" !important;background-image:none !important}"
     +"body h1,body h2,body h3,body .logo-title{color:"+heading+" !important}"
