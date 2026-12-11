@@ -657,6 +657,16 @@ img,video{max-width:100%}
   .hero-img img{min-height:240px !important;height:240px !important}
 }
 </style>
+
+<style>
+/* إصلاح ترويسة الموبايل: أزرار التنقل في صفوف قصيرة لا صف لكل زر */
+@media(max-width:900px){
+  .top-in .nav-pill a{flex:1 1 29% !important;max-width:32%}
+}
+@media(max-width:380px){
+  .top-in .nav-pill a{flex:1 1 45% !important;max-width:48%}
+}
+</style>
 </head>
 <body>
 
