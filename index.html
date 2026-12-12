@@ -988,6 +988,19 @@ body #prayer div:nth-child(4){background:linear-gradient(180deg,#fed7aa,#ffedd5)
 body #prayer div:nth-child(5){background:linear-gradient(180deg,#fda4af,#fdba74) !important}
 body #prayer div:nth-child(6){background:linear-gradient(180deg,#c7d2fe,#e0e7ff) !important}
 </style>
+
+<style>
+/* شكل مستند الطباعة: خلفية بيضاء ومستطيل أسود متوسط حول كل خدمة وعنوان كبير في الوسط */
+@media print{
+  body{background:#ffffff !important}
+  #printArea{background:#ffffff !important;color:#000000 !important}
+  #printArea h1{color:#000000 !important}
+  #printArea h2{color:#000000 !important;border-bottom:2px solid #000000 !important;text-align:center}
+  #printArea .print-item{border:2px solid #000000 !important;border-radius:0 !important;background:#ffffff !important;padding:12px 16px !important;margin:10px 0 !important}
+  #printArea .print-item b{display:block;text-align:center;font-size:22px !important;font-weight:900 !important;color:#000000 !important;margin-bottom:6px}
+  #printArea .print-sub,#printArea .print-foot{color:#000000 !important}
+}
+</style>
 </head>
 <body>
 
