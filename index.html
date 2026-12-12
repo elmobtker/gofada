@@ -1044,6 +1044,15 @@ body.dark .info-table tr:nth-child(even) td{background:#243040}
 body .svc-name{text-align:center !important;font-weight:800 !important}
 body .svc-head{justify-content:center !important;text-align:center}
 </style>
+
+<style>
+/* أزرار الفريم البيضاوي صفان فقط: إدخالات ثم استعراض وباقي الأزرار */
+.top-frame .btn-row{flex-wrap:nowrap !important}
+.top-frame .btn-row a,.top-frame .btn-row button{flex:1 1 0 !important;min-width:0;text-align:center;white-space:nowrap;font-size:12.5px !important;padding:6px 4px !important}
+@media(max-width:760px){
+  .top-frame .btn-row a,.top-frame .btn-row button{font-size:10px !important;padding:6px 2px !important}
+}
+</style>
 </head>
 <body>
 
@@ -1063,24 +1072,24 @@ body .svc-head{justify-content:center !important;text-align:center}
 <div class="top-frame">
 <nav class="nav-pill" id="navPill">
 <div class="btn-row">
-<a class="on" href="#home">🏠 الرئيسية</a>
 <a href="#" onclick="openModal('serviceModal');return false">🛎️ إضافة خدمة</a>
 <a href="#" onclick="openModal('adModal');return false">📢 إضافة إعلان</a>
 <a href="#" onclick="openModal('jobModal');return false">💼 إضافة وظيفة</a>
 <a href="#" onclick="openModal('lostModal');return false">🔍 إضافة مفقودات</a>
-<a href="#inquiry">❓ استفسارات</a>
+<a href="#" onclick="openModal('inquiryModal');return false">❓ إضافة استفسار</a>
+<a href="#" onclick="openModal('doctorModal');return false">🩺 إضافة طبيب</a>
 </div>
 <div class="btn-row">
-<a href="#contact">📩 اتصل بنا</a>
-<a href="#emergency">📞 أرقام مهمة</a>
-<a href="#tools">🧰 خدمات مفيدة</a>
-<a href="#ethics">🤝 أخلاقيات الاستخدام</a>
-</div>
-<div class="btn-row">
+<a class="on" href="#home">🏠 الرئيسية</a>
 <a href="#services">🛎️ الخدمات</a>
 <a href="#doctors">🩺 دليل الأطباء</a>
 <a href="#lost">🔍 مفقودات</a>
 <a href="#jobs">💼 وظائف</a>
+<a href="#inquiry">❓ استفسارات</a>
+<a href="#contact">📩 اتصل بنا</a>
+<a href="#emergency">📞 أرقام مهمة</a>
+<a href="#tools">🧰 خدمات مفيدة</a>
+<a href="#ethics">🤝 أخلاقيات الاستخدام</a>
 <a href="#site-comments">💬 التعليقات</a>
 <a href="add-service.mp4" target="_blank" rel="noopener">🎬 كيف تضيف خدمتك</a>
 <a href="add-ad.mp4" target="_blank" rel="noopener">🎬 كيف تضيف إعلانك</a>
