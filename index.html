@@ -936,6 +936,15 @@ body .svc-actions a,body .svc-actions button{font-size:13.5px !important;padding
   .top-frame .btn-row a,.top-frame .btn-row button{flex:1 1 30% !important;max-width:32% !important}
 }
 </style>
+
+<style>
+/* مواقيت الصلاة: أيقونة وخلفية معبرة لكل صلاة وتوقيت نصف الحجم بارز */
+body #prayer div{border-radius:16px !important;padding:12px 6px !important;box-shadow:0 4px 10px rgba(0,0,0,.10) !important}
+body #prayer .prayer-icon{display:block;font-size:30px;line-height:1.2}
+body #prayer .prayer-name{display:block;font-size:17px;font-weight:900;color:#14532d}
+body #prayer .prayer-time{display:block;font-size:11px !important;font-weight:900 !important;color:#b91c1c !important;letter-spacing:.3px}
+body.dark #prayer .prayer-name{color:#14532d}
+</style>
 </head>
 <body>
 
@@ -1658,9 +1667,9 @@ if(dbReady){
 function fmt12(s){var m=String(s).match(/(\d{1,2}):(\d{2})/); if(!m)return s; var h=parseInt(m[1],10); var ap=h<12?"صباحا":"مساء"; h=h%12; if(h===0)h=12; return h+":"+m[2]+" "+ap;}
 fetch("https://api.aladhan.com/v1/timingsByCity?city=Minya&country=Egypt&method=5").then(function(r){return r.json();}).then(function(j){
   var t=j.data.timings; var el=document.getElementById("prayer");
-  var names={Fajr:"الفجر",Sunrise:"الشروق",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
+  var names={Fajr:["الفجر","🌅","linear-gradient(180deg,#fde68a,#fca5a5)"],Sunrise:["الشروق","☀️","linear-gradient(180deg,#fef3c7,#fde68a)"],Dhuhr:["الظهر","🌤️","linear-gradient(180deg,#bae6fd,#e0f2fe)"],Asr:["العصر","🌞","linear-gradient(180deg,#fed7aa,#ffedd5)"],Maghrib:["المغرب","🌆","linear-gradient(180deg,#fda4af,#fdba74)"],Isha:["العشاء","🌃","linear-gradient(180deg,#c7d2fe,#e0e7ff)"]};
   el.innerHTML="";
-  Object.keys(names).forEach(function(k){var d=document.createElement("div"); d.innerHTML="<span>"+names[k]+"</span><b>"+fmt12(t[k])+"</b>"; el.appendChild(d);});
+  Object.keys(names).forEach(function(k){var d=document.createElement("div"); d.style.background=names[k][2]; d.innerHTML="<span class='prayer-icon'>"+names[k][1]+"</span><span class='prayer-name'>"+names[k][0]+"</span><b class='prayer-time'>"+fmt12(t[k])+"</b>"; el.appendChild(d);});
 }).catch(function(){document.getElementById("prayer").innerHTML="<div>تعذر تحميل المواقيت الآن</div>";});
 
 var ADMIN_EMAIL="mobtker@gmail.com";
