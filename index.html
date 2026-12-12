@@ -899,6 +899,43 @@ body.dark #emergency{background:#14532d !important}
   .top-in .title-tools .icon-btn{font-size:12px !important;padding:4px 8px !important;min-height:0 !important;text-align:center}
 }
 </style>
+
+<style>
+/* الطباعة */
+#printArea{display:none}
+@media print{
+  body>*{display:none !important}
+  #printArea{display:block !important;direction:rtl;text-align:right;color:#111;font-family:Tajawal,Cairo,sans-serif;padding:10px}
+  #printArea h1{font-size:24px;text-align:center;color:#14532d;margin:0 0 4px}
+  #printArea .print-sub{text-align:center;color:#555;margin:0 0 16px}
+  #printArea h2{font-size:19px;color:#0f766e;border-bottom:2px solid #0f766e;padding-bottom:4px;margin:20px 0 10px}
+  #printArea .print-item{border:1px solid #bbb;border-radius:10px;padding:10px 14px;margin:8px 0;page-break-inside:avoid;line-height:1.8}
+  #printArea .print-item b{font-size:17px}
+  #printArea .print-foot{text-align:center;color:#555;margin-top:20px;font-size:13px}
+}
+</style>
+
+<style>
+/* تصغير الأزرار وتقليل الصفوف وتحسين العرض */
+.top-frame{padding:12px 26px !important}
+.top-frame .nav-pill{gap:6px !important}
+.top-frame .btn-row{gap:6px !important}
+.top-frame .btn-row a,.top-frame .btn-row button{font-size:13px !important;padding:6px 12px !important;min-height:34px !important;border-radius:999px !important}
+body .btn,body .btn2,body .btn-ghost,body .add-btn{font-size:14px !important;padding:7px 14px !important;min-height:38px !important}
+body .svc-actions a,body .svc-actions button{font-size:13.5px !important;padding:6px 10px !important;min-height:36px !important}
+.footer-links a{font-size:13px !important;padding:6px 12px !important;min-height:34px !important}
+.wrap{max-width:1120px !important}
+.card{padding:18px !important}
+@media(max-width:760px){
+  .top-frame{padding:12px 12px !important;border-radius:36px !important}
+  .top-frame .btn-row a,.top-frame .btn-row button{flex:1 1 22% !important;max-width:24% !important;font-size:11.5px !important;padding:6px 4px !important;min-height:36px !important}
+  body .btn,body .btn2,body .btn-ghost{font-size:13px !important;padding:7px 10px !important}
+  .card{padding:14px !important}
+}
+@media(max-width:420px){
+  .top-frame .btn-row a,.top-frame .btn-row button{flex:1 1 30% !important;max-width:32% !important}
+}
+</style>
 </head>
 <body>
 
@@ -1012,6 +1049,11 @@ body.dark #emergency{background:#14532d !important}
 <h2>تصنيفات الخدمات — 28 تصنيفا يغطي كل احتياجات القرية</h2>
 <div style="text-align:center;margin:10px 0"><button class="btn" id="catsToggle" onclick="toggleCats()">👁️ إظهار التصنيفات</button></div>
 <div class="chips" id="cats" style="display:none"></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0">
+<button class="btn" onclick="printCategory()">🖨️ طباعة خدمات التصنيف الحالي</button>
+<button class="btn" onclick="printFullDirectory()">🖨️ طباعة الدليل كاملا</button>
+</div>
+<p style="text-align:center;margin:0 0 8px">للطباعة على برنتر أو الحفظ ملف PDF: اضغط زر الطباعة ثم اختر الطابعة أو «حفظ بتنسيق PDF» من نافذة الطباعة. وكل بطاقة خدمة فيها زر طباعة خاص بها.</p>
 <div id="list" class="grid" style="margin-top:12px"></div>
 <div id="empty" class="empty">
 <strong>الدليل لسه فاضي — كن أول واحد</strong><br>
@@ -1503,6 +1545,7 @@ function render(){
       +(s.hours?"<div class='svc-meta'>🕐 "+escHtml(s.hours)+"</div>":"")
       +(s.phone?"<div class='svc-meta'>📞 <a href='tel:"+escHtml(s.phone)+"'>"+escHtml(s.phone)+"</a></div>":"")
       +actionButtons("service",s._id,s.name||"",s.phone||"")
+      +"<div class='svc-actions'><button class='btn' onclick=\"printService('"+s._id+"')\">🖨️ طباعة هذه الخدمة / PDF</button></div>"
       +commentPanel("service",s._id);
     list.appendChild(d);
   });
@@ -2140,6 +2183,80 @@ document.getElementById("doctorForm").addEventListener("submit",function(e){
     renderDoctors();done();
   }
 });
+</script>
+<div id="printArea"></div>
+
+<script>
+/* طباعة خدمة أو تصنيف أو الدليل كاملا على برنتر أو PDF */
+function printItemHtml(title,lines){
+  return "<div class='print-item'><b>"+escHtml(title)+"</b><br>"+lines.filter(Boolean).join("<br>")+"</div>";
+}
+function servicePrintHtml(s){
+  return printItemHtml(s.name||"",[
+    s.category?"التصنيف: "+escHtml(s.category):"",
+    s.description?escHtml(s.description):"",
+    s.address?"العنوان: "+escHtml(s.address):"",
+    s.hours?"المواعيد: "+escHtml(s.hours):"",
+    s.phone?"الهاتف: "+escHtml(s.phone):"",
+    s.whatsapp&&s.whatsapp!==s.phone?"واتساب: "+escHtml(s.whatsapp):"",
+    s.owner?"صاحب الخدمة: "+escHtml(s.owner):""
+  ]);
+}
+function doPrint(title,bodyHtml){
+  var area=document.getElementById("printArea");
+  var now=new Date();
+  area.innerHTML="<h1>دليل خدمات قرية قفادة - مركز مغاغة - محافظة المنيا</h1>"
+    +"<p class='print-sub'>"+escHtml(title)+" — طبع بتاريخ "+now.toLocaleDateString("ar-EG")+"</p>"
+    +bodyHtml
+    +"<p class='print-foot'>من دليل خدمات قرية قفادة: elmobtker.github.io/gofada — الإضافة مجانية لكل أهل القرية</p>";
+  window.print();
+}
+function printService(id){
+  var s=services.filter(function(x){return x._id===id;})[0];
+  if(!s)return;
+  doPrint("بطاقة خدمة",servicePrintHtml(s));
+}
+function printCategory(){
+  var cat=(typeof activeCat!=="undefined"&&activeCat&&activeCat!=="الكل")?activeCat:"";
+  var list=cat?services.filter(function(s){return s.category===cat;}):services.slice();
+  if(!list.length){alert("لا توجد خدمات منشورة في هذا التصنيف بعد");return;}
+  list.sort(function(a,b){return String(a.name||"").localeCompare(String(b.name||""),"ar");});
+  doPrint(cat?("خدمات تصنيف: "+cat+" ("+list.length+" خدمة)"):("كل الخدمات ("+list.length+" خدمة)"),
+    list.map(servicePrintHtml).join(""));
+}
+function printFullDirectory(){
+  var html="<h2>أرقام الطوارئ</h2>"+printItemHtml("الشرطة 122 — الإسعاف 123 — المطافئ 180",[]);
+  var cats={};
+  services.forEach(function(s){var c=s.category||"أخرى";(cats[c]=cats[c]||[]).push(s);});
+  Object.keys(cats).sort(function(a,b){return a.localeCompare(b,"ar");}).forEach(function(c){
+    html+="<h2>"+escHtml(c)+" ("+cats[c].length+")</h2>"
+      +cats[c].sort(function(a,b){return String(a.name||"").localeCompare(String(b.name||""),"ar");}).map(servicePrintHtml).join("");
+  });
+  if(typeof doctors!=="undefined"&&doctors.length){
+    html+="<h2>دليل أطباء (قفادة - أبا - مغاغة - بني مزار)</h2>"
+      +doctors.slice().sort(function(a,b){
+          var s=String(a.specialty||"").localeCompare(String(b.specialty||""),"ar");
+          return s!==0?s:String(a.name||"").localeCompare(String(b.name||""),"ar");
+        }).map(function(d){
+          return printItemHtml(d.name||"",[
+            "التخصص: "+escHtml(d.specialty||"")+" — البلد: "+escHtml(d.area||""),
+            d.address?"العيادة: "+escHtml(d.address):"",
+            d.hours?"المواعيد: "+escHtml(d.hours):"",
+            d.phone?"الحجز: "+escHtml(d.phone):""
+          ]);
+        }).join("");
+  }
+  if(typeof ads!=="undefined"&&ads.length){
+    html+="<h2>العروض والإعلانات</h2>"+ads.map(function(a){
+      return printItemHtml(a.title||"",[
+        a.description?escHtml(a.description):"",
+        a.duration?"مدة الإعلان: "+escHtml(a.duration):"",
+        a.phone?"الهاتف: "+escHtml(a.phone):""
+      ]);
+    }).join("");
+  }
+  doPrint("الدليل كاملا",html);
+}
 </script>
 </body>
 </html>
