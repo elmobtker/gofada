@@ -1156,6 +1156,14 @@ body .service .svc-actions a:active,body .service .svc-actions button:active{tra
 .currency-table th:last-child,.currency-table td:last-child{width:38%}
 .currency-table th{font-size:14.5px;padding-inline:8px}
 </style>
+
+<style>
+/* السعر فقط في الرأس وتوضيح بالجنيه والمصدر بخط عريض ومسافة سطور أقل */
+.price-note{display:block;font-weight:800;line-height:1.35;margin-top:6px;white-space:nowrap;font-size:13px}
+.info-table{line-height:1.25}
+.info-table td{padding-block:4px}
+@media(max-width:760px){.price-note{white-space:normal}}
+</style>
 </head>
 <body>
 
@@ -1353,7 +1361,7 @@ body .service .svc-actions a:active,body .service .svc-actions button:active{tra
 <div class="note">
 <h3>💱 أسعار العملات اليوم</h3>
 <div id="currencyBox">جاري تحميل الأسعار...</div>
-<small>السعر بالجنيه المصري تقريبا، ويتحدث تلقائيا من مصدر عالمي، وقد يختلف قليلا عن سعر البنك أو الصرافة.</small>
+<small class='price-note'><b>السعر بالجنيه المصري تقريبا</b>، ويتحدث تلقائيا من مصدر عالمي، وقد يختلف قليلا عن سعر البنك أو الصرافة.</small>
 </div>
 
 <div class="note">
@@ -2016,7 +2024,7 @@ function renderGold(){
 fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json();}).then(function(j){
   var rates=j.rates||{}; usdEgp=rates.EGP;
   var names={USD:"الدولار الأمريكي",EUR:"اليورو",GBP:"الجنيه الإسترليني",SAR:"الريال السعودي",KWD:"الدينار الكويتي",AED:"الدرهم الإماراتي",QAR:"الريال القطري"};
-  var html="<table class='info-table currency-table'><tr><th>العملة</th><th>السعر بالجنيه</th></tr>";
+  var html="<table class='info-table currency-table'><tr><th>العملة</th><th>السعر</th></tr>";
   Object.keys(names).forEach(function(code){
     if(!rates[code]||!usdEgp)return;
     var price=code==="USD"?usdEgp:usdEgp/rates[code];
