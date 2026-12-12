@@ -2013,7 +2013,7 @@ fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json();
   Object.keys(names).forEach(function(code){
     if(!rates[code]||!usdEgp)return;
     var price=code==="USD"?usdEgp:usdEgp/rates[code];
-    html+="<tr><td>💱 "+names[code]+"</td><td><b>"+price.toLocaleString("ar-EG",{maximumFractionDigits:2})+"</b></td></tr>";
+    html+="<tr><td>"+names[code]+"</td><td><b>"+price.toLocaleString("ar-EG",{maximumFractionDigits:2})+"</b></td></tr>";
   });
   html+="</table>";
   document.getElementById("currencyBox").innerHTML=html||"تعذر تحميل الأسعار الآن";
