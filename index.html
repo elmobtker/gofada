@@ -1021,6 +1021,29 @@ body #prayer{grid-template-columns:repeat(3,1fr) !important}
   body #prayer .prayer-time{font-size:13px !important}
 }
 </style>
+
+<style>
+/* جداول العملات والذهب والطقس */
+.info-table{width:100%;border-collapse:collapse;font-size:17.5px;line-height:1.6;background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.10)}
+.info-table th{background:#14532d;color:#ffffff;font-size:17.5px;font-weight:900;padding:9px 12px;text-align:right}
+.info-table td{padding:8px 12px;border-bottom:1px solid #e5e7eb;color:#1f2937}
+.info-table tr:nth-child(even) td{background:#f0fdf4}
+.info-table td:last-child{text-align:left;white-space:nowrap}
+.info-table td b{font-size:18.5px;font-weight:900;color:#b91c1c}
+.gold-table th{background:#92400e}
+.gold-table tr:nth-child(even) td{background:#fffbeb}
+.weather-table th{background:#0369a1}
+.weather-table tr:nth-child(even) td{background:#f0f9ff}
+body.dark .info-table{background:#1f2937}
+body.dark .info-table td{color:#e5e7eb;border-bottom-color:#374151}
+body.dark .info-table tr:nth-child(even) td{background:#243040}
+</style>
+
+<style>
+/* عناوين الخدمات في الوسط وبخط عريض قليلا */
+body .svc-name{text-align:center !important;font-weight:800 !important}
+body .svc-head{justify-content:center !important;text-align:center}
+</style>
 </head>
 <body>
 
@@ -1865,17 +1888,22 @@ function renderGold(){
   if(!usdEgp||!goldUsdOz)return;
   var gram24=goldUsdOz/31.1035*usdEgp;
   function f(n){return n.toLocaleString("ar-EG",{maximumFractionDigits:0});}
-  box.innerHTML="جرام عيار 24: <b>"+f(gram24)+" جنيه</b><br>جرام عيار 21: <b>"+f(gram24*21/24)+" جنيه</b><br>جرام عيار 18: <b>"+f(gram24*18/24)+" جنيه</b><br>الجنيه الذهب 8 جرام عيار 21: <b>"+f(gram24*21/24*8)+" جنيه</b>";
+  box.innerHTML="<table class='info-table gold-table'><tr><th>العيار</th><th>السعر بالجنيه</th></tr>"
+    +"<tr><td>🪙 جرام عيار 24</td><td><b>"+f(gram24)+"</b></td></tr>"
+    +"<tr><td>🪙 جرام عيار 21</td><td><b>"+f(gram24*21/24)+"</b></td></tr>"
+    +"<tr><td>🪙 جرام عيار 18</td><td><b>"+f(gram24*18/24)+"</b></td></tr>"
+    +"<tr><td>🏅 الجنيه الذهب 8 جرام عيار 21</td><td><b>"+f(gram24*21/24*8)+"</b></td></tr></table>";
 }
 fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json();}).then(function(j){
   var rates=j.rates||{}; usdEgp=rates.EGP;
   var names={USD:"الدولار الأمريكي",EUR:"اليورو",GBP:"الجنيه الإسترليني",SAR:"الريال السعودي",KWD:"الدينار الكويتي",AED:"الدرهم الإماراتي",QAR:"الريال القطري"};
-  var html="";
+  var html="<table class='info-table currency-table'><tr><th>العملة</th><th>السعر بالجنيه</th></tr>";
   Object.keys(names).forEach(function(code){
     if(!rates[code]||!usdEgp)return;
     var price=code==="USD"?usdEgp:usdEgp/rates[code];
-    html+=names[code]+": <b>"+price.toLocaleString("ar-EG",{maximumFractionDigits:2})+" جنيه</b><br>";
+    html+="<tr><td>💱 "+names[code]+"</td><td><b>"+price.toLocaleString("ar-EG",{maximumFractionDigits:2})+"</b></td></tr>";
   });
+  html+="</table>";
   document.getElementById("currencyBox").innerHTML=html||"تعذر تحميل الأسعار الآن";
   renderGold();
 }).catch(function(){document.getElementById("currencyBox").textContent="تعذر تحميل أسعار العملات الآن، حاول لاحقا";});
@@ -1889,7 +1917,13 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=28.65&longitude=30.83&cur
 .then(function(r){return r.json();}).then(function(j){
   var c=j.current||{}, d=j.daily||{};
   var codes={0:"صافي ☀️",1:"صافي غالبا 🌤️",2:"غائم جزئيا ⛅",3:"غائم ☁️",45:"ضباب 🌫️",48:"ضباب 🌫️",51:"رذاذ 🌦️",61:"مطر خفيف 🌧️",63:"مطر 🌧️",65:"مطر غزير 🌧️",80:"زخات مطر 🌦️",95:"عواصف رعدية ⛈️"};
-  document.getElementById("weatherBox").innerHTML="الحالة الآن: <b>"+(codes[c.weather_code]||"")+"</b><br>الحرارة الآن: <b>"+c.temperature_2m+" درجة</b><br>العظمى اليوم: <b>"+(d.temperature_2m_max||[])[0]+"</b> — الصغرى: <b>"+(d.temperature_2m_min||[])[0]+"</b><br>الرطوبة: <b>"+c.relative_humidity_2m+"%</b> — الرياح: <b>"+c.wind_speed_10m+" كم/ساعة</b>";
+  document.getElementById("weatherBox").innerHTML="<table class='info-table weather-table'><tr><th>البند</th><th>القيمة</th></tr>"
+    +"<tr><td>🌤️ الحالة الآن</td><td><b>"+(codes[c.weather_code]||"")+"</b></td></tr>"
+    +"<tr><td>🌡️ الحرارة الآن</td><td><b>"+c.temperature_2m+" درجة</b></td></tr>"
+    +"<tr><td>🔺 العظمى اليوم</td><td><b>"+(d.temperature_2m_max||[])[0]+" درجة</b></td></tr>"
+    +"<tr><td>🔻 الصغرى اليوم</td><td><b>"+(d.temperature_2m_min||[])[0]+" درجة</b></td></tr>"
+    +"<tr><td>💧 الرطوبة</td><td><b>"+c.relative_humidity_2m+"%</b></td></tr>"
+    +"<tr><td>🌬️ الرياح</td><td><b>"+c.wind_speed_10m+" كم/ساعة</b></td></tr></table>";
 }).catch(function(){document.getElementById("weatherBox").textContent="تعذر تحميل الطقس الآن، حاول لاحقا";});
 })();
 </script>
