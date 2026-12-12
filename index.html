@@ -1043,7 +1043,7 @@ body.dark .top-in{background:linear-gradient(180deg,#3a3220,#2c2618) !important}
 <p>باستخدامك الدليل ونشرك فيه، فأنت توافق على هذه الأخلاقيات، وهدفنا أن يبقى الدليل نافعا وموثوقا لكل بيت في قفادة.</p>
 </div>
 
-<div class="card" id="contact">
+<div class="card" id="contact" style="display:none">
 <h2>اتصل بنا — راسل إدارة الدليل</h2>
 <p>عندك سؤال أو اقتراح أو بلاغ أو إعلان؟ اختر وسيلة الاتصال، اكتب رسالتك، وأرفق ملفا إن أردت: نصا أو صورة أو فيديو أو صوتا أو غير ذلك.</p>
 <form id="contactForm">
@@ -1068,10 +1068,6 @@ body.dark .top-in{background:linear-gradient(180deg,#3a3220,#2c2618) !important}
 <button class="btn" type="submit" style="width:100%">📩 أرسل رسالتي</button>
 </form>
 <p id="contactMsg" style="color:#0f766e;font-weight:700"></p>
-<div class="share-row">
-<a class="btn-ghost" href="mailto:mobtker@gmail.com?subject=%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%85%D9%86%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%82%D9%81%D8%A7%D8%AF%D8%A9" style="text-decoration:none;padding:9px 14px;border-radius:14px">📧 راسلنا بالإيميل مباشرة</a>
-<a class="btn-ghost" href="https://wa.me/201152673101?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%A7%D8%B3%D9%84%D8%A9%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%82%D9%81%D8%A7%D8%AF%D8%A9" target="_blank" style="text-decoration:none;padding:9px 14px;border-radius:14px">💬 راسلنا واتساب مباشرة</a>
-</div>
 </div>
 
 <div class="cta">
@@ -1843,6 +1839,18 @@ function toggleCats(){
   if(c.style.display==="none"){c.style.display="";b.textContent="🙈 إخفاء التصنيفات";}
   else{c.style.display="none";b.textContent="👁️ إظهار التصنيفات";}
 }
+</script>
+
+<script>
+/* نموذج اتصل بنا يظهر عند ضغط زر اتصل بنا فقط */
+document.querySelectorAll('a[href="#contact"]').forEach(function(a){
+  a.addEventListener("click",function(e){
+    e.preventDefault();
+    var c=document.getElementById("contact");
+    c.style.display="";
+    c.scrollIntoView({behavior:"smooth"});
+  });
+});
 </script>
 </body>
 </html>
