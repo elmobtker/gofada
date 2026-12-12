@@ -1053,6 +1053,12 @@ body .svc-head{justify-content:center !important;text-align:center}
   .top-frame .btn-row a,.top-frame .btn-row button{font-size:10px !important;padding:6px 2px !important}
 }
 </style>
+
+<style>
+/* زر التعليقات وزر الطباعة في سطر واحد */
+body .service .svc-actions{display:inline-flex !important;flex-wrap:wrap;vertical-align:top}
+body .service .print-action{margin-inline-start:8px}
+</style>
 </head>
 <body>
 
@@ -1662,7 +1668,7 @@ function render(){
       +(s.hours?"<div class='svc-meta'>🕐 "+escHtml(s.hours)+"</div>":"")
       +(s.phone?"<div class='svc-meta'>📞 <a href='tel:"+escHtml(s.phone)+"'>"+escHtml(s.phone)+"</a></div>":"")
       +actionButtons("service",s._id,s.name||"",s.phone||"")
-      +"<div class='svc-actions'><button class='btn' onclick=\"printService('"+s._id+"')\">🖨️ طباعة هذه الخدمة / PDF</button></div>"
+      +"<span class='svc-actions print-action'><button class='btn' onclick=\"printService('"+s._id+"')\">🖨️ طباعة / PDF</button></span>"
       +commentPanel("service",s._id);
     list.appendChild(d);
   });
