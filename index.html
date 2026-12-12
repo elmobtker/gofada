@@ -1001,6 +1001,14 @@ body #prayer div:nth-child(6){background:linear-gradient(180deg,#c7d2fe,#e0e7ff)
   #printArea .print-sub,#printArea .print-foot{color:#000000 !important}
 }
 </style>
+
+<style>
+/* إصلاح قص زر أخلاقيات الاستخدام في الفوتر */
+.footer-links a{overflow:visible !important;font-size:12.5px !important}
+.footer-links a[href="#ethics"]{flex:1.6 1 0 !important}
+.footer-links a[href="#tools"],.footer-links a[href="#emergency"],.footer-links a[href="admin.html"]{flex:1.25 1 0 !important}
+@media(max-width:760px){.footer-links a{font-size:10px !important}}
+</style>
 </head>
 <body>
 
