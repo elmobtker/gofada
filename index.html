@@ -747,6 +747,15 @@ body.dark .bot-msg.him{background:#2a3441}
 @keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .bot-head .bot-face{font-size:36px}
 </style>
+
+<style>
+/* أزرار الفوتر في المنتصف مرتبة ومنسقة */
+footer{text-align:center !important;line-height:2}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:14px auto;max-width:900px}
+.footer-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:800;color:#14532d !important;background:linear-gradient(180deg,#dcfce7,#86efac);box-shadow:0 4px 0 #22c55e;transition:transform .15s,box-shadow .15s}
+.footer-links a:hover{transform:translateY(-2px);box-shadow:0 6px 0 #22c55e}
+.footer-links a:active{transform:translateY(2px);box-shadow:0 2px 0 #22c55e}
+</style>
 </head>
 <body>
 
@@ -1040,7 +1049,7 @@ body.dark .bot-msg.him{background:#2a3441}
 
 <footer>
 <b>Gofada</b> — دليل خدمات قرية قفادة، مركز مغاغة، المنيا<br>
-<a href="#home">الرئيسية</a> | <a href="#services">🛎️ الخدمات</a> | <a href="#emergency">أرقام الطوارئ</a> | <a href="#ethics">🤝 أخلاقيات الاستخدام</a> | <a href="#contact">📩 اتصل بنا</a> | <a href="admin.html">لوحة الإدارة</a><br>
+<div class="footer-links"><a href="#home">🏠 الرئيسية</a><a href="#services">🛎️ الخدمات</a><a href="#ads">📢 الإعلانات</a><a href="#tools">🧰 خدمات مفيدة</a><a href="#emergency">🚨 أرقام الطوارئ</a><a href="#ethics">🤝 أخلاقيات الاستخدام</a><a href="#contact">📩 اتصل بنا</a><a href="admin.html">🛡️ لوحة الإدارة</a></div>
 ©2026 Gofada — كل الحقوق محفوظة | صنع بحب لأهل قفادة
 </footer>
 
