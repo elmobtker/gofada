@@ -886,6 +886,19 @@ body.dark #emergency{background:#14532d !important}
 }
 @media(max-width:420px){.top-frame .btn-row a,.top-frame .btn-row button{flex:1 1 45%;max-width:48%}}
 </style>
+
+<style>
+/* إصلاح سطر العنوان على الموبايل: لوجو ومسمى وساعة وإدارة في سطر واحد */
+@media(max-width:760px){
+  .top-in .title-row{flex-wrap:nowrap !important;justify-content:space-between !important;gap:6px !important}
+  .top-in .title-row .logo{flex:1 1 auto !important;min-width:0;justify-content:flex-start !important;gap:6px !important}
+  .top-in .title-row .logo-icon{width:40px !important;height:40px !important;flex:0 0 40px}
+  .top-in .title-row .logo-title{font-size:15px !important;line-height:1.35 !important;text-align:right}
+  .top-in .title-tools{flex:0 0 auto;flex-direction:column;align-items:stretch;gap:4px;margin-inline-start:0}
+  .top-in #clockChip{font-size:12px !important;padding:4px 8px !important;justify-content:center}
+  .top-in .title-tools .icon-btn{font-size:12px !important;padding:4px 8px !important;min-height:0 !important;text-align:center}
+}
+</style>
 </head>
 <body>
 
