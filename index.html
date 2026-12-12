@@ -811,6 +811,21 @@ body.dark .top-frame{background:linear-gradient(180deg,#3a3220,#2c2618)}
 .logo{order:-1;flex:1 1 100%;display:flex;justify-content:center;align-items:center;gap:14px;text-align:center;margin-bottom:6px}
 .top-frame{flex:1 1 100%}
 </style>
+
+<style>
+/* شريط البحث بحدود متوسطة حمراء وخلفية زرقاء خفيفة */
+.search-row input{background:#dbeafe !important;border:3px solid #c0392b !important;border-radius:999px !important;padding:14px 20px !important;font-size:18px !important;font-weight:700;color:#1e3a5f !important;box-shadow:inset 0 3px 8px rgba(30,58,95,.18)}
+.search-row input::placeholder{color:#3a5a7a}
+.search-row button{border:3px solid #c0392b !important;border-radius:999px !important;font-size:18px !important}
+body.dark .search-row input{background:#1e3a5f !important;color:#dbeafe !important}
+</style>
+
+<style>
+/* إصلاح ترتيب اللوجو والمسمى فوق الفريم بقوة أعلى */
+.top-in{flex-direction:column !important;align-items:center !important}
+.top-in .logo{order:-1 !important;flex:0 0 auto !important}
+.top-in .top-frame{order:2 !important;flex:0 0 auto !important;width:100%}
+</style>
 </head>
 <body>
 
@@ -888,7 +903,7 @@ body.dark .top-frame{background:linear-gradient(180deg,#3a3220,#2c2618)}
 <div class="card" id="add">
 <h2>أضف للدليل — النشر فوري</h2>
 <p>املأ النموذج واضغط إرسال، وستظهر خدمتك أو إعلانك فورا في الدليل، ويمكنك البحث عنها مباشرة. لا توجد موافقة ولا انتظار ولا ترحيل يدوي.</p>
-<button class="btn" onclick="openModal('serviceModal')">➕ أضف خدمة: محل، طبيب، صيدلية…</button>
+<button class="btn" onclick="openModal('serviceModal')">🛎️ أضف خدمة: محل، طبيب، صيدلية…</button>
 <button class="btn2" onclick="openModal('adModal')">📢 إعلان: عرض أو خصم أو إعلان</button>
 <button class="btn-ghost" onclick="openModal('propertyModal')">🏠 إعلان عقار: بيع أو إيجار</button>
 <button class="btn-ghost" onclick="openModal('jobModal')">💼 وظيفة: فرص عمل لأبناء القرية</button>
@@ -1096,7 +1111,7 @@ body.dark .top-frame{background:linear-gradient(180deg,#3a3220,#2c2618)}
 <div class="cta">
 <h2 style="color:#fff;margin:0">عندك خدمة أو محل في قفادة؟</h2>
 <p style="margin:6px 0">أضف بياناتك مجانا، وتظهر خدمتك فورا لكل أهل القرية.</p>
-<a href="#" onclick="openModal('serviceModal');return false">➕ أضف خدمتك الآن</a>
+<a href="#" onclick="openModal('serviceModal');return false">🛎️ أضف خدمتك الآن</a>
 </div>
 
 </div>
@@ -1234,7 +1249,7 @@ try{
 function toggleDark(){document.body.classList.toggle("dark"); localStorage.setItem("gofada_dark",document.body.classList.contains("dark")?"1":"0");}
 if(localStorage.getItem("gofada_dark")==="1") document.body.classList.add("dark");
 function fillTicker(){document.getElementById("tickerMove").textContent="  •  "+NEWS.join("  •  ")+"  •  ";}
-var CAT_STYLE={"المدارس":["🎓","#2563eb","#e8f0fe"],"الجمعيات الخيرية":["❤️","#16a34a","#e8f7ec"],"الصيدليات":["💊","#0d9488","#e2f5f1"],"المخابز":["🍞","#ea580c","#fdeede"],"المكتبات":["📖","#7c3aed","#f0e8fd"],"المحامين":["⚖️","#374151","#e9edf1"],"المدرسين":["✏️","#7c3aed","#f0e8fd"],"الدكاترة":["🩺","#0d9488","#e2f5f1"],"مواد البناء":["🏗️","#ea580c","#fdeede"],"المهنيين":["🔧","#d97706","#fdf0d7"],"محلات":["🛍️","#db2777","#fdeaf2"],"البقالات":["🛒","#16a34a","#e8f7ec"],"المطاعم":["🍴","#dc2626","#fdeaea"],"معامل وأشعة":["🧪","#7c3aed","#f0e8fd"],"مستشفيات ووحدات صحية":["🏥","#dc2626","#fdeaea"],"نقل وتوصيل ومواصلات":["🚚","#2563eb","#e8f0fe"],"خضار وفاكهة":["🥕","#16a34a","#e8f7ec"],"جزارة ودواجن":["🥩","#dc2626","#fdeaea"],"ملابس وأحذية":["👕","#7c3aed","#f0e8fd"],"موبايلات وإلكترونيات":["📱","#2563eb","#e8f0fe"],"حضانات":["👶","#db2777","#fdeaf2"],"حلاقة وتجميل":["✂️","#7c3aed","#f0e8fd"],"زراعة وبيطري":["🌾","#16a34a","#e8f7ec"],"قاعات وتصوير ومناسبات":["📸","#7c3aed","#f0e8fd"],"صيانة أجهزة وتكييف":["❄️","#0284c7","#e2f3fd"],"نظافة منزلية":["🧹","#0d9488","#e2f5f1"],"خدمات حكومية":["🏛️","#374151","#e9edf1"],"أخرى":["➕","#374151","#e9edf1"],"الكل":["🔍","#374151","#e9edf1"]};
+var CAT_STYLE={"المدارس":["🎓","#2563eb","#e8f0fe"],"الجمعيات الخيرية":["❤️","#16a34a","#e8f7ec"],"الصيدليات":["💊","#0d9488","#e2f5f1"],"المخابز":["🍞","#ea580c","#fdeede"],"المكتبات":["📖","#7c3aed","#f0e8fd"],"المحامين":["⚖️","#374151","#e9edf1"],"المدرسين":["✏️","#7c3aed","#f0e8fd"],"الدكاترة":["🩺","#0d9488","#e2f5f1"],"مواد البناء":["🏗️","#ea580c","#fdeede"],"المهنيين":["🔧","#d97706","#fdf0d7"],"محلات":["🛍️","#db2777","#fdeaf2"],"البقالات":["🛒","#16a34a","#e8f7ec"],"المطاعم":["🍴","#dc2626","#fdeaea"],"معامل وأشعة":["🧪","#7c3aed","#f0e8fd"],"مستشفيات ووحدات صحية":["🏥","#dc2626","#fdeaea"],"نقل وتوصيل ومواصلات":["🚚","#2563eb","#e8f0fe"],"خضار وفاكهة":["🥕","#16a34a","#e8f7ec"],"جزارة ودواجن":["🥩","#dc2626","#fdeaea"],"ملابس وأحذية":["👕","#7c3aed","#f0e8fd"],"موبايلات وإلكترونيات":["📱","#2563eb","#e8f0fe"],"حضانات":["👶","#db2777","#fdeaf2"],"حلاقة وتجميل":["✂️","#7c3aed","#f0e8fd"],"زراعة وبيطري":["🌾","#16a34a","#e8f7ec"],"قاعات وتصوير ومناسبات":["📸","#7c3aed","#f0e8fd"],"صيانة أجهزة وتكييف":["❄️","#0284c7","#e2f3fd"],"نظافة منزلية":["🧹","#0d9488","#e2f5f1"],"خدمات حكومية":["🏢","#374151","#e9edf1"],"أخرى":["📌","#374151","#e9edf1"],"الكل":["🔍","#374151","#e9edf1"]};
 function fillCats(){
   var c=document.getElementById("cats"); c.innerHTML="";
   ["الكل"].concat(CATS).forEach(function(cat){
@@ -1874,6 +1889,38 @@ document.querySelectorAll('a[href="#contact"]').forEach(function(a){
     c.scrollIntoView({behavior:"smooth"});
   });
 });
+</script>
+
+<script>
+/* عبارات الشريط الإخباري بالأحمر مع أحدث الاستفسارات والوظائف */
+function fillTicker(){
+  function byNew(a,b){return new Date(b.createdAt||0)-new Date(a.createdAt||0);}
+  var items=[];
+  (services||[]).slice().sort(byNew).slice(0,8).forEach(function(s){
+    items.push("🆕 خدمة جديدة: "+s.name+(s.category?" ("+s.category+")":"")+(s.address?" — "+s.address:"")+(s.phone?" — 📞 "+s.phone:""));
+  });
+  (ads||[]).slice().sort(byNew).slice(0,5).forEach(function(a){
+    items.push("📢 إعلان جديد: "+(a.title||"")+(a.description?" — "+a.description:"")+(a.phone?" — 📞 "+a.phone:""));
+  });
+  (inquiries||[]).slice().sort(byNew).slice(0,3).forEach(function(x){
+    items.push("❓ استفسار جديد: "+(x.title||x.question||x.text||"")+(x.phone?" — 📞 "+x.phone:""));
+  });
+  (jobs||[]).slice().sort(byNew).slice(0,3).forEach(function(x){
+    items.push("💼 وظيفة جديدة: "+(x.title||x.job||x.text||"")+(x.phone?" — 📞 "+x.phone:""));
+  });
+  var all=items.concat(NEWS);
+  var html=all.map(function(s){
+    var e=escHtml(s);
+    ["خدمة جديدة","إعلان جديد","استفسار جديد","وظيفة جديدة"].forEach(function(label){
+      e=e.split(label).join('<span style="color:#dc2626;font-weight:900">'+label+'</span>');
+    });
+    return e;
+  }).join("  •  ");
+  var el=document.getElementById("tickerMove");
+  if(el)el.innerHTML="  •  "+html+"  •  ";
+}
+fillTicker();
+setInterval(fillTicker,5000);
 </script>
 </body>
 </html>
