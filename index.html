@@ -1652,6 +1652,11 @@ function render(){
   var items=services.filter(function(s){
     return (activeCat==="الكل"||s.category===activeCat) && (!q || (s.name+" "+(s.description||"")+" "+(s.address||"")).indexOf(q)>-1);
   });
+  items.sort(function(a,b){
+    var la=(typeof likes!=="undefined"?(likes[a._id]||0):0),lb=(typeof likes!=="undefined"?(likes[b._id]||0):0);
+    if(lb!==la)return lb-la;
+    return String(b.createdAt||"").localeCompare(String(a.createdAt||""));
+  });
   document.getElementById("empty").style.display = items.length ? "none" : "block";
   items.forEach(function(s){
     var st=catStyle(s.category);
@@ -1668,7 +1673,8 @@ function render(){
       +(s.hours?"<div class='svc-meta'>🕐 "+escHtml(s.hours)+"</div>":"")
       +(s.phone?"<div class='svc-meta'>📞 <a href='tel:"+escHtml(s.phone)+"'>"+escHtml(s.phone)+"</a></div>":"")
       +actionButtons("service",s._id,s.name||"",s.phone||"")
-      +"<span class='svc-actions print-action'><button class='btn' onclick=\"printService('"+s._id+"')\">🖨️ طباعة / PDF</button></span>"
+      +"<span class='svc-actions print-action'><button class='btn' onclick=\"printService('"+s._id+"')\">🖨️ طباعة / PDF</button>"
+      +"<button class='btn like-btn' data-like='"+s._id+"' onclick=\"toggleLike('"+s._id+"')\">❤️ إعجاب ("+(likes[s._id]||0)+")</button></span>"
       +commentPanel("service",s._id);
     list.appendChild(d);
   });
@@ -2390,6 +2396,47 @@ function printFullDirectory(){
     }).join("");
   }
   doPrint("الدليل كاملا",html);
+}
+</script>
+
+<script>
+/* إعجاب الخدمات: الأكثر إعجابا في المقدمة */
+var likes={};
+var myLikes={};
+try{myLikes=JSON.parse(localStorage.getItem("gofada_my_likes")||"{}");}catch(e){myLikes={};}
+function paintLikes(){
+  document.querySelectorAll("[data-like]").forEach(function(b){
+    var id=b.getAttribute("data-like");
+    b.textContent=(myLikes[id]?"❤️ أعجبني (":"🤍 إعجاب (")+(likes[id]||0)+")";
+    b.style.background=myLikes[id]?"#fecdd3":"";
+    b.disabled=!!myLikes[id];
+    b.title=myLikes[id]?"سجلت إعجابك بهذه الخدمة":"سجل إعجابك";
+  });
+}
+function toggleLike(id){
+  if(myLikes[id])return; /* إعجاب واحد فقط للشخص الواحد */
+  var delta=1;
+  myLikes[id]=1;
+  localStorage.setItem("gofada_my_likes",JSON.stringify(myLikes));
+  likes[id]=Math.max(0,(likes[id]||0)+delta);
+  paintLikes();
+  if(typeof dbReady!=="undefined"&&dbReady){
+    db.ref("likes/"+id).transaction(function(cur){return Math.max(0,(cur||0)+delta);});
+  }else{
+    localStorage.setItem("gofada_demo_likes",JSON.stringify(likes));
+    if(typeof render==="function")render();
+  }
+}
+if(typeof dbReady!=="undefined"&&dbReady){
+  db.ref("likes").on("value",function(snap){
+    likes=snap.val()||{};
+    if(typeof render==="function")render();
+    paintLikes();
+  });
+}else{
+  try{likes=JSON.parse(localStorage.getItem("gofada_demo_likes")||"{}");}catch(e){likes={};}
+  if(typeof render==="function")render();
+  paintLikes();
 }
 </script>
 </body>
