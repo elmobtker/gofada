@@ -765,6 +765,13 @@ footer{text-align:center !important;line-height:2}
 #botPanel{left:18px !important;right:auto !important}
 @media(max-width:640px){#botBtn{left:14px !important;bottom:14px}#botPanel{left:3vw !important}}
 </style>
+
+<style>
+/* شريط إخباري أبطأ بخط كبير أزرق عريض مميز */
+.ticker-move{animation-duration:120s !important;font-size:21px !important;font-weight:900 !important;color:#1d4ed8 !important;letter-spacing:.2px}
+.ticker-label{font-size:19px !important;font-weight:900 !important}
+body.dark .ticker-move{color:#93c5fd !important}
+</style>
 </head>
 <body>
 
@@ -864,7 +871,8 @@ footer{text-align:center !important;line-height:2}
 
 <div class="card" id="services">
 <h2>تصنيفات الخدمات — 28 تصنيفا يغطي كل احتياجات القرية</h2>
-<div class="chips" id="cats"></div>
+<div style="text-align:center;margin:10px 0"><button class="btn" id="catsToggle" onclick="toggleCats()">👁️ إظهار التصنيفات</button></div>
+<div class="chips" id="cats" style="display:none"></div>
 <div id="list" class="grid" style="margin-top:12px"></div>
 <div id="empty" class="empty">
 <strong>الدليل لسه فاضي — كن أول واحد</strong><br>
@@ -1808,6 +1816,15 @@ setInterval(fillTicker,5000);
     }
   });
 })();
+</script>
+
+<script>
+function toggleCats(){
+  var c=document.getElementById("cats");
+  var b=document.getElementById("catsToggle");
+  if(c.style.display==="none"){c.style.display="";b.textContent="🙈 إخفاء التصنيفات";}
+  else{c.style.display="none";b.textContent="👁️ إظهار التصنيفات";}
+}
 </script>
 </body>
 </html>
