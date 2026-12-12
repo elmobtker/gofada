@@ -954,6 +954,20 @@ body #prayer .prayer-icon{display:inline-block !important;font-size:20px !import
 body #prayer .prayer-name{display:inline-block !important;font-size:15px !important;vertical-align:middle}
 body #prayer .prayer-time{display:block !important;font-size:24px !important;font-weight:900 !important;color:#dc2626 !important;line-height:1.15 !important}
 </style>
+
+<style>
+/* مواقيت الصلاة على سطر واحد: الأيقونة ثم المسمى ثم الساعة بخط كبير واضح */
+body #prayer{grid-template-columns:repeat(2,1fr) !important;gap:6px !important}
+body #prayer div{display:flex !important;align-items:center;justify-content:center;gap:8px;padding:8px 6px !important;white-space:nowrap}
+body #prayer .prayer-icon{display:inline-block !important;font-size:24px !important;margin:0 !important}
+body #prayer .prayer-name{display:inline-block !important;font-size:20px !important;font-weight:900 !important}
+body #prayer .prayer-time{display:inline-block !important;font-size:22px !important;font-weight:900 !important;color:#dc2626 !important}
+@media(max-width:640px){
+  body #prayer{grid-template-columns:1fr !important}
+  body #prayer .prayer-name{font-size:19px !important}
+  body #prayer .prayer-time{font-size:21px !important}
+}
+</style>
 </head>
 <body>
 
