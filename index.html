@@ -2496,7 +2496,11 @@ function toggleLike(id){
   myLikes[id]=1;
   localStorage.setItem("gofada_my_likes",JSON.stringify(myLikes));
   likes[id]=Math.max(0,(likes[id]||0)+delta);
-  paintLikes();
+  paintLikes(); /* يظهر عدد الإعجابات على الزر نفسه فور الضغط */
+  document.querySelectorAll("[data-like='"+id+"']").forEach(function(b){
+    b.textContent="❤️ أعجبني ("+likes[id]+")";
+    b.style.transform="scale(1.12)";setTimeout(function(){b.style.transform="";},220);
+  });
   if(typeof dbReady!=="undefined"&&dbReady){
     db.ref("likes/"+id).transaction(function(cur){return Math.max(0,(cur||0)+delta);});
   }else{
