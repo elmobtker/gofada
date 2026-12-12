@@ -843,6 +843,19 @@ body .search-row button{border:3px solid #c0392b !important;border-radius:999px 
 #ads .service:nth-child(5n){background:linear-gradient(135deg,#ede9fe,#c4b5fd 55%,#ffffff) !important;border-color:rgba(124,58,237,.5) !important}
 body.dark #ads .service{background:#2a3441 !important}
 </style>
+
+<style>
+/* دليل الأطباء */
+#doctors{background:linear-gradient(180deg,#ecfeff,#ffffff 60%) !important;border:2px solid rgba(13,148,136,.5) !important}
+body.dark #doctors{background:#1f2937 !important}
+.doc-group{margin:18px 0 8px;font-size:20px;color:#0f766e;border-bottom:2px dashed rgba(13,148,136,.45);padding-bottom:6px}
+#doctorsList .doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+@media(max-width:640px){#doctorsList .doc-grid{grid-template-columns:1fr}}
+.doc-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#ccfbf1,#ffffff 75%) !important;border:2px solid rgba(192,57,43,.45) !important;border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(13,148,136,.16);line-height:1.8}
+.doc-card::before{content:"🩺";position:absolute;inset-inline-end:-12px;bottom:-30px;font-size:110px;line-height:1;opacity:.14;transform:rotate(-12deg);pointer-events:none}
+.doc-card>*{position:relative;z-index:1}
+body.dark .doc-card{background:#243040 !important}
+</style>
 </head>
 <body>
 
@@ -858,6 +871,7 @@ body.dark #ads .service{background:#2a3441 !important}
 <nav class="nav-pill" id="navPill">
 <a class="on" href="#home">🏠 الرئيسية</a>
 <a href="#services">🛎️ الخدمات</a>
+<a href="#doctors">🩺 دليل الأطباء</a>
 <a href="#emergency">📞 أرقام مهمة</a>
 <a href="#lost">🔍 مفقودات</a>
 <a href="#jobs">💼 وظائف</a>
@@ -951,6 +965,24 @@ body.dark #ads .service{background:#2a3441 !important}
 <strong>الدليل لسه فاضي — كن أول واحد</strong><br>
 أضف خدمتك مجانا وهتظهر فورا لكل أهل قفادة.
 </div>
+</div>
+
+
+<div class="card" id="doctors">
+<h2>🩺 دليل أطباء (قفادة - أبا - مغاغة - بني مزار)</h2>
+<p>خدمة مميزة لحاجة الناس إليها: معلومات الأطباء مرتبة ومفرزة بحسب التخصص، وتقدر تصفي بحسب التخصص والبلد أو تبحث باسم الطبيب، لتسهل على الناس الوصول لمعلوماتهم والاتصال بهم أو مراسلتهم واتساب.</p>
+<div class="search-row" style="margin:12px 0">
+<input id="docSearch" type="search" placeholder="ابحث باسم الطبيب أو التخصص..." oninput="renderDoctors()">
+<button class="btn" onclick="openModal('doctorModal')">🩺 أضف طبيبا</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0">
+<select id="docSpecFilter" onchange="renderDoctors()" style="flex:1 1 220px"></select>
+<select id="docAreaFilter" onchange="renderDoctors()" style="flex:1 1 180px">
+<option value="">كل البلاد</option><option>قفادة</option><option>أبا</option><option>مغاغة</option><option>بني مزار</option>
+</select>
+</div>
+<div id="doctorsList"></div>
+<div class="empty" id="doctorsEmpty">مفيش أطباء منشورين حاليا في هذا الاختيار — أضف أول طبيب وسيظهر فورا مرتبا بحسب تخصصه.<br><br><button class="btn" onclick="openModal('doctorModal')">🩺 أضف طبيبا الآن</button></div>
 </div>
 
 <div class="card" id="ads-section">
@@ -1806,6 +1838,11 @@ function botAnswer(raw){
   if(has("سلام","اهلا","مرحبا","صباح","مساء"))return "وعليكم السلام ورحمة الله وبركاته 🌿\nأهلا بيك في دليل قفادة. تحب تدور على خدمة معينة، ولا تضيف خدمتك أو إعلانك؟";
   if(has("اضيف خدم","اضافه خدم","اسجل خدم","انشر خدم","عندي محل","عندي صنعه"))return "إضافة خدمتك مجانية وبتظهر فورا:\n1. اضغط زر «أضف للدليل» أو «أضف خدمة» في أعلى الموقع.\n2. اكتب اسم المحل أو الخدمة واختر التصنيف.\n3. اكتب رقم موبايلك والعنوان ومواعيد الشغل ووصفا قصيرا.\n4. اضغط «انشر خدمتي الآن» وهتظهر فورا لكل أهل القرية.\nوفيه فيديو تعليمي في شريط الأزرار العلوي اسمه «كيف تضيف خدمتك».";
   if(has("اضيف اعلان","اضافه اعلان","انشر اعلان","عندي عرض","خصم"))return "إضافة إعلانك مجانية وبتظهر فورا:\n1. اضغط زر «أضف إعلانك» في أعلى الموقع.\n2. اكتب عنوان العرض ووصفه ورقم موبايلك ومدة الإعلان.\n3. ضيف صورة لو عندك، واضغط «انشر إعلاني الآن».\nوفيه فيديو تعليمي في الأعلى اسمه «كيف تضيف إعلانك». وخلي بالك: بيانات صحيحة، ومتكررش نفس الإعلان.";
+  if(has("طبيب","دكتور","اطباء","عياده","تخصص")){
+    var docs=(typeof doctors!=="undefined"?doctors:[]).filter(function(d){return q.indexOf(normAr(d.specialty))>-1||q.indexOf(normAr(d.name))>-1||q.indexOf(normAr(d.area))>-1;});
+    if(docs.length)return "لقيت لك في دليل الأطباء:\n"+docs.slice(0,5).map(function(d){return "• "+d.name+" — "+d.specialty+" — "+d.area+(d.phone?" — 📞 "+d.phone:"");}).join("\n");
+    return "دليل الأطباء في الموقع بيجمع أطباء قفادة وأبا ومغاغة وبني مزار مرتبين بحسب التخصص. اضغط زر «دليل الأطباء» في الأعلى واختر التخصص والبلد، أو اكتب لي التخصص اللي بتدور عليه.";
+  }
   if(has("طوارئ","شرطه","اسعاف","مطافي","حريق"))return "أرقام الطوارئ:\n🚓 الشرطة: 122\n🚑 الإسعاف: 123\n🚒 المطافئ: 180\nربنا يحفظ أهل قفادة جميعا.";
   if(has("صلاه","مواقيت","فجر","مغرب","عشاء"))return "مواقيت الصلاة للمنيا موجودة في قسم «مواقيت الصلاة» في الموقع بنظام 12 ساعة، وبتتحدث كل يوم. انزل في الصفحة وهتلاقي الفجر والشروق والظهر والعصر والمغرب والعشاء.";
   if(has("ذهب","دهب","عيار","جنيه ذهب"))return "سعر الذهب اليوم موجود في قسم «خدمات مفيدة» في الموقع: عيار 24 و21 و18 والجنيه الذهب، وبيتحدث تلقائيا. السعر تقريبي بدون مصنعية وقد يختلف عن محلات الصاغة.";
@@ -1841,6 +1878,9 @@ function fillTicker(){
   });
   (ads||[]).slice().sort(byNew).slice(0,5).forEach(function(a){
     items.push("📢 إعلان جديد: "+(a.title||"")+(a.description?" — "+a.description:"")+(a.phone?" — 📞 "+a.phone:""));
+  });
+  (typeof doctors!=="undefined"?doctors:[]).slice().sort(byNew).slice(0,3).forEach(function(d){
+    items.push("🩺 طبيب جديد: "+d.name+" — "+d.specialty+" — "+d.area+(d.phone?" — 📞 "+d.phone:""));
   });
   var all=items.concat(NEWS);
   var el=document.getElementById("tickerMove");
@@ -1928,7 +1968,7 @@ function fillTicker(){
   var all=items.concat(NEWS);
   var html=all.map(function(s){
     var e=escHtml(s);
-    ["خدمة جديدة","إعلان جديد","استفسار جديد","وظيفة جديدة"].forEach(function(label){
+    ["خدمة جديدة","إعلان جديد","استفسار جديد","وظيفة جديدة","طبيب جديد"].forEach(function(label){
       e=e.split(label).join('<span style="color:#dc2626;font-weight:900">'+label+'</span>');
     });
     return e;
@@ -1938,6 +1978,116 @@ function fillTicker(){
 }
 fillTicker();
 setInterval(fillTicker,5000);
+</script>
+
+<div class="modal" id="doctorModal"><div class="box">
+<h2>🩺 أضف طبيبا — ينشر فورا</h2>
+<form id="doctorForm">
+<label>اسم الطبيب *</label>
+<input name="name" required placeholder="مثال: د. أحمد محمد">
+<label>التخصص *</label>
+<select name="specialty" id="docSpecSelect" required></select>
+<label>البلد *</label>
+<select name="area" required><option>قفادة</option><option>أبا</option><option>مغاغة</option><option>بني مزار</option></select>
+<label>عنوان العيادة *</label>
+<input name="address" required placeholder="مثال: بجوار مسجد الفتح">
+<label>رقم الهاتف / الحجز *</label>
+<input name="phone" required inputmode="tel" pattern="01[0-9]{9}" placeholder="01xxxxxxxxx">
+<label>رقم واتساب (اختياري)</label>
+<input name="whatsapp" inputmode="tel" pattern="01[0-9]{9}" placeholder="01xxxxxxxxx">
+<label>مواعيد العيادة</label>
+<input name="hours" placeholder="مثال: يوميا من 5 إلى 10 مساء ما عدا الجمعة">
+<label>أيام الحضور في قفادة إن كان من خارجها</label>
+<input name="visitDays" placeholder="مثال: الاثنين والخميس">
+<label>نبذة عن الطبيب والخدمات</label>
+<textarea name="description" rows="3" placeholder="الدرجة العلمية، الخبرة، الأجهزة والخدمات المتاحة..."></textarea>
+<button class="btn" type="submit" style="width:100%">🩺 انشر الطبيب الآن</button>
+<button class="btn-ghost" type="button" style="width:100%;margin-top:8px" onclick="closeModal('doctorModal')">إلغاء</button>
+</form>
+<p id="doctorMsg" style="color:#0f766e;font-weight:700"></p>
+</div></div>
+
+<script>
+/* دليل أطباء قفادة وأبا ومغاغة وبني مزار */
+var DOCTOR_SPECS=["باطنة","أطفال وحديثي ولادة","نساء وتوليد","عظام","جراحة عامة","قلب وأوعية دموية","مخ وأعصاب","عيون","أنف وأذن وحنجرة","أسنان","جلدية وتناسلية","مسالك بولية","كلى","كبد وجهاز هضمي","صدر وحساسية","غدد صماء وسكر","روماتيزم ومناعة","أورام","تخدير وعناية مركزة","أشعة تشخيصية","تحاليل طبية","علاج طبيعي وتأهيل","نفسية وعصبية","طب أسرة","طب طوارئ","جراحة تجميل","جراحة أطفال","ذكورة وعقم","تغذية علاجية","سمعيات وتخاطب","أخرى"];
+var doctors=[];
+function fillDoctorSpecs(){
+  var sel=document.getElementById("docSpecSelect");
+  sel.innerHTML=DOCTOR_SPECS.map(function(s){return "<option>"+s+"</option>";}).join("");
+  var f=document.getElementById("docSpecFilter");
+  f.innerHTML="<option value=''>كل التخصصات</option>"+DOCTOR_SPECS.map(function(s){return "<option>"+s+"</option>";}).join("");
+}
+function renderDoctors(){
+  var q=(document.getElementById("docSearch").value||"").trim();
+  var spec=document.getElementById("docSpecFilter").value;
+  var area=document.getElementById("docAreaFilter").value;
+  var list=doctors.filter(function(d){
+    if(spec&&d.specialty!==spec)return false;
+    if(area&&d.area!==area)return false;
+    if(q&&(d.name+" "+d.specialty+" "+d.area+" "+(d.address||"")).indexOf(q)===-1)return false;
+    return true;
+  }).sort(function(a,b){
+    var s=String(a.specialty||"").localeCompare(String(b.specialty||""),"ar");
+    return s!==0?s:String(a.name||"").localeCompare(String(b.name||""),"ar");
+  });
+  var box=document.getElementById("doctorsList");
+  document.getElementById("doctorsEmpty").style.display=list.length?"none":"block";
+  var html="",lastSpec=null;
+  list.forEach(function(d){
+    if(d.specialty!==lastSpec){
+      if(lastSpec!==null)html+="</div>";
+      lastSpec=d.specialty;
+      html+="<h3 class='doc-group'>🩺 "+escHtml(d.specialty||"أخرى")+"</h3><div class='doc-grid'>";
+    }
+    var wa=d.whatsapp||d.phone;
+    html+="<div class='doc-card'>"
+      +"<div class='svc-head'><div class='svc-logo' style='background:#0d9488'>🩺</div><div>"
+      +"<span class='svc-cat' style='background:#0d9488'>"+escHtml(d.specialty||"")+"</span> "
+      +"<span class='svc-cat' style='background:#c0392b'>"+escHtml(d.area||"")+"</span>"
+      +(isNew(d)?"<span class='new-badge'>جديد</span>":"")
+      +"<h3 class='svc-name'>"+escHtml(d.name||"")+"</h3>"+ratingHtml("doctor",d._id)+"</div></div>"
+      +(d.address?"<div class='svc-meta'>📍 العيادة: "+escHtml(d.address)+" — "+escHtml(d.area||"")+"</div>":"")
+      +(d.hours?"<div class='svc-meta'>🕐 المواعيد: "+escHtml(d.hours)+"</div>":"")
+      +(d.visitDays?"<div class='svc-meta'>📅 أيام الحضور: "+escHtml(d.visitDays)+"</div>":"")
+      +(d.description?"<div class='svc-meta'>"+escHtml(d.description)+"</div>":"")
+      +(d.phone?"<div class='svc-meta'>📞 الحجز: <a href='tel:"+escHtml(d.phone)+"'>"+escHtml(d.phone)+"</a></div>":"")
+      +"<div class='svc-actions'>"
+      +(d.phone?"<a class='btn' href='tel:"+escHtml(d.phone)+"'>📞 اتصال وحجز</a>":"")
+      +(wa?"<a class='btn' target='_blank' rel='noopener' href='https://wa.me/"+waNumber(wa)+"'>💬 واتساب</a>":"")
+      +"<button class='btn' onclick=\"shareItem('"+escHtml(d.name||"").replace(/'/g,"")+"')\">🔗 مشاركة</button>"
+      +"<button class='btn' data-comment-count='doctor_"+d._id+"' onclick=\"toggleComments('doctor','"+d._id+"')\">💬 التعليقات ("+itemComments("doctor",d._id).length+")</button>"
+      +"</div>"
+      +commentPanel("doctor",d._id)
+      +"</div>";
+  });
+  if(lastSpec!==null)html+="</div>";
+  box.innerHTML=html;
+}
+fillDoctorSpecs();
+if(typeof dbReady!=="undefined"&&dbReady){
+  db.ref("doctors").on("value",function(snap){
+    var v=snap.val()||{};
+    doctors=Object.keys(v).map(function(k){var o=v[k];o._id=k;return o;});
+    renderDoctors();
+  });
+}else{
+  doctors=JSON.parse(localStorage.getItem("gofada_demo_doctors")||"[]");
+  renderDoctors();
+}
+document.getElementById("doctorForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=new FormData(e.target),data={createdAt:new Date().toISOString()};
+  ["name","specialty","area","address","phone","whatsapp","hours","visitDays","description"].forEach(function(k){data[k]=(f.get(k)||"").toString().trim();});
+  var msg=document.getElementById("doctorMsg");
+  function done(){msg.textContent="تم نشر الطبيب فورا في دليل الأطباء مرتبا بحسب تخصصه، شكرا لك";e.target.reset();setTimeout(function(){closeModal("doctorModal");document.getElementById("doctors").scrollIntoView({behavior:"smooth"});},700);}
+  if(typeof dbReady!=="undefined"&&dbReady){
+    db.ref("doctors").push(data).then(done).catch(function(err){msg.textContent="تعذر النشر: "+err.message;});
+  }else{
+    data._id="local"+Date.now();doctors.push(data);
+    localStorage.setItem("gofada_demo_doctors",JSON.stringify(doctors));
+    renderDoctors();done();
+  }
+});
 </script>
 </body>
 </html>

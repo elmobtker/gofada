@@ -201,6 +201,26 @@ a{color:#33584e;font-weight:700}
 </div>
 
 
+
+<div class="card" id="doctorsCard">
+<h2>🩺 دليل الأطباء (قفادة - أبا - مغاغة - بني مزار)</h2>
+<form id="adminDoctorForm">
+<label>اسم الطبيب *</label><input name="name" required placeholder="د. ...">
+<label>التخصص *</label><select name="specialty" id="adminDocSpec" required></select>
+<label>البلد *</label><select name="area" required><option>قفادة</option><option>أبا</option><option>مغاغة</option><option>بني مزار</option></select>
+<label>عنوان العيادة *</label><input name="address" required>
+<label>رقم الهاتف / الحجز *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}">
+<label>رقم واتساب</label><input name="whatsapp" inputmode="tel" pattern="01[0-9]{9}">
+<label>مواعيد العيادة</label><input name="hours">
+<label>أيام الحضور</label><input name="visitDays">
+<label>نبذة</label><textarea name="description" rows="3"></textarea>
+<br><button type="submit" id="adminDocSaveBtn">🩺 أضف الطبيب</button>
+<button type="button" onclick="cancelDoctorEdit()">❌ إلغاء التعديل</button>
+</form>
+<p id="adminDocMsg" class="msg"></p>
+<div id="adminDoctorsList"></div>
+</div>
+
 <div class="card" id="commentsCard">
 <h2>💬 تعليقات الزوار</h2>
 <p>تعليقات على الموقع والخدمات والإعلانات، مع حذف المخالف منها.</p>
@@ -601,6 +621,64 @@ function startComments(){
   });
 }
 startComments();
+})();
+</script>
+
+<script>
+/* إدارة دليل الأطباء */
+var ADMIN_DOC_SPECS=["باطنة","أطفال وحديثي ولادة","نساء وتوليد","عظام","جراحة عامة","قلب وأوعية دموية","مخ وأعصاب","عيون","أنف وأذن وحنجرة","أسنان","جلدية وتناسلية","مسالك بولية","كلى","كبد وجهاز هضمي","صدر وحساسية","غدد صماء وسكر","روماتيزم ومناعة","أورام","تخدير وعناية مركزة","أشعة تشخيصية","تحاليل طبية","علاج طبيعي وتأهيل","نفسية وعصبية","طب أسرة","طب طوارئ","جراحة تجميل","جراحة أطفال","ذكورة وعقم","تغذية علاجية","سمعيات وتخاطب","أخرى"];
+var adminDoctors=[],editingDoctorId=null;
+document.getElementById("adminDocSpec").innerHTML=ADMIN_DOC_SPECS.map(function(s){return "<option>"+s+"</option>";}).join("");
+function escD(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function renderAdminDoctors(){
+  var list=adminDoctors.slice().sort(function(a,b){
+    var s=String(a.specialty||"").localeCompare(String(b.specialty||""),"ar");
+    return s!==0?s:String(a.name||"").localeCompare(String(b.name||""),"ar");
+  });
+  document.getElementById("adminDoctorsList").innerHTML=list.length?list.map(function(d){
+    return "<div class='item'><b>🩺 "+escD(d.name)+"</b> — "+escD(d.specialty)+" — "+escD(d.area)
+      +"<br>"+escD(d.address||"")+" — "+escD(d.phone||"")
+      +"<br><button type='button' onclick=\"editDoctor('"+d._id+"')\">✏️ تعديل</button> "
+      +"<button type='button' onclick=\"deleteDoctor('"+d._id+"')\">🗑️ حذف</button></div>";
+  }).join(""):"<p>لا يوجد أطباء بعد.</p>";
+}
+function editDoctor(id){
+  var d=adminDoctors.filter(function(x){return x._id===id;})[0];if(!d)return;
+  editingDoctorId=id;
+  var f=document.getElementById("adminDoctorForm");
+  ["name","specialty","area","address","phone","whatsapp","hours","visitDays","description"].forEach(function(k){if(f.elements[k])f.elements[k].value=d[k]||"";});
+  document.getElementById("adminDocSaveBtn").textContent="💾 حفظ التعديل";
+  f.scrollIntoView({behavior:"smooth"});
+}
+function cancelDoctorEdit(){
+  editingDoctorId=null;
+  document.getElementById("adminDoctorForm").reset();
+  document.getElementById("adminDocSaveBtn").textContent="🩺 أضف الطبيب";
+}
+function deleteDoctor(id){
+  if(!confirm("حذف هذا الطبيب نهائيا من الدليل؟"))return;
+  db.ref("doctors/"+id).remove();
+}
+document.getElementById("adminDoctorForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=new FormData(e.target),data={updatedAt:new Date().toISOString()};
+  ["name","specialty","area","address","phone","whatsapp","hours","visitDays","description"].forEach(function(k){data[k]=(f.get(k)||"").toString().trim();});
+  var msg=document.getElementById("adminDocMsg");
+  if(editingDoctorId){
+    db.ref("doctors/"+editingDoctorId).update(data).then(function(){msg.textContent="تم حفظ التعديل";cancelDoctorEdit();});
+  }else{
+    data.createdAt=new Date().toISOString();
+    db.ref("doctors").push(data).then(function(){msg.textContent="تمت إضافة الطبيب";e.target.reset();});
+  }
+});
+(function waitDb(){
+  if(typeof db!=="undefined"&&db){
+    db.ref("doctors").on("value",function(snap){
+      var v=snap.val()||{};
+      adminDoctors=Object.keys(v).map(function(k){var o=v[k];o._id=k;return o;});
+      renderAdminDoctors();
+    });
+  }else setTimeout(waitDb,600);
 })();
 </script>
 </body>
