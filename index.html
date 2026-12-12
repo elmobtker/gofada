@@ -712,6 +712,31 @@ body{padding-left:0 !important}
   #wisdomText{font-size:16px !important;line-height:1.8 !important}
 }
 </style>
+
+<style>
+/* بوت مبتكر */
+#botBtn{position:fixed;bottom:18px;right:18px;z-index:120;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:16px;font-weight:900;color:#14532d;background:#bbf7d0;background-image:linear-gradient(180deg,#dcfce7,#86efac);box-shadow:0 6px 0 #22c55e,0 14px 28px rgba(34,197,94,.4)}
+#botBtn .bot-face{font-size:24px;line-height:1}
+#botPanel{position:fixed;bottom:84px;right:18px;z-index:121;width:min(380px,94vw);max-height:min(620px,82vh);display:none;flex-direction:column;background:#f4f9ff;border:2px solid rgba(192,57,43,.45);border-radius:24px;box-shadow:0 20px 44px rgba(0,0,0,.28);overflow:hidden}
+#botPanel.open{display:flex}
+body.dark #botPanel{background:#1f2937;color:#e5e7eb}
+.bot-head{background:linear-gradient(135deg,#14532d,#22c55e);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.bot-head .bot-face{font-size:34px;background:rgba(255,255,255,.2);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+.bot-head b{font-size:19px;display:block}
+.bot-head small{opacity:.9}
+.bot-head button{margin-inline-start:auto;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;box-shadow:none}
+#botMsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:260px}
+.bot-msg{max-width:88%;padding:10px 14px;border-radius:18px;line-height:1.8;font-size:15px;white-space:pre-line}
+.bot-msg.me{align-self:flex-start;background:#bbf7d0;color:#14532d;border-bottom-right-radius:4px}
+.bot-msg.him{align-self:flex-end;background:#fff;border:1px solid rgba(192,57,43,.3);border-bottom-left-radius:4px}
+body.dark .bot-msg.him{background:#2a3441}
+.bot-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.bot-chips button{border:1px solid #22c55e;background:#dcfce7;color:#14532d;border-radius:999px;padding:6px 12px;font-family:inherit;font-weight:700;cursor:pointer;box-shadow:none;font-size:13px}
+.bot-input{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(192,57,43,.3)}
+.bot-input input{flex:1;margin:0}
+.bot-input button{flex:0 0 auto}
+@media(max-width:640px){#botPanel{right:3vw;bottom:80px}#botBtn{bottom:14px;right:14px}}
+</style>
 </head>
 <body>
 
@@ -1615,6 +1640,90 @@ function showWisdom(){
 }
 function nextWisdom(){wisdomOffset++;showWisdom();}
 showWisdom();
+</script>
+
+<button id="botBtn" onclick="toggleBot()"><span class="bot-face">🤖</span> مبتكر</button>
+<div id="botPanel" aria-label="بوت مبتكر">
+<div class="bot-head"><span class="bot-face">🤖</span><div><b>مبتكر</b><small>مساعد دليل قفادة — اسألني عن أي خدمة</small></div><button onclick="toggleBot()" title="إغلاق">✕</button></div>
+<div id="botMsgs"></div>
+<div class="bot-chips">
+<button onclick="askBot('كيف أضيف خدمتي؟')">كيف أضيف خدمتي؟</button>
+<button onclick="askBot('كيف أضيف إعلان؟')">كيف أضيف إعلان؟</button>
+<button onclick="askBot('أرقام الطوارئ')">أرقام الطوارئ</button>
+<button onclick="askBot('مواقيت الصلاة')">مواقيت الصلاة</button>
+<button onclick="askBot('سعر الذهب اليوم')">سعر الذهب</button>
+<button onclick="askBot('أسعار العملات')">أسعار العملات</button>
+</div>
+<div class="bot-input">
+<input id="botText" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')sendBot()">
+<button class="btn" onclick="sendBot()">إرسال</button>
+</div>
+</div>
+
+<script>
+var botGreeted=false;
+function toggleBot(){
+  var panel=document.getElementById("botPanel");
+  panel.classList.toggle("open");
+  if(panel.classList.contains("open")&&!botGreeted){
+    botGreeted=true;
+    botSay("أهلا بيك في دليل خدمات قرية قفادة 🌿\nأنا مبتكر، مساعدك هنا. اسألني عن أي خدمة أو محل في القرية، أو عن طريقة إضافة خدمة أو إعلان، أو أرقام الطوارئ ومواقيت الصلاة وأسعار الذهب والعملات.");
+  }
+  if(panel.classList.contains("open"))document.getElementById("botText").focus();
+}
+function botSay(text,me){
+  var box=document.getElementById("botMsgs");
+  var d=document.createElement("div");
+  d.className="bot-msg "+(me?"me":"him");
+  d.textContent=text;
+  box.appendChild(d);
+  box.scrollTop=box.scrollHeight;
+  return d;
+}
+function askBot(q){document.getElementById("botText").value=q;sendBot();}
+function sendBot(){
+  var input=document.getElementById("botText");
+  var q=input.value.trim();
+  if(!q)return;
+  input.value="";
+  botSay(q,true);
+  var typing=botSay("مبتكر بيكتب...");
+  setTimeout(function(){typing.textContent=botAnswer(q);document.getElementById("botMsgs").scrollTop=document.getElementById("botMsgs").scrollHeight;},450);
+}
+function normAr(s){return String(s||"").replace(/[إأآا]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").toLowerCase();}
+function botAnswer(raw){
+  var q=normAr(raw);
+  function has(){for(var i=0;i<arguments.length;i++)if(q.indexOf(normAr(arguments[i]))>-1)return true;return false;}
+  // بحث في الخدمات المنشورة
+  var found=(typeof services!=="undefined"?services:[]).filter(function(s){
+    return normAr(s.name+" "+(s.category||"")+" "+(s.description||"")).indexOf(q)>-1 && q.length>2;
+  });
+  if(has("سلام","اهلا","مرحبا","صباح","مساء"))return "وعليكم السلام ورحمة الله وبركاته 🌿\nأهلا بيك في دليل قفادة. تحب تدور على خدمة معينة، ولا تضيف خدمتك أو إعلانك؟";
+  if(has("اضيف خدم","اضافه خدم","اسجل خدم","انشر خدم","عندي محل","عندي صنعه"))return "إضافة خدمتك مجانية وبتظهر فورا:\n1. اضغط زر «أضف للدليل» أو «أضف خدمة» في أعلى الموقع.\n2. اكتب اسم المحل أو الخدمة واختر التصنيف.\n3. اكتب رقم موبايلك والعنوان ومواعيد الشغل ووصفا قصيرا.\n4. اضغط «انشر خدمتي الآن» وهتظهر فورا لكل أهل القرية.\nوفيه فيديو تعليمي في شريط الأزرار العلوي اسمه «كيف تضيف خدمتك».";
+  if(has("اضيف اعلان","اضافه اعلان","انشر اعلان","عندي عرض","خصم"))return "إضافة إعلانك مجانية وبتظهر فورا:\n1. اضغط زر «أضف إعلانك» في أعلى الموقع.\n2. اكتب عنوان العرض ووصفه ورقم موبايلك ومدة الإعلان.\n3. ضيف صورة لو عندك، واضغط «انشر إعلاني الآن».\nوفيه فيديو تعليمي في الأعلى اسمه «كيف تضيف إعلانك». وخلي بالك: بيانات صحيحة، ومتكررش نفس الإعلان.";
+  if(has("طوارئ","شرطه","اسعاف","مطافي","حريق"))return "أرقام الطوارئ:\n🚓 الشرطة: 122\n🚑 الإسعاف: 123\n🚒 المطافئ: 180\nربنا يحفظ أهل قفادة جميعا.";
+  if(has("صلاه","مواقيت","فجر","مغرب","عشاء"))return "مواقيت الصلاة للمنيا موجودة في قسم «مواقيت الصلاة» في الموقع بنظام 12 ساعة، وبتتحدث كل يوم. انزل في الصفحة وهتلاقي الفجر والشروق والظهر والعصر والمغرب والعشاء.";
+  if(has("ذهب","دهب","عيار","جنيه ذهب"))return "سعر الذهب اليوم موجود في قسم «خدمات مفيدة» في الموقع: عيار 24 و21 و18 والجنيه الذهب، وبيتحدث تلقائيا. السعر تقريبي بدون مصنعية وقد يختلف عن محلات الصاغة.";
+  if(has("عملات","دولار","يورو","ريال","سعر الصرف"))return "أسعار العملات اليوم بالجنيه موجودة في قسم «خدمات مفيدة»: الدولار واليورو والإسترليني والريال السعودي والدينار الكويتي والدرهم والريال القطري، وبتتحدث تلقائيا.";
+  if(has("طقس","جو","حراره","مطر"))return "طقس مغاغة اليوم موجود في قسم «خدمات مفيدة»: الحرارة الآن والعظمى والصغرى والرطوبة والرياح.";
+  if(has("زكاه"))return "في قسم «خدمات مفيدة» حاسبة زكاة: اكتب المبلغ اللي حال عليه الحول وهيحسب لك 2.5% فورا.";
+  if(has("حاسبه","اله حاسبه"))return "في قسم «خدمات مفيدة» آلة حاسبة كاملة، وحاسبة زكاة، وحاسبة عمر، ومحول وحدات للفدان والقيراط والمتر.";
+  if(has("تعليق","اعلق","رايي"))return "تقدر تعلق في ثلاث أماكن:\n💬 على الموقع كله في قسم «تعليقات أهل قفادة».\n💬 على أي خدمة من زر التعليقات في بطاقتها، مع تقييم بالنجوم.\n💬 على أي إعلان من زر التعليقات في بطاقته.\nتعليقك بيظهر فورا.";
+  if(has("مجانا","بفلوس","رسوم","تكلفه","بكام"))return "الدليل مجاني تماما لأهل قفادة: إضافة الخدمات والإعلانات والتعليقات والبحث كلها بدون أي رسوم.";
+  if(has("اخلاقيات","قوانين","شروط","ممنوع"))return "أخلاقيات الاستخدام باختصار: بيانات صحيحة، ومتتنشرش باسم غيرك، واحترم أهل القرية، ومتكررش نفس الخدمة أو الإعلان، ورقم موبايلك بيظهر علنا، والإدارة تقدر تحذف المخالف. التفاصيل في قسم «أخلاقيات الاستخدام» في الموقع.";
+  if(has("تواصل","اتصل بنا","اداره","مسؤول","شكوى"))return "للتواصل مع إدارة الدليل استخدم نموذج «اتصل بنا» في الموقع، أو راسلنا واتساب على 01152673101، أو بالإيميل mobtker@gmail.com.";
+  if(has("فين","مكان","عنوان القريه","قفادة فين","قوفادة"))return "قرية قفادة في مركز مغاغة بمحافظة المنيا، والدليل ده بيجمع كل خدماتها في مكان واحد.";
+  if(has("شكرا","تسلم","بارك الله"))return "العفو، ربنا يبارك فيك 🌿\nلو عندك محل أو صنعة متنساش تضيف خدمتك مجانا عشان أهل القرية يوصلوا لك.";
+  if(found.length){
+    var lines=found.slice(0,5).map(function(s){
+      return "• "+s.name+" ("+(s.category||"")+")"+(s.address?" — "+s.address:"")+(s.phone?" — 📞 "+s.phone:"");
+    });
+    return "لقيت لك في الدليل:\n"+lines.join("\n")+"\nوتقدر تشوف بطاقتها كاملة وتتصل أو تبعت واتساب من قسم الخدمات في الموقع.";
+  }
+  var catHit=(typeof CATS!=="undefined"?CATS:[]).filter(function(c){return q.indexOf(normAr(c))>-1;});
+  if(catHit.length)return "تصنيف «"+catHit[0]+"» موجود في الدليل. اضغط على أيقونته في قسم تصنيفات الخدمات وهتظهر لك كل خدماته، أو اكتب اسمه في خانة البحث أعلى الموقع.";
+  return "معلش، مفهمتش سؤالك كويس. جرب تسألني عن خدمة باسمها أو تصنيفها زي «صيدلية» أو «مخبز»، أو عن إضافة خدمة أو إعلان، أو أرقام الطوارئ ومواقيت الصلاة وسعر الذهب والعملات.\nولو سؤالك محتاج إدارة الدليل، استخدم نموذج «اتصل بنا» أو واتساب 01152673101.";
+}
 </script>
 </body>
 </html>
