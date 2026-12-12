@@ -1135,6 +1135,13 @@ h2{letter-spacing:0}
 .info-table td b{font-size:16.5px}
 body .service .svc-actions{justify-content:center !important;width:100%}
 </style>
+
+<style>
+/* أزرار الخدمات justified ببداية ونهاية متناسقة وتأثير ضغط واضح */
+body .service .svc-actions{justify-content:space-between !important;width:100%;gap:8px}
+body .service .svc-actions a,body .service .svc-actions button{flex:1 1 0;text-align:center;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+body .service .svc-actions a:active,body .service .svc-actions button:active{transform:translateY(2px) scale(.98);filter:brightness(.96)}
+</style>
 </head>
 <body>
 
