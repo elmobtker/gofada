@@ -1079,6 +1079,13 @@ body .svc-actions a,body .svc-actions button{font-size:13.5px !important;line-he
   .footer-links a{font-size:10.5px !important;padding:6px 3px !important;min-height:34px !important}
 }
 </style>
+
+<style>
+/* أزرار ما تحت التصنيفات في سطر واحد */
+.cats-actions{display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;margin:12px 0}
+.cats-actions .btn{flex:1 1 0;min-width:0;white-space:nowrap;font-size:13.5px !important;padding:8px 6px !important}
+@media(max-width:760px){.cats-actions .btn{font-size:11.5px !important;padding:8px 3px !important}}
+</style>
 </head>
 <body>
 
@@ -1190,11 +1197,11 @@ body .svc-actions a,body .svc-actions button{font-size:13.5px !important;line-he
 
 <div class="card" id="services">
 <h2>تصنيفات الخدمات — 60 تصنيفا يغطي كل احتياجات القرية</h2>
-<div style="text-align:center;margin:10px 0"><button class="btn" id="catsToggle" onclick="toggleCats()">👁️ إظهار التصنيفات</button></div>
 <div class="chips" id="cats" style="display:none"></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0">
-<button class="btn" onclick="printCategory()">🖨️ طباعة خدمات التصنيف الحالي</button>
-<button class="btn" onclick="printFullDirectory()">🖨️ طباعة الدليل كاملا</button>
+<div class="cats-actions">
+<button class="btn" id="catsToggle" onclick="toggleCats()">👁️ إظهار التصنيفات</button>
+<button class="btn" onclick="printFullDirectory()">🖨️ طباعة كل الخدمات</button>
+<button class="btn" onclick="printCategory()">🖨️ طباعة التصنيف الحالي</button>
 </div>
 <p style="text-align:center;margin:0 0 8px">للطباعة على برنتر أو الحفظ ملف PDF: اضغط زر الطباعة ثم اختر الطابعة أو «حفظ بتنسيق PDF» من نافذة الطباعة. وكل بطاقة خدمة فيها زر طباعة خاص بها.</p>
 <div id="list" class="grid" style="margin-top:12px"></div>
