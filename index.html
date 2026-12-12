@@ -1009,6 +1009,18 @@ body #prayer div:nth-child(6){background:linear-gradient(180deg,#c7d2fe,#e0e7ff)
 .footer-links a[href="#tools"],.footer-links a[href="#emergency"],.footer-links a[href="admin.html"]{flex:1.25 1 0 !important}
 @media(max-width:760px){.footer-links a{font-size:10px !important}}
 </style>
+
+<style>
+/* مواقيت الصلاة على سطرين: ثلاثة مواقيت في السطر */
+body #prayer{grid-template-columns:repeat(3,1fr) !important}
+@media(max-width:640px){
+  body #prayer{grid-template-columns:repeat(3,1fr) !important;gap:4px !important}
+  body #prayer div{gap:3px !important;padding:7px 2px !important}
+  body #prayer .prayer-icon{font-size:16px !important}
+  body #prayer .prayer-name{font-size:13px !important}
+  body #prayer .prayer-time{font-size:13px !important}
+}
+</style>
 </head>
 <body>
 
