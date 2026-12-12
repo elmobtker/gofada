@@ -826,6 +826,12 @@ body.dark .search-row input{background:#1e3a5f !important;color:#dbeafe !importa
 .top-in .logo{order:-1 !important;flex:0 0 auto !important}
 .top-in .top-frame{order:2 !important;flex:0 0 auto !important;width:100%}
 </style>
+
+<style>
+/* إصلاح حدود شريط البحث بقوة أعلى */
+body:not(.dark) .search-row input#q,body.dark .search-row input#q{background:#dbeafe !important;border:3px solid #c0392b !important;border-radius:999px !important;padding:14px 20px !important;font-size:18px !important;font-weight:700 !important;color:#1e3a5f !important}
+body .search-row button{border:3px solid #c0392b !important;border-radius:999px !important}
+</style>
 </head>
 <body>
 
