@@ -737,6 +737,16 @@ body.dark .bot-msg.him{background:#2a3441}
 .bot-input button{flex:0 0 auto}
 @media(max-width:640px){#botPanel{right:3vw;bottom:80px}#botBtn{bottom:14px;right:14px}}
 </style>
+
+<style>
+/* مبتكر مهندس صيانة طاف */
+#botBtn{flex-direction:column;gap:0;padding:10px 16px 8px;border-radius:26px;animation:botFloat 2.6s ease-in-out infinite}
+#botBtn .bot-face{font-size:46px;line-height:1.1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+#botBtn .bot-name{font-size:15px;font-weight:900}
+#botBtn .bot-role{font-size:11px;font-weight:700;opacity:.85}
+@keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.bot-head .bot-face{font-size:36px}
+</style>
 </head>
 <body>
 
@@ -1642,9 +1652,9 @@ function nextWisdom(){wisdomOffset++;showWisdom();}
 showWisdom();
 </script>
 
-<button id="botBtn" onclick="toggleBot()"><span class="bot-face">🤖</span> مبتكر</button>
+<button id="botBtn" onclick="toggleBot()" title="مبتكر — مهندس صيانة الدليل"><span class="bot-face">👨‍🔧</span><span class="bot-name">مبتكر</span><span class="bot-role">مهندس صيانة الدليل 🛠️</span></button>
 <div id="botPanel" aria-label="بوت مبتكر">
-<div class="bot-head"><span class="bot-face">🤖</span><div><b>مبتكر</b><small>مساعد دليل قفادة — اسألني عن أي خدمة</small></div><button onclick="toggleBot()" title="إغلاق">✕</button></div>
+<div class="bot-head"><span class="bot-face">👨‍🔧</span><div><b>مبتكر</b><small>مهندس صيانة دليل قفادة 🛠️</small></div><button onclick="toggleBot()" title="إغلاق">✕</button></div>
 <div id="botMsgs"></div>
 <div class="bot-chips">
 <button onclick="askBot('كيف أضيف خدمتي؟')">كيف أضيف خدمتي؟</button>
@@ -1667,7 +1677,7 @@ function toggleBot(){
   panel.classList.toggle("open");
   if(panel.classList.contains("open")&&!botGreeted){
     botGreeted=true;
-    botSay("أهلا بيك في دليل خدمات قرية قفادة 🌿\nأنا مبتكر، مساعدك هنا. اسألني عن أي خدمة أو محل في القرية، أو عن طريقة إضافة خدمة أو إعلان، أو أرقام الطوارئ ومواقيت الصلاة وأسعار الذهب والعملات.");
+    botSay("السلام عليكم ورحمة الله وبركاته 🌿\nأنا مبتكر، مهندس صيانة دليل قفادة. يمكنك تسجيل أي سؤال أو استفسار، واسألني عن أي خدمة أو محل في القرية، أو عن طريقة إضافة خدمة أو إعلان، أو أرقام الطوارئ ومواقيت الصلاة وأسعار الذهب والعملات.");
   }
   if(panel.classList.contains("open"))document.getElementById("botText").focus();
 }
