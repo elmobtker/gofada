@@ -1101,6 +1101,23 @@ body .service .svc-actions a,body .service .svc-actions button{font-size:11.5px 
 body #tools h3{text-align:center !important}
 body #tools .note>div,body #tools label{text-align:center}
 </style>
+
+<style>
+/* إصلاح: التعليقات والطباعة والإعجاب سطر واحد ومسميات الخدمات المفيدة في الوسط فعليا */
+body #tools .note h3{justify-content:center !important;text-align:center !important}
+body .service .svc-actions{display:inline-flex !important;flex-wrap:nowrap !important;gap:6px;vertical-align:top}
+body .service .svc-actions a,body .service .svc-actions button{flex:0 1 auto}
+body .service .print-action{margin-inline-start:6px}
+</style>
+
+<style>
+/* توسيع الشريط البيضاوي وتناسق جمالي عام */
+.top-frame{width:calc(100% + 48px) !important;max-width:1180px;margin-inline:-24px;padding:14px 26px !important}
+@media(max-width:760px){.top-frame{width:calc(100% + 16px) !important;margin-inline:-8px;padding:10px 12px !important}}
+.top-frame .btn-row{gap:7px}
+.card{border-radius:22px}
+h2{letter-spacing:0}
+</style>
 </head>
 <body>
 
@@ -1123,8 +1140,8 @@ body #tools .note>div,body #tools label{text-align:center}
 <a href="#" onclick="openModal('serviceModal');return false">🛎️ إضافة خدمة</a>
 <a href="#" onclick="openModal('adModal');return false">📢 إضافة إعلان</a>
 <a href="#" onclick="openModal('jobModal');return false">💼 إضافة وظيفة</a>
-<a href="#" onclick="openModal('lostModal');return false">🔍 إضافة مفقودات</a>
-<a href="#" onclick="openModal('inquiryModal');return false">❓ إضافة استفسار</a>
+<a href="#" onclick="openModal('lostModal');return false">إضافة مفقودات</a>
+<a href="#" onclick="openModal('inquiryModal');return false">إضافة استفسار</a>
 <a href="#" onclick="openModal('doctorModal');return false">🩺 إضافة طبيب</a>
 <a class="on" href="#home">🏠 الرئيسية</a>
 <a href="#services">🛎️ الخدمات</a>
@@ -1136,11 +1153,11 @@ body #tools .note>div,body #tools label{text-align:center}
 <a href="#jobs">💼 وظائف</a>
 <a href="#inquiry">❓ استفسارات</a>
 <a href="#contact">📩 اتصل بنا</a>
-<a href="#tools">🧰 خدمات مفيدة</a>
-<a href="#ethics">🤝 أخلاقيات الاستخدام</a>
+<a href="#tools">خدمات مفيدة</a>
+<a href="#ethics">أخلاقيات الاستخدام</a>
 <a href="#site-comments">💬 التعليقات</a>
-<a href="add-service.mp4" target="_blank" rel="noopener">🎬 كيف تضيف خدمتك</a>
-<a href="add-ad.mp4" target="_blank" rel="noopener">🎬 كيف تضيف إعلانك</a>
+<a href="add-service.mp4" target="_blank" rel="noopener">كيف تضيف خدمتك</a>
+<a href="add-ad.mp4" target="_blank" rel="noopener">كيف تضيف إعلانك</a>
 <button class="icon-btn" onclick="toggleDark()" title="الوضع الليلي">🌙 ليلي</button>
 </div>
 </nav>
@@ -1685,7 +1702,7 @@ function actionButtons(type,id,name,phone){
     +(phone?"<a class='btn' href='tel:"+escHtml(phone)+"'>📞 اتصال</a>":"")
     +(phone?"<a class='btn' target='_blank' rel='noopener' href='https://wa.me/"+waNumber(phone)+"'>💬 واتساب</a>":"")
     +"<button class='btn' onclick=\"shareItem('"+escHtml(name).replace(/'/g,"")+"')\">🔗 مشاركة</button>"
-    +"<button class='btn' data-comment-count='"+type+"_"+id+"' onclick=\"toggleComments('"+type+"','"+id+"')\">💬 التعليقات ("+itemComments(type,id).length+")</button>"
+    +(type==="service"?"":"<button class='btn' data-comment-count='"+type+"_"+id+"' onclick=\"toggleComments('"+type+"','"+id+"')\">💬 التعليقات ("+itemComments(type,id).length+")</button>")
     +"</div>";
 }
 function render(){
@@ -1715,8 +1732,9 @@ function render(){
       +(s.hours?"<div class='svc-meta'>🕐 "+escHtml(s.hours)+"</div>":"")
       +(s.phone?"<div class='svc-meta'>📞 <a href='tel:"+escHtml(s.phone)+"'>"+escHtml(s.phone)+"</a></div>":"")
       +actionButtons("service",s._id,s.name||"",s.phone||"")
-      +"<span class='svc-actions print-action'><button class='btn' onclick=\"printService('"+s._id+"')\">🖨️ طباعة / PDF</button>"
-      +"<button class='btn like-btn' data-like='"+s._id+"' onclick=\"toggleLike('"+s._id+"')\">❤️ إعجاب ("+(likes[s._id]||0)+")</button></span>"
+      +"<div class='svc-actions print-action'><button class='btn' data-comment-count='service_"+s._id+"' onclick=\"toggleComments('service','"+s._id+"')\">💬 التعليقات ("+itemComments("service",s._id).length+")</button>"
+      +"<button class='btn' onclick=\"printService('"+s._id+"')\">🖨️ طباعة / PDF</button>"
+      +"<button class='btn like-btn' data-like='"+s._id+"' onclick=\"toggleLike('"+s._id+"')\">❤️ إعجاب ("+(typeof likes!=="undefined"?(likes[s._id]||0):0)+")</button></div>"
       +commentPanel("service",s._id);
     list.appendChild(d);
   });
