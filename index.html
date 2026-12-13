@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gofada | دليل خدمات قرية قفادة – مركز مغاغة</title>
+<meta name="keywords" content="قفادة,قرية قفادة,مغاغة,المنيا,خدمات,إعلانات,وظائف,عقارات,سيارات">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="دليل خدمات قرية قفادة"><meta property="og:description" content="خدمات وإعلانات ووظائف وعقارات وسيارات قرية قفادة مركز مغاغة المنيا في مكان واحد، إضافة مجانية ونشر فوري.">
+<meta property="og:url" content="https://elmobtker.github.io/gofada/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="دليل خدمات قرية قفادة">
+<meta name="twitter:description" content="خدمات وإعلانات ووظائف وعقارات وسيارات قرية قفادة مركز مغاغة المنيا في مكان واحد، إضافة مجانية ونشر فوري.">
+<link rel="canonical" href="https://elmobtker.github.io/gofada/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"دليل خدمات قرية قفادة","url":"https://elmobtker.github.io/gofada/","inLanguage":"ar","description":"خدمات وإعلانات ووظائف وعقارات وسيارات قرية قفادة مركز مغاغة المنيا في مكان واحد، إضافة مجانية ونشر فوري."}</script>
+
 <meta name="description" content="دليل خدمات قرية قفادة، مركز مغاغة، محافظة المنيا. أضف خدمتك مباشرة وتظهر فورا في الدليل وتبحث عنها.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1198,6 +1208,13 @@ body.dark .service .svc-actions{background:linear-gradient(135deg,#3f3f46,#27272
 .under-search a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:760px){.under-search button,.under-search a{font-size:10px !important;padding:7px 2px !important}}
 </style>
+
+<style>
+/* أزرار الخدمة كالنموذج: شريطان بيضاويان منفصلان أصفر فاتح */
+body .service .svc-actions,body .doc-card .svc-actions{background:linear-gradient(135deg,#fff7cc,#fde68a) !important;border:2px groove #fff !important;outline:1px solid #f59e0b !important;border-radius:999px !important;padding:7px 10px !important;margin-top:8px !important;box-shadow:inset 0 2px 6px rgba(0,0,0,.12) !important;display:flex !important;flex-wrap:nowrap !important;gap:8px !important}
+body .service .print-action{margin-top:6px !important}
+body .service .svc-actions a,body .service .svc-actions button,body .doc-card .svc-actions a,body .doc-card .svc-actions button{flex:1 1 0 !important;background:linear-gradient(180deg,#dcfce7,#86efac) !important;color:#14532d !important;border-radius:999px !important;box-shadow:0 4px 0 #22c55e !important;font-weight:800 !important;white-space:nowrap !important}
+</style>
 </head>
 <body>
 
@@ -1260,7 +1277,7 @@ body.dark .service .svc-actions{background:linear-gradient(135deg,#3f3f46,#27272
 <button class="btn-ghost" onclick="shareSearch()">🔗 مشاركة النتيجة</button>
 <button class="btn-ghost" onclick="shareWhatsApp()">💬 مشاركة واتساب</button>
 <a class="btn-ghost" href="#emergency">📞 أرقام الطوارئ</a>
-<a class="btn-ghost" href="#" onclick="openModal('serviceModal');return false">🛎️ أضف خدمتك مجانا</a>
+<a class="btn-ghost" href="#" onclick="openModal('serviceModal');return false">🛎️ أضف خدمتك مجانا</a><a class="btn-ghost" href="#cars-section">🚗 إعلانات السيارات</a>
 <a class="btn-ghost" href="#lost">🔍 مفقودات وموجودات</a>
 <span id="shareMsg" style="color:#065f46;font-weight:700"></span>
 </div>
@@ -1339,6 +1356,13 @@ body.dark .service .svc-actions{background:linear-gradient(135deg,#3f3f46,#27272
 <div class="empty" id="doctorsEmpty">مفيش أطباء منشورين حاليا في هذا الاختيار — أضف أول طبيب وسيظهر فورا مرتبا بحسب تخصصه.<br><br><button class="btn" onclick="openModal('doctorModal')">🩺 أضف طبيبا الآن</button></div>
 </div>
 
+<section class="card" id="cars-section">
+<h2>🚗 إعلانات السيارات</h2>
+<p style="text-align:center;font-weight:700">عندك سيارة للبيع أو بتدور على سيارة؟ انشر إعلانك مجانا وسيظهر فورا.</p>
+<div style="text-align:center;margin:10px 0"><button class="btn" onclick="openModal('carModal')">🚗 أضف إعلان سيارة</button></div>
+<div class="grid" id="carsList"></div>
+<div class="empty" id="carsEmpty">لا توجد إعلانات سيارات منشورة حاليا — أضف أول إعلان وسيظهر فورا.</div>
+</section>
 <div class="card" id="ads-section">
 <h2>العروض والإعلانات</h2>
 <p>عروض أصحاب الخدمات وإعلانات أهل القرية</p>
@@ -1631,7 +1655,7 @@ body.dark .service .svc-actions{background:linear-gradient(135deg,#3f3f46,#27272
 
 <script>
 var CATS=["المدارس","الجمعيات الخيرية","الصيدليات","المخابز","المكتبات","المحامين","المدرسين","الدكاترة","مواد البناء","المهنيين","محلات","البقالات","المطاعم","معامل وأشعة","مستشفيات ووحدات صحية","نقل وتوصيل ومواصلات","خضار وفاكهة","جزارة ودواجن","ملابس وأحذية","موبايلات وإلكترونيات","حضانات","حلاقة وتجميل","زراعة وبيطري","قاعات وتصوير ومناسبات","صيانة أجهزة وتكييف","نظافة منزلية","خدمات حكومية","سباكة وأدوات صحية","كهرباء وإضاءة","نجارة وأخشاب","حدادة وألوميتال","دهانات وديكور","أثاث ومفروشات","أجهزة منزلية","كمبيوتر وإنترنت","طباعة وتصوير وترجمة","محاسبة وتسويق","عقارات وأراضي","سيارات ودراجات","صيانة سيارات","وقود وغاز","حلويات ومشروبات","عطارة وأعشاب","هدايا وعطور","ذهب ومجوهرات","ساعات ونظارات","ألعاب وأطفال","رياضة وجيم","مقاهي وكافيهات","بنوك وصرافة","شحن وتوصيل طرود","مكافحة حشرات","رعاية مسنين وتمريض","علاج طبيعي","بيطري وأعلاف","حدائق ومشاتل","أدوات منزلية ومطبخ","خياطة وتطريز","تحفيظ قرآن","أخرى"];
-var DEFAULT_NEWS=["قفادة أونلاين — كل خدمات قرية قفادة في مكان واحد","الإضافة مجانية لكل أهل القرية","عندك محل أو صنعة؟ أضف خدمتك وستظهر فورا في الدليل"];
+var DEFAULT_NEWS=["❤️ تنبيه: كلما زاد عدد المعجبين بخدمتك أو إعلانك كلما ظهر في بداية الصفحة","قفادة أونلاين — كل خدمات قرية قفادة في مكان واحد","الإضافة مجانية لكل أهل القرية","عندك محل أو صنعة؟ أضف خدمتك وستظهر فورا في الدليل"];
 var NEWS=DEFAULT_NEWS.slice();
 var activeCat="الكل";
 var services=[], ads=[], jobs=[], lost=[], inquiries=[];
@@ -2580,6 +2604,139 @@ if(typeof dbReady!=="undefined"&&dbReady){
   if(typeof render==="function")render();
   paintLikes();
 }
+</script>
+
+<style>
+/* تطوير 2026-12-13: نماذج راقية وسيارات ومطلوب/موجود */
+.modal .box{border-radius:26px !important;box-shadow:0 24px 60px rgba(16,36,62,.30) !important;border-top:8px solid #16a34a;max-width:760px}
+.modal .box h2{text-align:center;color:#b91c1c !important;font-size:clamp(22px,4vw,30px);margin:4px 0 14px}
+.modal form,.pretty-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.modal form .field,.pretty-form .field{display:flex;flex-direction:column;gap:5px;text-align:right}
+.modal form .full,.pretty-form .full{grid-column:1/-1}
+.modal form label,.pretty-form label{font-weight:900;color:#14532d;font-size:15px}
+.modal form input,.modal form select,.modal form textarea,.pretty-form input,.pretty-form select,.pretty-form textarea{border:2px solid #bbf7d0 !important;border-radius:16px !important;padding:12px 14px !important;background:#f0fdf4 !important;box-shadow:inset 0 2px 6px rgba(20,83,45,.08);font-size:16px;width:100%}
+.modal form input:focus,.modal form select:focus,.modal form textarea:focus{outline:3px solid #86efac;border-color:#22c55e !important;background:#fff !important}
+.modal form button[type=submit]{grid-column:1/-1;background:linear-gradient(135deg,#22c55e,#15803d) !important;color:#fff !important;font-size:19px;font-weight:900;border-radius:999px;padding:14px;box-shadow:0 6px 0 #14532d,0 14px 28px rgba(21,128,61,.35) !important}
+.modal form button[type=button]{grid-column:1/-1}
+.need-choice{grid-column:1/-1;display:flex;gap:10px}
+.need-choice label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:999px;cursor:pointer;font-size:18px;font-weight:900;border:3px solid transparent;transition:.15s}
+.need-choice .need-want{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+.need-choice .need-have{background:#dcfce7;color:#14532d;border-color:#22c55e}
+.need-choice input{width:22px;height:22px;accent-color:#b91c1c}
+.need-badge{display:inline-block;color:#fff;font-weight:900;border-radius:999px;padding:2px 14px;margin-inline-start:8px}
+.need-badge.want{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.need-badge.have{background:linear-gradient(135deg,#22c55e,#15803d)}
+#cars-section{background:linear-gradient(180deg,#eff6ff,#ecfdf5)}
+.car-specs{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.car-specs span{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-weight:800;border-radius:999px;padding:4px 12px;font-size:13.5px}
+.car-price{color:#b91c1c;font-weight:900;font-size:20px}
+@media(max-width:640px){.modal form,.pretty-form{grid-template-columns:1fr}}
+</style>
+<div class="modal" id="carModal"><div class="box">
+<h2>🚗 إعلان سيارة — ينشر فورا</h2>
+<form id="carForm">
+<div class="need-choice">
+<label class="need-want"><input type="radio" name="needType" value="مطلوب"> 🔎 مطلوب</label>
+<label class="need-have"><input type="radio" name="needType" value="موجود" checked> ✅ موجود</label>
+</div>
+<div class="field"><label>الماركة *</label><input name="brand" list="carBrands" required placeholder="مثال: هيونداي"></div>
+<div class="field"><label>الموديل *</label><input name="model" list="carModels" required placeholder="مثال: إلنترا"></div>
+<div class="field"><label>سنة الصنع</label><input name="year" inputmode="numeric" placeholder="مثال: 2020"></div>
+<div class="field"><label>الحالة</label><select name="condition"><option>مستعملة</option><option>جديدة</option><option>كسر زيرو</option></select></div>
+<div class="field"><label>ناقل الحركة</label><select name="gear"><option>أوتوماتيك</option><option>مانيوال</option></select></div>
+<div class="field"><label>الوقود</label><select name="fuel"><option>بنزين</option><option>ديزل</option><option>غاز</option><option>كهرباء</option><option>هجين</option></select></div>
+<div class="field"><label>نوع الهيكل</label><select name="bodyType"><option>سيدان</option><option>هاتشباك</option><option>إس يو في / كروس أوفر</option><option>بيك أب</option><option>فان / ميكروباص</option><option>كوبيه</option><option>أخرى</option></select></div>
+<div class="field"><label>اللون</label><input name="color" placeholder="مثال: أبيض"></div>
+<div class="field"><label>سعة المحرك</label><input name="engine" placeholder="مثال: 1600 سي سي"></div>
+<div class="field"><label>انتهاء الرخصة</label><input name="license" placeholder="مثال: 2027"></div>
+<div class="field"><label>الملكية</label><select name="ownership"><option>مالك أول</option><option>مالك ثان</option><option>أكثر من مالك</option><option>معرض</option></select></div>
+<div class="field"><label>الدفع</label><select name="payment"><option>كاش</option><option>تقسيط</option><option>كاش أو تقسيط</option><option>بدل</option></select></div>
+<div class="field"><label>العداد (كم)</label><input name="mileage" inputmode="numeric" placeholder="مثال: 80000"></div>
+<div class="field"><label>السعر (اختياري)</label><input name="price" inputmode="numeric" placeholder="بالجنيه"></div>
+<div class="field"><label>العنوان في القرية</label><input name="area" placeholder="مثال: بجوار المسجد الكبير"></div>
+<div class="field"><label>رقم الهاتف *</label><input name="phone" required inputmode="tel" pattern="01[0-9]{9}" placeholder="01xxxxxxxxx"></div>
+<div class="field"><label>واتساب (اختياري)</label><input name="whatsapp" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+<div class="field full"><label>صورة واحدة للسيارة من جهازك (اختياري) — تضغط تلقائيا وتظهر فوق الإعلان</label><input type="file" id="carPhotoFile" accept="image/*"><input type="hidden" name="image" id="carPhotoData"><img id="carPhotoPreview" style="display:none;width:100%;max-height:240px;object-fit:cover;border-radius:16px;margin-top:8px" alt="معاينة صورة السيارة"></div>
+<div class="field full"><label>وصف إضافي</label><textarea name="description" rows="3" placeholder="الحالة العامة، الصيانة، سبب البيع..."></textarea></div>
+<button class="btn" type="submit">✅ انشر إعلان السيارة الآن</button>
+<button class="btn-ghost" type="button" onclick="closeModal('carModal')">❌ إلغاء</button>
+</form><datalist id="carBrands"><option value="هيونداي"><option value="كيا"><option value="تويوتا"><option value="نيسان"><option value="شيفروليه"><option value="رينو"><option value="بيجو"><option value="فيات"><option value="سكودا"><option value="فولكس فاجن"><option value="مرسيدس"><option value="بي إم دبليو"><option value="أودي"><option value="هوندا"><option value="ميتسوبيشي"><option value="سوزوكي"><option value="إم جي"><option value="شيري"><option value="جيلي"><option value="بي واي دي"><option value="أوبل"><option value="فورد"><option value="جيب"><option value="لاند روفر"><option value="إيسوزو"></datalist><datalist id="carModels"><option value="إلنترا"><option value="أكسنت"><option value="توسان"><option value="سيراتو"><option value="ريو"><option value="سبورتاج"><option value="كورولا"><option value="يارس"><option value="صني"><option value="سنترا"><option value="أوبترا"><option value="أفيو"><option value="لوجان"><option value="داستر"><option value="301"><option value="تيبو"><option value="أوكتافيا"><option value="جولف"><option value="باسات"><option value="لينا"><option value="فيرنا"><option value="لانسر"><option value="أتراج"><option value="ZS"><option value="تيجو"><option value="أريزو"><option value="إمبريال"><option value="سويفت"><option value="فيتارا"></datalist>
+<p id="carMsg" style="color:#0f766e;font-weight:700"></p>
+</div></div>
+<script>
+(function(){
+  // اختيار مطلوب/موجود في الوظائف والعقارات والمفقودات
+  function addNeed(formId,wantLabel,haveLabel){
+    var f=document.getElementById(formId); if(!f||f.querySelector('.need-choice'))return;
+    var d=document.createElement('div'); d.className='need-choice';
+    d.innerHTML='<label class="need-want"><input type="radio" name="needType" value="مطلوب"> 🔎 '+wantLabel+'</label><label class="need-have"><input type="radio" name="needType" value="موجود" checked> ✅ '+haveLabel+'</label>';
+    f.insertBefore(d,f.firstChild);
+  }
+  addNeed('jobForm','مطلوب: أحتاج وظيفة','موجود: وظيفة متاحة');
+  addNeed('propertyForm','مطلوب: أبحث عن عقار','موجود: عقار متاح');
+  addNeed('lostForm','مطلوب: شيء مفقود','موجود: شيء وجدته');
+  // تغليف حقول النماذج في شبكة عمودين
+  document.querySelectorAll('.modal form').forEach(function(f){
+    if(f.dataset.pretty)return; f.dataset.pretty='1';
+    var kids=Array.prototype.slice.call(f.children);
+    for(var i=0;i<kids.length;i++){
+      var el=kids[i];
+      if(el.tagName==='LABEL'&&kids[i+1]&&/INPUT|SELECT|TEXTAREA/.test(kids[i+1].tagName)){
+        var w=document.createElement('div'); w.className='field'+(kids[i+1].tagName==='TEXTAREA'||kids[i+1].type==='file'?' full':'');
+        f.insertBefore(w,el); w.appendChild(el); w.appendChild(kids[i+1]); i++;
+      }
+    }
+  });
+  // صورة السيارة مضغوطة
+  var cf=document.getElementById('carPhotoFile');
+  if(cf)cf.addEventListener('change',function(){
+    var file=cf.files&&cf.files[0]; if(!file)return;
+    var img=new Image(), url=URL.createObjectURL(file);
+    img.onload=function(){
+      var c=document.createElement('canvas'), scale=Math.min(1,1000/Math.max(img.width,img.height));
+      c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      var q=.82,out=c.toDataURL('image/jpeg',q);
+      while(out.length>240000&&q>.35){q-=.1;out=c.toDataURL('image/jpeg',q);}
+      document.getElementById('carPhotoData').value=out;
+      var p=document.getElementById('carPhotoPreview'); p.src=out; p.style.display='block';
+      URL.revokeObjectURL(url);
+    };
+    img.src=url;
+  });
+  if(typeof bindForm==='function')bindForm('carForm','carMsg','cars');
+  if(typeof fillAreas==='function')fillAreas();
+  window.cars=[];
+  function needBadge(x){return x&&x.needType?'<span class="need-badge '+(x.needType==='مطلوب'?'want':'have')+'">'+escHtml(x.needType)+'</span>':'';}
+  window.renderCars=function(){
+    var list=document.getElementById('carsList'); if(!list)return; list.innerHTML='';
+    var arr=(window.cars||[]).slice();
+    document.getElementById('carsEmpty').style.display=arr.length?'none':'block';
+    arr.forEach(function(a){
+      var d=document.createElement('div'); d.className='service'; d.setAttribute('data-icon','🚗');
+      var specs=[a.year?'📅 '+a.year:'',a.condition||'',a.gear?'⚙️ '+a.gear:'',a.fuel?'⛽ '+a.fuel:'',a.mileage?'🛣️ '+a.mileage+' كم':'',a.bodyType||'',a.color?'🎨 '+a.color:'',a.engine?'🔩 '+a.engine:'',a.license?'🪪 رخصة حتى '+a.license:'',a.ownership||'',a.payment?'💳 '+a.payment:'',a.area?'📍 '+a.area:''].filter(Boolean).map(function(x){return '<span>'+escHtml(x)+'</span>';}).join('');
+      d.innerHTML=(a.image?"<img class='svc-photo' loading='lazy' src='"+escHtml(a.image)+"' alt='صورة السيارة'>":'')
+        +"<div class='svc-head'><div class='svc-logo' style='background:#2563eb'>🚗</div><div><span class='svc-cat' style='background:#2563eb'>سيارات</span>"+needBadge(a)
+        +"<h3 class='svc-name'>"+escHtml(((a.brand||'')+' '+(a.model||'')).trim()||'إعلان سيارة')+"</h3></div></div>"
+        +(specs?"<div class='car-specs'>"+specs+"</div>":'')
+        +(a.price?"<div class='car-price'>💰 "+escHtml(a.price)+" جنيه</div>":'')
+        +(a.description?"<div class='svc-meta'>"+escHtml(a.description)+"</div>":'')
+        +(a.phone?"<div class='svc-meta'>📞 <a href='tel:"+escHtml(a.phone)+"'>"+escHtml(a.phone)+"</a></div>":'')
+        +(typeof actionButtons==='function'?actionButtons('car',a._id,((a.brand||'')+' '+(a.model||'')).trim(),a.whatsapp||a.phone||''):'')
+        +(typeof commentPanel==='function'?commentPanel('car',a._id):'');
+      list.appendChild(d);
+    });
+  };
+  if(typeof dbReady!=='undefined'&&dbReady&&typeof db!=='undefined'&&db){
+    db.ref('cars').on('value',function(snap){var v=snap.val()||{}; window.cars=Object.keys(v).map(function(k){var o=v[k];o._id=k;return o;}).reverse(); renderCars();});
+  }
+  // شارة مطلوب/موجود في بطاقات الوظائف والمفقودات والعقارات المعروضة كنص
+  var obs=new MutationObserver(function(){
+    document.querySelectorAll('#jobList .service,#lostList .service').forEach(function(el){
+      if(el.dataset.needDone)return; el.dataset.needDone='1';
+    });
+  });
+})();
 </script>
 </body>
 </html>
