@@ -1215,6 +1215,11 @@ body .service .svc-actions,body .doc-card .svc-actions{background:linear-gradien
 body .service .print-action{margin-top:6px !important}
 body .service .svc-actions a,body .service .svc-actions button,body .doc-card .svc-actions a,body .doc-card .svc-actions button{flex:1 1 0 !important;background:linear-gradient(180deg,#dcfce7,#86efac) !important;color:#14532d !important;border-radius:999px !important;box-shadow:0 4px 0 #22c55e !important;font-weight:800 !important;white-space:nowrap !important}
 </style>
+<style>
+.under-search{display:flex !important;flex-wrap:nowrap !important;gap:5px !important;width:100%}
+.under-search button,.under-search a{flex:1 1 0 !important;font-size:12px !important;padding:7px 3px !important;white-space:nowrap !important;min-width:0}
+@media(max-width:760px){.under-search button,.under-search a{font-size:9.5px !important;padding:6px 1px !important}}
+</style>
 </head>
 <body>
 
@@ -1274,11 +1279,11 @@ body .service .svc-actions a,body .service .svc-actions button,body .doc-card .s
 <button class="btn" onclick="doSearch()">🔍 يلا بينا</button>
 </div>
 <div class="share-row under-search">
-<button class="btn-ghost" onclick="shareSearch()">🔗 مشاركة النتيجة</button>
-<button class="btn-ghost" onclick="shareWhatsApp()">💬 مشاركة واتساب</button>
-<a class="btn-ghost" href="#emergency">📞 أرقام الطوارئ</a>
-<a class="btn-ghost" href="#" onclick="openModal('serviceModal');return false">🛎️ أضف خدمتك مجانا</a><a class="btn-ghost" href="#cars-section">🚗 إعلانات السيارات</a>
-<a class="btn-ghost" href="#lost">🔍 مفقودات وموجودات</a>
+<button class="btn-ghost" onclick="shareSearch()">🔗 مشاركة</button>
+<button class="btn-ghost" onclick="shareWhatsApp()">💬 واتساب</button>
+<a class="btn-ghost" href="#emergency">📞 الطوارئ</a>
+<a class="btn-ghost" href="#" onclick="openModal('serviceModal');return false">🛎️ أضف خدمتك</a><a class="btn-ghost" href="#cars-section">🚗 السيارات</a>
+<a class="btn-ghost" href="#lost">🔍 مفقودات</a>
 <span id="shareMsg" style="color:#065f46;font-weight:700"></span>
 </div>
 <div class="stats">
