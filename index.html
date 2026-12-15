@@ -1270,6 +1270,14 @@ body .service .svc-actions,body .doc-card .svc-actions{background:linear-gradien
 .svc-meta{margin:2px 0 !important;line-height:1.55 !important}
 .service,.doc-card{padding:12px !important}
 </style>
+<style>
+.svc-head>div:last-child{flex:1 1 100% !important;width:100% !important}
+.service,.doc-card{display:flex !important;flex-direction:column !important}
+.service .svc-head,.doc-card .svc-head{order:1}
+.service .svc-actions,.doc-card .svc-actions{order:2}
+.service .svc-meta,.doc-card .svc-meta{order:3}
+.service .print-action,.doc-card .print-action{order:4}
+</style>
 </head>
 <body>
 
