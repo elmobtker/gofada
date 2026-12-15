@@ -1296,6 +1296,25 @@ body.dark .svc-meta{color:#e5e7eb !important}
 .svc-name{order:10}
 .rating-stars,.svc-rating{order:11;flex:1 1 100%;text-align:center}
 </style>
+<style>
+/* أزرار الخدمة في نهاية مربع العرض، صفان في شريط بيضاوي واحد رصاصي خفيف هادئ وأزرار بيج */
+.service .svc-actions,.doc-card .svc-actions{order:9 !important;margin-top:auto !important;background:linear-gradient(135deg,#f3f4f6,#e5e7eb) !important;outline-color:#d1d5db !important;border-radius:28px !important;flex-wrap:wrap !important;padding:8px !important}
+.service .svc-actions a,.service .svc-actions button,.doc-card .svc-actions a,.doc-card .svc-actions button{background:linear-gradient(180deg,#fef3c7,#f5e6c8) !important;color:#5b3a1a !important;box-shadow:0 3px 0 #d6c29a !important;flex:1 1 30% !important}
+.service .print-action,.doc-card .print-action{order:10 !important}
+</style>
+<style>
+.show-more-btn{display:block !important;width:fit-content !important;min-width:0 !important;margin:6px 0 10px auto !important;font-size:14px !important;padding:7px 16px !important}
+</style>
+<style>
+.search-guide{text-align:right !important}
+.search-guide>div{text-align:right !important}
+</style>
+<style>
+body .service .svc-actions,body .doc-card .svc-actions{background:linear-gradient(135deg,#f3f4f6,#e5e7eb) !important;border-radius:28px !important}
+body .service .svc-actions a,body .service .svc-actions button,body .doc-card .svc-actions a,body .doc-card .svc-actions button{background:linear-gradient(180deg,#fef3c7,#f5e6c8) !important;color:#5b3a1a !important;box-shadow:0 3px 0 #d6c29a !important}
+body .service .print-action,body .doc-card .print-action{background:linear-gradient(135deg,#f3f4f6,#e5e7eb) !important;border-radius:0 0 28px 28px !important;margin-top:-14px !important;padding:8px !important}
+body .service .print-action a,body .service .print-action button{background:linear-gradient(180deg,#fef3c7,#f5e6c8) !important;color:#5b3a1a !important}
+</style>
 </head>
 <body>
 
@@ -2846,7 +2865,7 @@ if(typeof dbReady!=="undefined"&&dbReady){
  function apply(){
   IDS.forEach(function(id){
    var box=document.getElementById(id); if(!box)return;
-   var cs=cards(box), btn=box.querySelector(':scope > .show-more-btn');
+   var cs=cards(box), btn=box.parentNode.querySelector(':scope > .show-more-btn');
    var showAll=expanded[id]||searching();
    cs.forEach(function(c,i){c.style.display=(!showAll&&i>=LIMIT)?'none':'';});
    box.querySelectorAll('h3').forEach(function(h){
@@ -2854,9 +2873,9 @@ if(typeof dbReady!=="undefined"&&dbReady){
     h.style.display=vis?'':'none'; if(g)g.style.display=vis?'':'none';
    });
    if(cs.length>LIMIT&&!searching()){
-    if(!btn){btn=document.createElement('button');btn.className='btn show-more-btn';btn.style.cssText='display:block;margin:14px auto;min-width:220px';
+    if(!btn){btn=document.createElement('button');btn.className='btn show-more-btn';btn.style.cssText='display:inline-block;margin:6px 0 10px auto;width:auto;min-width:0';
      btn.onclick=function(){expanded[id]=!expanded[id];apply();};
-     box.appendChild(btn);}
+     box.parentNode.insertBefore(btn,box);}
     btn.textContent=expanded[id]?'🙈 إخفاء وإظهار الأحدث فقط':'👁️ إظهار الكل ('+cs.length+')';
     btn.style.display='block';
    } else if(btn) btn.style.display='none';
