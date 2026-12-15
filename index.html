@@ -1244,6 +1244,18 @@ body .service .svc-actions a,body .service .svc-actions button,body .doc-card .s
 .svc-name{font-size:22px !important;font-weight:900 !important;color:#b91c1c !important;text-align:center !important;line-height:1.5 !important;margin:4px 0 8px !important}
 @media(max-width:760px){.svc-name{font-size:19px !important}}
 </style>
+<style>
+.svc-head{flex-wrap:wrap !important}
+.svc-name{display:block !important;width:100% !important;background:#fff !important;border:2px solid #b91c1c !important;border-radius:14px !important;padding:6px 10px !important;box-sizing:border-box}
+</style>
+<style>
+/* إظهار اسم المحل قسرا أعلى البطاقة */
+.svc-head{display:block !important;text-align:center !important}
+.svc-logo{margin:0 auto 8px !important}
+.svc-name{position:relative !important;z-index:5 !important;opacity:1 !important;visibility:visible !important;height:auto !important;overflow:visible !important}
+.service::before,.doc-card::before{z-index:0 !important;pointer-events:none !important}
+.service>*,.doc-card>*{position:relative;z-index:1}
+</style>
 </head>
 <body>
 
