@@ -4610,5 +4610,43 @@ body.dark .gf-six-actions a,body.dark .gf-six-actions button{background:#1f2937 
 })();
 </script>
 <!-- ===== نهاية تصحيح صلاح 2026-12-17 ===== -->
+
+<!-- ===== توسعة أزرار ونصوص ما تحت صورة قفادة 2026-12-17 ===== -->
+<style>
+.hero .search-row{display:flex !important;gap:10px !important;width:100% !important}
+.hero .search-row input{flex:1 1 auto !important;min-height:58px !important;font-size:19px !important;padding:12px 16px !important}
+.hero .search-row .btn{flex:0 1 190px !important;min-height:58px !important;font-size:20px !important;padding:12px 22px !important}
+.hero .share-row.under-search{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:10px !important;width:100% !important;margin:12px 0 !important}
+.hero .share-row.under-search .btn-ghost{display:flex !important;align-items:center !important;justify-content:center !important;min-height:54px !important;font-size:17.5px !important;font-weight:900 !important;padding:10px 8px !important;text-align:center !important}
+.hero .search-guide{padding:22px 24px !important;margin:16px 0 !important;width:100% !important;box-sizing:border-box !important}
+.hero .search-guide>div:first-child{font-size:25px !important;margin-bottom:12px !important;text-align:center !important}
+.hero .search-guide>div:last-child{font-size:19px !important;line-height:2.15 !important;text-align:justify !important;direction:rtl !important}
+.hero .stats{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(135px,1fr)) !important;gap:12px !important;width:100% !important;margin:16px 0 !important}
+.hero .stats>div{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:4px !important;padding:18px 10px !important;background:#fffdf6 !important;border:1px solid #eadfc6 !important;border-radius:18px !important;min-height:96px !important;box-sizing:border-box !important}
+body.dark .hero .stats>div{background:#1f2937 !important;border-color:#374151 !important}
+.hero .stats b{font-size:36px !important;line-height:1.15 !important;color:#166534 !important}
+body.dark .hero .stats b{color:#86efac !important}
+.hero .stats span{font-size:17.5px !important;font-weight:800 !important;text-align:center !important}
+.hero .stats .gf-visit-stat{display:flex !important}
+@media(max-width:640px){
+ .hero .share-row.under-search{grid-template-columns:repeat(2,1fr) !important}
+ .hero .search-guide{padding:18px 16px !important}
+ .hero .search-guide>div:first-child{font-size:22px !important}
+ .hero .search-guide>div:last-child{font-size:17.5px !important}
+ .hero .stats{grid-template-columns:repeat(2,1fr) !important}
+ .hero .stats b{font-size:32px !important}
+ .hero .search-row .btn{flex-basis:130px !important;font-size:18px !important}
+}
+</style>
+<script>
+(function(){
+ function showStats(){
+  document.querySelectorAll('.hero .stats>div').forEach(function(d){d.style.display='flex';});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showStats);else showStats();
+ setInterval(showStats,900);
+})();
+</script>
+<!-- ===== نهاية توسعة ما تحت صورة قفادة ===== -->
 </body>
 </html>
