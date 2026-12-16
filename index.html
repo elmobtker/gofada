@@ -4941,5 +4941,16 @@ html body #wisdomTheme,html body .add-menu>button{border-radius:8px !important}
  setInterval(fix,600);
 })();
 </script>
+
+<style>
+html body #wisdomTheme,html body .nav-pill{border-radius:6px !important}
+</style>
+<script>
+(function(){
+ function fix(){document.querySelectorAll('#wisdomTheme,.nav-pill').forEach(function(el){el.style.setProperty('border-radius','6px','important');});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setInterval(fix,600);
+})();
+</script>
 </body>
 </html>
