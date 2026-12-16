@@ -1685,7 +1685,7 @@ body .service .print-action,body .doc-card .print-action{margin-top:-18px !impor
 
 <footer>
 <b>Gofada</b> — دليل خدمات قرية قفادة، مركز مغاغة، المنيا<br>
-<div class="footer-links"><a href="#home">🏠 الرئيسية</a><a href="#services">🛎️ الخدمات</a><a href="#ads">📢 الإعلانات</a><a href="#tools">🧰 خدمات مفيدة</a><a href="#emergency">🚨 أرقام الطوارئ</a><a href="#ethics">🤝 أخلاقيات الاستخدام</a><a href="#contact">📩 اتصل بنا</a><a href="admin.html">🛡️ لوحة الإدارة</a></div>
+<div class="footer-links"><a href="#home">🏠 الرئيسية</a><a href="#services">🛎️ الخدمات</a><a href="#ads">📢 الإعلانات</a><a href="#tools">🧰 خدمات مفيدة</a><a href="#emergency">🚨 أرقام الطوارئ</a><a href="#ethics">🤝 أخلاقيات الاستخدام</a><a href="#contact">📩 اتصل بنا</a></div>
 ©2026 Gofada — كل الحقوق محفوظة | صنع بحب لأهل قفادة
 </footer>
 
@@ -4851,6 +4851,14 @@ html body .hero .share-row.under-search button,html body .hero .share-row.under-
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
  setInterval(fix,600);
+})();
+</script>
+
+<script>
+(function(){
+ function rm(){document.querySelectorAll('.footer-links a[href="admin.html"]').forEach(function(a){a.remove();});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rm);else rm();
+ setInterval(rm,800);
 })();
 </script>
 </body>
