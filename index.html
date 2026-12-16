@@ -4836,5 +4836,22 @@ body .cats-actions{display:grid !important;grid-template-columns:repeat(auto-fit
 }
 </style>
 <!-- ===== نهاية الأزرار غير الدائرية ===== -->
+
+<style>
+body #botBtn{border-radius:16px !important}
+body .chip,body .new-badge,body .svc-cat,body .cat-badge,body .badge{border-radius:10px !important}
+html body .hero .share-row.under-search button,html body .hero .share-row.under-search a{border-radius:14px !important}
+</style>
+<script>
+(function(){
+ function fix(){
+  document.querySelectorAll('#botBtn,.chip,.new-badge,.svc-cat,.hero .share-row.under-search button,.hero .share-row.under-search a').forEach(function(el){
+   el.style.setProperty('border-radius',el.id==='botBtn'?'16px':'14px','important');
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setInterval(fix,600);
+})();
+</script>
 </body>
 </html>
