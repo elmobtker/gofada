@@ -3942,6 +3942,32 @@ body.dark :focus-visible{outline-color:#fbbf24 !important}
 body.dark .gf-visit-pill{background:#14532d;color:#ecfdf5;border-color:#22c55e}
 .gf-visits-num{direction:ltr;unicode-bidi:plaintext;font-weight:900}
 @media(max-width:640px){.stats{flex-wrap:wrap !important}.stats>div{flex:1 1 30% !important;min-width:0 !important}.gf-visit-footer{justify-content:center;text-align:center}}
+/* إصلاح تباين حكمة اليوم وسطر الموقع ونصوص مشابهة 2026-12-16: خلفية كريمية قديمة بـ!important كانت تغطي الليلي ونص فاتح فوقها */
+html body:not(.dark) #wisdomFrame{background:linear-gradient(180deg,#fffdf4,#f3ecd7) !important;color:#1f2937 !important}
+html body:not(.dark) #wisdomFrame h2{color:#14532d !important}
+html body:not(.dark) #wisdomDate{color:#6b4e0e !important}
+html body:not(.dark) #wisdomHijri{color:#374151 !important;opacity:1 !important}
+html body:not(.dark) #wisdomFrame .wisdom-divider{color:#8a6408 !important}
+html body:not(.dark) #wisdomText{color:#1f2937 !important}
+html body:not(.dark) #wisdomSource{color:#374151 !important;opacity:1 !important}
+html body:not(.dark) #wisdomClose{color:#6b4e0e !important}
+html body.dark #wisdomFrame{background:linear-gradient(180deg,#1e3a2f,#16281f) !important;color:#ffffff !important;border-color:#f0d48a !important;outline-color:#2dd4bf !important}
+html body.dark #wisdomFrame h2{color:#f0d48a !important}
+html body.dark #wisdomDate{color:#f0d48a !important}
+html body.dark #wisdomHijri{color:#e7f0e9 !important;opacity:1 !important}
+html body.dark #wisdomFrame .wisdom-divider{color:#f0d48a !important}
+html body.dark #wisdomText{color:#ffffff !important}
+html body.dark #wisdomSource{color:#dbe7dc !important;opacity:1 !important}
+html body.dark #wisdomClose{color:#f0d48a !important}
+html body.dark #wisdomTheme{background:#14532d !important;color:#ecfdf5 !important}
+html body.dark .hero>div>p:first-child{color:#6ee7b7 !important}
+html body.dark #shareMsg{color:#7dd3d8 !important}
+html body.dark #nearMsg{color:#cbd5e1 !important}
+html body:not(.dark) #nearMsg{color:#475569 !important}
+html body.dark #contactMsg,html body.dark #serviceMsg,html body.dark #adMsg,html body.dark #propertyMsg,html body.dark #jobMsg,html body.dark #lostMsg,html body.dark #inquiryMsg,html body.dark #doctorMsg,html body.dark #carMsg{color:#5eead4 !important}
+html body.dark #bigClock{color:#a7f3d0 !important}
+html body.dark #prayer .prayer-time{color:#fca5a5 !important}
+html body.dark .ticker-move span{color:#fca5a5 !important}
 </style>
 <script id="align-colors-20261216-script">
 (function(){
