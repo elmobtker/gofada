@@ -4715,5 +4715,23 @@ body .smart-nav a,body .hero .share-row.under-search .btn-ghost{border-radius:99
 })();
 </script>
 <!-- ===== نهاية تنسيق صورة صلاح ===== -->
+
+<!-- ===== إعادة زر أدلة متخصصة مربوطاً بدليل الأطباء 2026-12-17 ===== -->
+<style>
+body .smart-nav{grid-template-columns:repeat(3,1fr) !important}
+body .smart-nav .dir-link{display:flex !important}
+@media(max-width:640px){body .smart-nav{grid-template-columns:1fr !important}}
+</style>
+<script>
+(function(){
+ function fix(){
+  var a=document.querySelector('.smart-nav .dir-link');
+  if(a){a.setAttribute('href','#doctors');a.style.setProperty('display','flex','important');}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setInterval(fix,500);
+})();
+</script>
+<!-- ===== نهاية إعادة زر أدلة متخصصة ===== -->
 </body>
 </html>
