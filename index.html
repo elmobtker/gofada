@@ -4806,5 +4806,35 @@ body .footer-links a{white-space:nowrap !important;font-size:16.5px !important;p
  setInterval(clean,600);
 })();
 </script>
+
+<!-- ===== أزرار غير دائرية موزعة على المساحة 2026-12-17 ===== -->
+<style>
+body button,body .btn,body .btn-ghost,body .btn2,body .icon-btn,body .add-btn,
+body .smart-nav a,body .footer-links a,body .feat-link,body .nav-pill a,body .nav-pill button,
+body .gf-six-actions a,body .gf-six-actions button,body .cta a,body .dir-link,body .cats-actions .btn{
+ border-radius:14px !important}
+body #toTop{border-radius:16px !important}
+body .gf-six-actions{grid-template-columns:repeat(3,1fr) !important}
+body .gf-six-actions a,body .gf-six-actions button{width:100% !important;height:100% !important}
+body .smart-nav{grid-template-columns:repeat(3,1fr) !important;width:100% !important}
+body .smart-nav a{width:100% !important}
+body .hero .share-row.under-search{grid-template-columns:repeat(2,1fr) !important;width:100% !important}
+body .hero .share-row.under-search>*{width:100% !important}
+body .footer-links{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr)) !important;width:100% !important;max-width:1200px !important}
+body .footer-links a{width:100% !important;display:flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important}
+body .nav-pill .btn-row{display:flex !important;flex-wrap:wrap !important;gap:8px !important;width:100% !important}
+body .nav-pill .btn-row>a,body .nav-pill .btn-row>button,body .nav-pill .btn-row>.add-menu{flex:1 1 140px !important}
+body .nav-pill .btn-row>a,body .nav-pill .btn-row>button{display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important}
+body .add-menu>button{width:100% !important;height:100% !important}
+body .feat-links{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr)) !important;gap:10px !important;width:100% !important}
+body .feat-link{display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;width:100% !important;box-sizing:border-box !important}
+body .cats-actions{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr)) !important;width:100% !important}
+@media(max-width:640px){
+ body .gf-six-actions{grid-template-columns:repeat(2,1fr) !important}
+ body .smart-nav{grid-template-columns:1fr !important}
+ body .footer-links{grid-template-columns:repeat(2,1fr) !important}
+}
+</style>
+<!-- ===== نهاية الأزرار غير الدائرية ===== -->
 </body>
 </html>
