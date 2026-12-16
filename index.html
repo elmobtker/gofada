@@ -4665,5 +4665,21 @@ body .svc-actions:empty{display:none !important}
 body .smart-nav a,body .hero .share-row.under-search .btn-ghost{background:#eef6ea !important;color:#14532d !important;border:1px solid #cfe3c8 !important}
 body.dark .smart-nav a,body.dark .hero .share-row.under-search .btn-ghost{background:#243447 !important;color:#d1fae5 !important;border:1px solid #3b556e !important}
 </style>
+
+<script>
+(function(){
+ function unify(){
+  var dark=document.body.classList.contains('dark');
+  document.querySelectorAll('.smart-nav a,.hero .share-row.under-search button,.hero .share-row.under-search a').forEach(function(el){
+   el.style.setProperty('background',dark?'#243447':'#eef6ea','important');
+   el.style.setProperty('color',dark?'#d1fae5':'#14532d','important');
+   el.style.setProperty('border','1px solid '+(dark?'#3b556e':'#cfe3c8'),'important');
+   el.style.setProperty('box-shadow','none','important');
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',unify);else unify();
+ setInterval(unify,700);
+})();
+</script>
 </body>
 </html>
