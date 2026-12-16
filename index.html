@@ -4861,5 +4861,41 @@ html body .hero .share-row.under-search button,html body .hero .share-row.under-
  setInterval(rm,800);
 })();
 </script>
+
+<!-- ===== مد منطقة الشرح والإحصاءات بعرض الصفحة 2026-12-17 ===== -->
+<style>
+body .hero{max-width:1400px !important;width:calc(100% - 24px) !important;margin-inline:auto !important}
+body .hero .gf-fullwidth{grid-column:1/-1 !important;width:100% !important;box-sizing:border-box !important}
+body .hero .share-row.under-search.gf-fullwidth{grid-template-columns:repeat(2,1fr) !important;gap:14px !important;margin:6px 0 0 !important}
+body .hero .share-row.under-search.gf-fullwidth .btn-ghost{min-height:66px !important;font-size:21px !important;font-weight:900 !important;padding:14px 10px !important}
+body .hero .search-guide.gf-fullwidth{padding:28px 34px !important;margin:0 !important}
+body .hero .search-guide.gf-fullwidth>div:first-child{font-size:32px !important}
+body .hero .search-guide.gf-fullwidth>div:last-child{font-size:22px !important;line-height:2.1 !important;font-weight:900 !important}
+body .hero .stats.gf-fullwidth{gap:14px !important;margin:0 !important}
+body .hero .stats.gf-fullwidth>div{min-height:112px !important;padding:22px 12px !important}
+body .hero .stats.gf-fullwidth b{font-size:44px !important}
+body .hero .stats.gf-fullwidth span{font-size:19px !important}
+@media(max-width:640px){
+ body .hero .search-guide.gf-fullwidth{padding:20px 16px !important}
+ body .hero .search-guide.gf-fullwidth>div:first-child{font-size:25px !important}
+ body .hero .search-guide.gf-fullwidth>div:last-child{font-size:18.5px !important}
+ body .hero .stats.gf-fullwidth b{font-size:36px !important}
+ body .hero .share-row.under-search.gf-fullwidth .btn-ghost{font-size:18px !important;min-height:58px !important}
+}
+</style>
+<script>
+(function(){
+ function widen(){
+  var hero=document.querySelector('.hero');if(!hero)return;
+  ['.share-row.under-search','.search-guide','.stats'].forEach(function(sel){
+   var el=hero.querySelector(sel);
+   if(el){el.classList.add('gf-fullwidth');hero.appendChild(el);}
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',widen);else widen();
+ setInterval(widen,1000);
+})();
+</script>
+<!-- ===== نهاية مد المنطقة بعرض الصفحة ===== -->
 </body>
 </html>
