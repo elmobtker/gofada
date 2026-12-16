@@ -4924,5 +4924,22 @@ body .hero .stats.gf-fullwidth span{font-size:19px !important}
  setInterval(fix,800);
 })();
 </script>
+
+<style>
+html body .title-tools>*,html body #clockChip,html body .gf-top-visits,
+html body .nav-pill,html body .nav-pill a,html body .nav-pill button,
+html body #wisdomTheme,html body .add-menu>button{border-radius:8px !important}
+</style>
+<script>
+(function(){
+ function fix(){
+  document.querySelectorAll('.title-tools>*,#clockChip,.gf-top-visits,.nav-pill,.nav-pill a,.nav-pill button,#wisdomTheme').forEach(function(el){
+   el.style.setProperty('border-radius','8px','important');
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setInterval(fix,600);
+})();
+</script>
 </body>
 </html>
