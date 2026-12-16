@@ -3278,6 +3278,12 @@ footer{padding:24px clamp(10px,3vw,24px) 104px !important;max-width:100%}
   parents.forEach(function(p){
    var kids=cs.filter(function(c){return c.parentNode===p;});
    var want=kids.slice().sort(function(a,b){
+    if(box.id==='list'){
+     var la=parseInt(((a.querySelector('[data-like]')||{}).textContent||'').replace(/[^0-9]/g,''),10)||0;
+     var lb=parseInt(((b.querySelector('[data-like]')||{}).textContent||'').replace(/[^0-9]/g,''),10)||0;
+     if(lb!==la)return lb-la;
+     return sorted?cardName(a).localeCompare(cardName(b),'ar'):(+a.dataset.origIdx)-(+b.dataset.origIdx);
+    }
     return sorted?cardName(a).localeCompare(cardName(b),'ar'):(+a.dataset.origIdx)-(+b.dataset.origIdx);
    });
    var same=want.every(function(c,i){return c===kids[i];});
@@ -3310,7 +3316,7 @@ footer{padding:24px clamp(10px,3vw,24px) 104px !important;max-width:100%}
      btn.style.cssText='display:block;margin:6px 0 10px auto;width:fit-content;max-width:100%;min-width:0;white-space:normal';
      btn.onclick=function(){expanded[id]=!expanded[id];if(expanded[id]&&searching())expandedSearch[id]=true;apply();};
      box.parentNode.insertBefore(btn,box);}
-    btn.textContent=expanded[id]?'🙈 إخفاء وإظهار الأحدث فقط':'👁️ إظهار الكل ('+match.length+') مرتبة أبجديا';
+    btn.textContent=expanded[id]?'🙈 إخفاء وإظهار الأحدث فقط':'👁️ إظهار الكل ('+match.length+') '+(id==='list'?'مرتبة بالإعجاب':'مرتبة أبجديا');
     btn.style.display='block';
    } else if(btn) btn.style.display='none';
   });
@@ -4574,7 +4580,7 @@ body.dark .gf-six-actions a,body.dark .gf-six-actions button{background:#1f2937 
   if(/اتصال/.test(t))return 'call';
   if(/واتساب/.test(t))return 'whatsapp';
   if(/التعليقات/.test(t))return 'comments';
-  if(/إعجاب/.test(t))return 'like';
+  if(/إعجاب|أعجبني/.test(t))return 'like';
   if(/مفضلة/.test(t))return 'fav';
   if(/^🔗 مشاركة$/.test(t)||t==='مشاركة')return 'share';
   return '';
@@ -4758,5 +4764,30 @@ body #toTop{background:linear-gradient(180deg,#dcfce7,#86efac) !important;color:
 })();
 </script>
 <!-- ===== نهاية تنسيق أسفل قفادة ===== -->
+
+<!-- ===== ضمان زر الإعجاب سادساً وترتيب الخدمات بالإعجاب 2026-12-17 ===== -->
+<script>
+(function(){
+ function ensureLike(){
+  document.querySelectorAll('#list .service').forEach(function(card){
+   var box=card.querySelector('.gf-six-actions'); if(!box)return;
+   if(box.querySelector('[data-like]'))return;
+   var c=card.querySelector('[data-comment-count]');
+   var id=c?String(c.getAttribute('data-comment-count')).replace(/^service_/,''):'';
+   if(!id)return;
+   var b=document.createElement('button');b.type='button';b.className='btn like-btn';
+   b.setAttribute('data-like',id);
+   b.textContent='🤍 إعجاب ('+((window.likes&&likes[id])||0)+')';
+   b.onclick=function(){if(typeof toggleLike==='function')toggleLike(id);};
+   var fav=box.querySelector('.fav-btn');
+   if(fav)box.insertBefore(b,fav);else box.appendChild(b);
+   if(typeof paintLikes==='function')paintLikes();
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensureLike);else ensureLike();
+ setInterval(ensureLike,900);
+})();
+</script>
+<!-- ===== نهاية ضمان زر الإعجاب ===== -->
 </body>
 </html>
