@@ -4910,5 +4910,19 @@ body .hero .stats.gf-fullwidth span{font-size:19px !important}
  setInterval(fix,800);
 })();
 </script>
+
+<script>
+(function(){
+ function fix(){
+  document.querySelectorAll('button,a,input,select,span,div').forEach(function(el){
+   if(el.tagName==='DIV'&&((el.textContent||'').trim().length>40||el.offsetHeight>64))return;
+   var r=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
+   if(r>18)el.style.setProperty('border-radius','12px','important');
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setInterval(fix,800);
+})();
+</script>
 </body>
 </html>
