@@ -4681,5 +4681,39 @@ body.dark .smart-nav a,body.dark .hero .share-row.under-search .btn-ghost{backgr
  setInterval(unify,700);
 })();
 </script>
+
+<!-- ===== تنسيق جزء ما تحت صورة قفادة كما في صورة صلاح 2026-12-17 ===== -->
+<style>
+.hero .search-guide{background:linear-gradient(180deg,#fffbeb,#fef3c7) !important;border:2px solid #f59e0b !important;border-radius:18px !important;box-shadow:0 6px 16px rgba(0,0,0,.08) !important;text-align:center !important}
+.hero .search-guide>div:first-child{color:#b91c1c !important;text-align:center !important}
+.hero .search-guide>div:last-child{color:#1f2937 !important;font-weight:800 !important;text-align:center !important}
+.hero .stats>div{background:#ffffff !important;border:1px solid #dbe4ee !important;border-radius:16px !important;box-shadow:0 2px 8px rgba(0,0,0,.05) !important}
+.hero .stats b{color:#166534 !important}
+.hero .stats span{color:#1f2937 !important}
+body .smart-nav a,body .hero .share-row.under-search .btn-ghost{border-radius:999px !important;min-height:54px !important;font-size:17.5px !important;font-weight:900 !important}
+</style>
+<script>
+(function(){
+ function paint(){
+  document.querySelectorAll('.smart-nav a').forEach(function(el){
+   var t=el.textContent;
+   var bg=/السيارات/.test(t)?'#1d4ed8':(/العقارات/.test(t)?'#ea580c':'#0f766e');
+   el.style.setProperty('background',bg,'important');
+   el.style.setProperty('color','#ffffff','important');
+   el.style.setProperty('border','none','important');
+   el.style.setProperty('box-shadow','0 4px 10px rgba(0,0,0,.15)','important');
+  });
+  document.querySelectorAll('.hero .share-row.under-search button,.hero .share-row.under-search a').forEach(function(el){
+   el.style.setProperty('background','linear-gradient(180deg,#dcfce7,#86efac)','important');
+   el.style.setProperty('color','#14532d','important');
+   el.style.setProperty('border','1px solid #4ade80','important');
+   el.style.setProperty('box-shadow','0 4px 10px rgba(0,0,0,.10)','important');
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
+ setInterval(paint,400);
+})();
+</script>
+<!-- ===== نهاية تنسيق صورة صلاح ===== -->
 </body>
 </html>
