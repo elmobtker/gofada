@@ -4789,5 +4789,22 @@ body #toTop{background:linear-gradient(180deg,#dcfce7,#86efac) !important;color:
 })();
 </script>
 <!-- ===== نهاية ضمان زر الإعجاب ===== -->
+
+<style>
+body .footer-links a{white-space:nowrap !important;font-size:16.5px !important;padding:11px 20px !important}
+@media(max-width:640px){body .footer-links a{font-size:15px !important;padding:10px 16px !important}}
+</style>
+<script>
+(function(){
+ function clean(){
+  document.querySelectorAll('.footer-links a').forEach(function(a){
+   var t=a.textContent.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/\s+/g,' ').trim();
+   if(t&&a.textContent!==t)a.textContent=t;
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();
+ setInterval(clean,600);
+})();
+</script>
 </body>
 </html>
