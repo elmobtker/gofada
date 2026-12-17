@@ -4963,5 +4963,64 @@ html body .top-frame{border-radius:18px !important;padding:16px 20px !important}
  setInterval(fix,600);
 })();
 </script>
+
+<!-- ===== هوية موحدة وشرح 3 سطور وأزرار متساوية بلا ارتعاش 2026-12-17 ===== -->
+<style>
+:root{--gf-ink:#17352b;--gf-green:#147a5a;--gf-teal:#0f766e;--gf-mint:#e7f4ec;--gf-cream:#fff8e6;--gf-sand:#f3e5c3;--gf-accent:#d97706;--gf-line:#cfe3d6}
+html body{background:linear-gradient(180deg,#eef6f1,#f8f3e6) !important;color:var(--gf-ink) !important}
+html body.dark{background:linear-gradient(180deg,#0b1f2a,#102a35) !important;color:#ecfdf5 !important}
+body section,body .panel,body .card{background:#fffdf7 !important;border-color:var(--gf-line) !important}
+body.dark section,body.dark .panel,body.dark .card{background:#12303d !important;border-color:#245266 !important}
+/* شرح البحث: عنوان ثم 3 سطور، كل بند سطر واحد */
+body .hero .search-guide.gf-fullwidth{padding:18px 22px !important;background:linear-gradient(180deg,#fffbeb,#fef3c7) !important;border:2px solid #f59e0b !important}
+body .hero .search-guide.gf-fullwidth>div:first-child{font-size:clamp(22px,2.2vw,30px) !important;margin-bottom:8px !important}
+body .hero .search-guide.gf-fullwidth>div:last-child{font-size:clamp(12px,1.28vw,18px) !important;line-height:2 !important;font-weight:800 !important;text-align:center !important}
+body .gf-guide-line{display:block;white-space:nowrap}
+@media(max-width:760px){
+ body .hero .search-guide.gf-fullwidth{padding:14px 12px !important}
+ body .hero .search-guide.gf-fullwidth>div:last-child{font-size:14.5px !important;line-height:1.9 !important}
+ body .gf-guide-line{white-space:normal}
+}
+/* إحصاءات أسفل الشرح متساوية الارتفاع */
+body .hero .stats.gf-fullwidth{display:grid !important;grid-template-columns:repeat(7,1fr) !important;align-items:stretch !important;gap:12px !important}
+body .hero .stats.gf-fullwidth>div{height:118px !important;min-height:118px !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;padding:14px 8px !important;box-sizing:border-box !important;background:#ffffff !important;border:1px solid var(--gf-line) !important}
+body .hero .stats.gf-fullwidth b{font-size:40px !important;line-height:1.1 !important;color:var(--gf-green) !important}
+body .hero .stats.gf-fullwidth span{font-size:16.5px !important;white-space:nowrap !important}
+@media(max-width:900px){body .hero .stats.gf-fullwidth{grid-template-columns:repeat(4,1fr) !important}}
+@media(max-width:560px){body .hero .stats.gf-fullwidth{grid-template-columns:repeat(2,1fr) !important}body .hero .stats.gf-fullwidth>div{height:104px !important;min-height:104px !important}}
+/* أزرار متساوية الارتفاع في كل مجموعة */
+body button,body .btn,body .btn2,body .btn-ghost,body .icon-btn,body .add-btn,body .feat-link,body .footer-links a,body .smart-nav a,body .gf-six-actions a,body .gf-six-actions button{
+ box-sizing:border-box !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;text-align:center !important}
+body .nav-pill .btn-row{align-items:stretch !important}
+body .nav-pill .btn-row>a,body .nav-pill .btn-row>button,body .add-menu>button{min-height:46px !important;height:100% !important}
+body .hero .share-row.under-search{align-items:stretch !important}
+body .hero .share-row.under-search .btn-ghost{min-height:60px !important;height:100% !important}
+body .smart-nav{align-items:stretch !important}body .smart-nav a{min-height:58px !important;height:100% !important}
+body .feat-links{align-items:stretch !important}body .feat-link{min-height:54px !important;height:100% !important}
+body .gf-six-actions{align-items:stretch !important}body .gf-six-actions a,body .gf-six-actions button{min-height:52px !important;height:100% !important}
+body .footer-links{align-items:stretch !important}body .footer-links a{min-height:52px !important;height:100% !important}
+body .cats-actions{align-items:stretch !important}body .cats-actions .btn{min-height:52px !important;height:100% !important;width:100% !important}
+/* إلغاء الارتعاش: لا حركة ولا اهتزاز عند المرور أو الضغط */
+body button,body a,body .btn,body .btn2,body .btn-ghost,body .icon-btn,body .add-btn,body .chip,body .cat-btn,body .service,body .doc-card,body .feat-link,body .footer-links a,body .smart-nav a,body .nav-pill a,body .nav-pill button{
+ animation:none !important;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,border-color .15s ease !important}
+body button:hover,body button:active,body a:hover,body a:active,body .btn:hover,body .btn:active,body .btn-ghost:hover,body .btn-ghost:active,body .icon-btn:hover,body .icon-btn:active,body .add-btn:hover,body .add-btn:active,body .chip:hover,body .cat-btn:hover,body .service:hover,body .doc-card:hover,body .feat-link:hover,body .footer-links a:hover,body .smart-nav a:hover,body .nav-pill a:hover,body .nav-pill a:active{
+ transform:none !important;scale:none !important;translate:none !important;rotate:none !important}
+</style>
+<script>
+(function(){
+ function lines(){
+  var box=document.querySelector('.search-guide>div:last-child');
+  if(!box||box.dataset.gfLines)return;
+  var parts=box.innerHTML.split(/<br\s*\/?>/i).map(function(x){return x.trim();}).filter(Boolean);
+  if(parts.length===3){
+   box.innerHTML=parts.map(function(x){return '<span class="gf-guide-line">'+x+'</span>';}).join('');
+   box.dataset.gfLines='1';
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lines);else lines();
+ setTimeout(lines,400);
+})();
+</script>
+<!-- ===== نهاية الهوية الموحدة ===== -->
 </body>
 </html>
