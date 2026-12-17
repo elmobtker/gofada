@@ -5113,5 +5113,70 @@ html body.dark .icon-btn,html body.dark .chip{background:#1f3a2d !important;colo
 html body.dark .gf-six-actions a,html body.dark .gf-six-actions button{background:#3a3220 !important;color:#fde68a !important;border-color:#8a6d2f !important}
 </style>
 <!-- ===== نهاية الأزرار الموسطة الواضحة ===== -->
+
+<!-- ===== خدمات هامة لأهالي قفادة وقطارات مغاغة 2026-12-17 ===== -->
+<style>
+#important-services .gf-imp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-items:stretch}
+#important-services .gf-imp{background:#fffdf7;border:1px solid #cfe3d6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box}
+body.dark #important-services .gf-imp{background:#12303d;border-color:#245266}
+#important-services .gf-imp h3{margin:0;color:#c62828;font-size:21px;text-align:center;line-height:1.5}
+#important-services .gf-imp .addr,#important-services .gf-imp .svc{text-align:center;line-height:1.85;font-weight:700}
+#important-services .gf-imp .phone{text-align:center;font-weight:900;font-size:18px;direction:ltr}
+#important-services .gf-imp .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;align-items:stretch}
+#important-services .gf-imp .acts a{min-height:50px;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;font-weight:900;text-decoration:none}
+#important-services .gf-imp .call{background:linear-gradient(180deg,#0f766e,#115e59);color:#fff}
+#important-services .gf-imp .wa{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff}
+#important-services .gf-imp .link{background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff;grid-column:1/-1}
+#important-services .gf-imp .none{text-align:center;font-weight:800;color:#8a6d2f;margin-top:auto;padding:12px 0}
+</style>
+<script>
+(function(){
+ var ITEMS=[
+  {n:'🚆 مواعيد قطارات مغاغة',a:'محطة قطارات مغاغة — خط القاهرة / الصعيد',s:'مواعيد القطارات من مغاغة وإليها محدثة على موقع قطارات مصر',link:'https://egy-trains.com/maghagha/cairo/',lt:'🚆 افتح مواعيد قطارات مغاغة'},
+  {n:'🏥 وحدة طب أسرة قفادة (مستشفى قفادة)',a:'قرية قفادة — مركز مغاغة — المنيا',s:'رعاية صحية أولية وتطعيمات ومتابعة حمل وتنظيم أسرة ومبادرات صحية',phone:'15335',pl:'الخط الساخن للمبادرات الصحية: 15335'},
+  {n:'🏥 مستشفى الدعوة الخيري بأبا البلد',a:'أبا البلد — أمام مجلس القرية بجوار العمارات السكنية — مركز مغاغة',s:'عيادات تخصصية خيرية واستقبال وطوارئ يوميا من 11 صباحا إلى 11 مساء، ومعمل وصيدلية وسونار ورسم قلب',none:'لم نجد رقما منشورا موثقا — الحجز والاستفسار من المستشفى نفسه'},
+  {n:'🏥 مستشفى مغاغة العام (المركزي)',a:'شارع المدارس — حي قليني — مغاغة — المنيا',s:'استقبال وطوارئ وغسيل كلى وحضانات أطفال مبتسرين وبنك دم وأشعة ومعامل وقسم حروق',phone:'0867550035',wa:'01271430356',wl:'واتساب الشكاوى'},
+  {n:'🏥 مستشفى حميات مغاغة',a:'نهاية شارع 26 يوليو — مغاغة — المنيا',s:'علاج الحميات والأمراض المعدية',phone:'0867550377'},
+  {n:'🏥 مستشفى المنيا الجامعي للنساء والتوليد والأطفال (سوزان مبارك سابقا)',a:'شارع عدنان المالكي — أرض سلطان — المنيا',s:'نساء وتوليد وأطفال وحضانات جامعية',none:'لم نجد رقما مباشرا موثقا منشورا لهذا المستشفى'},
+  {n:'🏥 مستشفى المنيا الجامعي الرئيسي',a:'طريق كورنيش النيل — أمام كلية الطب — جامعة المنيا',s:'استقبال وطوارئ وعيادات جامعية تخصصية طوال اليوم',phone:'0863840801'},
+  {n:'🏥 مستشفى أسيوط الجامعي الرئيسي',a:'داخل جامعة أسيوط — حي غرب — أسيوط',s:'مستشفيات جامعية تخصصية: رئيسي وأطفال وصحة مرأة ومسالك وكلى وقلب ومخ وأعصاب وراجحي للكبد',phone:'0882080228',phone2:'01007575069'},
+  {n:'🏛️ مجمع خدمات أبا البلد',a:'قرية أبا البلد — مركز مغاغة — المنيا',s:'سجل مدني وشهر عقاري وتموين وتضامن اجتماعي وبريد ومركز تكنولوجي وإدارة محلية في مكان واحد',none:'خدمات حكومية مجمعة لأهالي قفادة والقرى المجاورة'},
+  {n:'📮 مكتب بريد مغاغة',a:'شارع الجمهورية — مغاغة — الرقم البريدي 61691',s:'حوالات وبريد سريع وشباك شامل ودفاتر توفير — الأحد إلى الخميس 8 صباحا إلى 3 مساء',phone:'0867550016'},
+  {n:'🚑 أرقام الطوارئ',a:'في أي مكان داخل مصر',s:'الإسعاف 123 — الشرطة 122 — المطافئ 180',phone:'123',pl:'اتصال بالإسعاف: 123'}
+ ];
+ function build(){
+  if(document.getElementById('important-services'))return;
+  var anchor=document.getElementById('drivers')||document.getElementById('doctors');if(!anchor)return;
+  var sec=document.createElement('section');sec.className='card';sec.id='important-services';
+  sec.setAttribute('aria-label','خدمات هامة لأهالي قفادة');
+  sec.innerHTML='<h2>⭐ خدمات هامة لأهالي قفادة</h2>'
+   +'<p style="text-align:center;font-weight:800">قطارات ومستشفيات وخدمات حكومية يحتاجها أهل قفادة في مغاغة والمنيا وأسيوط — بالعناوين والتليفونات. تأكد بالاتصال قبل الذهاب لأن المواعيد والأرقام قد تتغير.</p>'
+   +'<div class="gf-imp-grid">'+ITEMS.map(function(x){
+     var acts='';
+     if(x.link)acts='<div class="acts"><a class="link" target="_blank" rel="noopener" href="'+x.link+'">'+x.lt+'</a></div>';
+     else if(x.phone){
+       acts='<div class="acts"><a class="call" href="tel:'+x.phone+'">📞 '+(x.pl||('اتصال: '+x.phone))+'</a>';
+       if(x.wa)acts+='<a class="wa" target="_blank" rel="noopener" href="https://wa.me/2'+x.wa+'">💬 '+(x.wl||'واتساب')+': '+x.wa+'</a>';
+       else if(x.phone2)acts+='<a class="wa" href="tel:'+x.phone2+'">📱 موبايل: '+x.phone2+'</a>';
+       acts+='</div>';
+     }else acts='<div class="none">'+x.none+'</div>';
+     return '<article class="gf-imp"><h3>'+x.n+'</h3><div class="addr">📍 '+x.a+'</div><div class="svc">'+x.s+'</div>'+acts+'</article>';
+   }).join('')+'</div>';
+  anchor.parentNode.insertBefore(sec,anchor);
+  var feat=document.querySelector('#featured-services .feat-links');
+  if(feat){
+   if(!feat.querySelector('a[href="https://egy-trains.com/maghagha/cairo/"]')){
+    var t=document.createElement('a');t.className='feat-link';t.href='https://egy-trains.com/maghagha/cairo/';t.target='_blank';t.rel='noopener';t.textContent='🚆 مواعيد قطارات مغاغة';feat.appendChild(t);
+   }
+   if(!feat.querySelector('a[href="#important-services"]')){
+    var a=document.createElement('a');a.className='feat-link';a.href='#important-services';a.textContent='🏥 مستشفيات وخدمات هامة';feat.appendChild(a);
+   }
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+ setTimeout(build,500);
+})();
+</script>
+<!-- ===== نهاية الخدمات الهامة ===== -->
 </body>
 </html>
