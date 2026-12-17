@@ -5065,7 +5065,7 @@ body.dark #drivers .gf-driver{background:#12303d;border-color:#245266}
   function render(){
    var q=(input.value||'').trim();
    var list=DRIVERS.filter(function(d){return !q||d[0].indexOf(q)>-1||d[2].indexOf(q)>-1||d[1].indexOf(q)>-1;});
-   var shown=(showAll||q)?list:list.slice(0,6);
+   var shown=(showAll||q)?list:list.slice(0,window.innerWidth>1100?8:(window.innerWidth>760?6:4));
    grid.innerHTML=shown.map(function(d){
     return '<article class="gf-driver"><h3>'+d[0]+'</h3><div class="job">'+d[1]+'</div><div class="note">'+NOTE+'</div>'
      +'<div class="phone">'+d[2]+'</div><div class="acts"><a class="call" href="tel:+2'+d[2]+'">📞 اتصال</a>'
@@ -5249,7 +5249,7 @@ body.dark #important-services .gf-imp .addr,body.dark #important-services .gf-im
   }
  }
  document.addEventListener('click',function(e){
-  var t=e.target.closest('button,a');if(!t)return;
+  var t=e.target.closest('button,a');if(!t||t.id==='gfImpToggle')return;
   var txt=(t.textContent||'').trim();
   var sec=t.closest('section,.card');if(!sec)return;
   var grid=sec.querySelector('.grid,.dir-grid,.re-grid,.gf-drivers-grid,.gf-imp-grid');if(!grid)return;
