@@ -833,5 +833,118 @@ pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 })();
 </script>
 <!-- /zoom-tools-2026-12-14 -->
+<!-- ===== تقرير الزوار بالدول والمناطق والأسماء 2026-12-17 ===== -->
+<style>
+#visitorReportCard .vr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+#visitorReportCard .vr-box{background:#fff;border:1px solid #bbf7d0;border-radius:14px;padding:10px 14px;text-align:center}
+#visitorReportCard .vr-box b{display:block;font-size:26px;color:#14532d;line-height:1.3}
+#visitorReportCard table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin:8px 0 16px}
+#visitorReportCard th,#visitorReportCard td{border:1px solid #e2e8f0;padding:7px 10px;text-align:right;font-size:15px}
+#visitorReportCard th{background:#dcfce7;color:#14532d}
+#visitorReportCard h3{margin:16px 0 4px}
+#visitorReportCard .vr-warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px 14px;font-weight:700;color:#92400e}
+@media(max-width:640px){#visitorReportCard th,#visitorReportCard td{font-size:13.5px;padding:6px}}
+</style>
+<script>
+(function(){
+ var started=false;
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ function arr(v){return v?Object.keys(v).map(function(k){var o=v[k];if(o&&typeof o==='object')o._id=k;return o;}):[];}
+ function tsOf(o){if(!o)return 0;if(typeof o.ts==='number')return o.ts;var d=Date.parse(o.createdAt||o.date||o.updatedAt||'');return isNaN(d)?0:d;}
+ function fmtDate(t){if(!t)return '—';try{return new Date(t).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});}catch(e){return new Date(t).toISOString();}}
+ function countBy(list,key){
+  var m={};
+  list.forEach(function(x){var v=String((x&&x[key])||'غير معروف').trim()||'غير معروف';m[v]=(m[v]||0)+1;});
+  return Object.keys(m).map(function(k){return{name:k,count:m[k]};}).sort(function(a,b){return b.count-a.count||a.name.localeCompare(b.name,'ar');});
+ }
+ function table(title,rows,col){
+  var h='<h3>'+esc(title)+'</h3>';
+  if(!rows.length)return h+'<p>لا بيانات مفصلة بعد.</p>';
+  h+='<table><tr><th>'+esc(col)+'</th><th>عدد الزيارات</th></tr>';
+  rows.forEach(function(r){h+='<tr><td>'+esc(r.name)+'</td><td>'+r.count+'</td></tr>';});
+  return h+'</table>';
+ }
+ function collectNames(data){
+  var out=[],seen={};
+  function add(name,source,t){
+   name=String(name||'').trim();
+   if(name.length<2)return;
+   var key=name+'|'+source;
+   if(seen[key]){if(t>seen[key].ts)seen[key].ts=t;return;}
+   var o={name:name,source:source,ts:t||0};seen[key]=o;out.push(o);
+  }
+  arr(data.visitorLog).forEach(function(v){add(v&&v.name,'سجل زيارة باسم مسجل',tsOf(v));});
+  arr(data.services).forEach(function(s){add(s&&s.owner,'صاحب خدمة: '+((s&&s.name)||''),tsOf(s));});
+  arr(data.ads).forEach(function(s){add(s&&s.owner,'معلن: '+((s&&s.title)||''),tsOf(s));});
+  arr(data.contacts).forEach(function(s){add(s&&s.name,'رسالة اتصل بنا',tsOf(s));});
+  arr(data.comments).forEach(function(s){add(s&&s.name,'تعليق',tsOf(s));});
+  arr(data.jobs).forEach(function(s){add(s&&(s.owner||s.name),'وظيفة: '+((s&&s.title)||''),tsOf(s));});
+  arr(data.inquiries).forEach(function(s){add(s&&(s.owner||s.name),'استفسار',tsOf(s));});
+  arr(data.lost).forEach(function(s){add(s&&(s.owner||s.name),'مفقودات وموجودات',tsOf(s));});
+  return out.sort(function(a,b){return b.ts-a.ts;});
+ }
+ function render(data,total){
+  var el=document.getElementById('visitorReportBody');if(!el)return;
+  var log=arr(data.visitorLog).sort(function(a,b){return tsOf(b)-tsOf(a);});
+  var first=log.length?tsOf(log[log.length-1]):0;
+  var names=collectNames(data);
+  var h='<div class="vr-grid">'
+   +'<div class="vr-box"><b>'+(typeof total==='number'?total:'—')+'</b>إجمالي عداد الزوار</div>'
+   +'<div class="vr-box"><b>'+log.length+'</b>زيارة مفصلة مسجلة</div>'
+   +'<div class="vr-box"><b>'+countBy(log,'country').length+'</b>دولة</div>'
+   +'<div class="vr-box"><b>'+names.length+'</b>اسم مسجل فعلا</div></div>';
+  h+='<p>التفصيل بالدول والمناطق يبدأ من تفعيل التسجيل'+(first?'، وأول زيارة مفصلة: <b>'+esc(fmtDate(first))+'</b>':'، ولم تصل زيارة مفصلة بعد')+'.</p>';
+  h+='<p class="vr-warn">تنبيه: الزائر المجهول لا يُعرف اسمه. الأسماء أدناه فقط لمن سجل اسمه فعلا في خدمة أو إعلان أو رسالة أو تعليق أو نموذج، ولا تُخترع دول أو مناطق أو أسماء؛ ما تعذر تحديده يظهر «غير معروف».</p>';
+  h+=table('🌍 الزوار بالدول',countBy(log,'country'),'الدولة');
+  h+=table('🗺️ الزوار بالمناطق / المحافظات',countBy(log,'region'),'المنطقة / المحافظة');
+  h+=table('🏙️ الزوار بالمدن',countBy(log,'city'),'المدينة');
+  h+='<h3>🕘 أحدث الزيارات المفصلة</h3>';
+  if(!log.length)h+='<p>لا زيارات مفصلة بعد.</p>';
+  else{
+   h+='<table><tr><th>الوقت</th><th>الدولة</th><th>المنطقة</th><th>المدينة</th><th>الجهاز</th><th>الاسم إن سُجل</th></tr>';
+   log.slice(0,30).forEach(function(v){
+    h+='<tr><td>'+esc(fmtDate(tsOf(v)))+'</td><td>'+esc(v.country||'غير معروف')+'</td><td>'+esc(v.region||'غير معروف')+'</td><td>'+esc(v.city||'غير معروف')+'</td><td>'+esc(v.device||'—')+'</td><td>'+esc(v.name||'مجهول')+'</td></tr>';
+   });
+   h+='</table>';
+  }
+  h+='<h3>👤 الأسماء المسجلة فعلا</h3>';
+  if(!names.length)h+='<p>لا أسماء مسجلة بعد.</p>';
+  else{
+   h+='<table><tr><th>الاسم</th><th>المصدر</th><th>التاريخ إن توفر</th></tr>';
+   names.slice(0,100).forEach(function(n){h+='<tr><td>'+esc(n.name)+'</td><td>'+esc(n.source)+'</td><td>'+esc(fmtDate(n.ts))+'</td></tr>';});
+   h+='</table>';
+  }
+  el.innerHTML=h;
+ }
+ function ensureCard(){
+  if(document.getElementById('visitorReportCard'))return true;
+  var panel=document.getElementById('panel');if(!panel)return false;
+  var card=document.createElement('div');card.className='card';card.id='visitorReportCard';
+  card.innerHTML='<h2>👁️ تقرير الزوار — بالدول والمناطق والأسماء</h2><div id="visitorReportBody">جار تحميل تقرير الزوار...</div>';
+  var stats=document.getElementById('statsBox');
+  var statsCard=stats?stats.closest('.card'):null;
+  if(statsCard&&statsCard.parentNode===panel)panel.insertBefore(card,statsCard.nextSibling);
+  else panel.insertBefore(card,panel.firstChild);
+  return true;
+ }
+ function start(){
+  if(started)return;
+  var panel=document.getElementById('panel');
+  if(!panel||panel.style.display==='none')return;
+  if(typeof db==='undefined'||!db||typeof dbReady==='undefined'||!dbReady)return;
+  ensureCard();started=true;
+  var data={},total=null;
+  function draw(){render(data,total);}
+  db.ref('stats/visits').on('value',function(s){var v=s.val();total=(typeof v==='number'&&isFinite(v))?v:null;draw();},function(){draw();});
+  ['visitorLog','services','ads','contacts','comments','jobs','inquiries','lost'].forEach(function(path){
+   db.ref(path).on('value',function(s){data[path]=s.val()||{};draw();},function(){data[path]={};draw();});
+  });
+ }
+ window.GofadaVisitorReport={countBy:countBy,collectNames:collectNames,render:render,ensureCard:ensureCard};
+ setInterval(start,700);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensureCard);else ensureCard();
+})();
+</script>
+<!-- ===== نهاية تقرير الزوار ===== -->
 </body>
 </html>

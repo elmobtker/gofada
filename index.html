@@ -5374,5 +5374,104 @@ body .svc-name,body .doc-name{color:var(--id-red) !important}
 html body .nav-pill a,html body .nav-pill button,html body .add-menu>button,html body .smart-nav a{background:linear-gradient(180deg,#0f766e,#115e59) !important;color:#fff !important;border:1px solid #0b4f4a !important}
 html body .nav-pill a *,html body .nav-pill button *{color:#fff !important}
 </style>
+<!-- ===== عداد زوار ثابت أعلى الشاشة + سجل زيارات بالدولة والمنطقة 2026-12-17 ===== -->
+<style>
+body{padding-top:46px !important}
+#gfFixedVisits{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:90;display:inline-flex;align-items:center;gap:7px;direction:rtl;background:linear-gradient(180deg,#14532d,#166534);color:#ecfdf5;border:1px solid #86efac;border-radius:12px;padding:5px 16px;font-weight:900;font-size:15px;line-height:1.5;box-shadow:0 4px 14px rgba(20,83,45,.35);max-width:94vw;white-space:nowrap}
+#gfFixedVisits .gf-visits-num{color:#fef08a;font-size:17px}
+body.dark #gfFixedVisits{background:linear-gradient(180deg,#052e22,#14532d);border-color:#4ade80}
+@media(max-width:640px){body{padding-top:42px !important}#gfFixedVisits{font-size:13.5px;padding:4px 12px;top:5px}}
+</style>
+<script>
+(function(){
+ var LOG_KEY='gofada_visitor_logged_20261217',NAME_KEY='gofada_visitor_name';
+ function isLocal(){var h=location.hostname;return location.protocol==='file:'||h==='localhost'||h==='127.0.0.1'||h==='::1'||h==='';}
+ function ensurePill(){
+  if(document.getElementById('gfFixedVisits'))return;
+  var cur=document.querySelector('.gf-visits-num');
+  var d=document.createElement('div');d.id='gfFixedVisits';d.setAttribute('dir','rtl');
+  d.setAttribute('aria-label','عدد زوار الموقع');
+  d.innerHTML='👁️ عدد الزوار <b class="gf-visits-num">'+(cur?cur.textContent:'—')+'</b>';
+  document.body.appendChild(d);
+ }
+ function deviceType(){
+  var ua=navigator.userAgent||'';
+  if(/iPad|Tablet/i.test(ua))return 'جهاز لوحي';
+  if(/Mobi|Android|iPhone/i.test(ua)||window.innerWidth<760)return 'هاتف';
+  return 'كمبيوتر';
+ }
+ function fetchJson(url,ms){
+  return new Promise(function(resolve){
+   var done=false;var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+   var t=setTimeout(function(){if(!done){done=true;if(ctl)try{ctl.abort();}catch(e){}resolve(null);}},ms);
+   fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!done){done=true;clearTimeout(t);resolve(j);}
+   }).catch(function(){if(!done){done=true;clearTimeout(t);resolve(null);}});
+  });
+ }
+ function geo(){
+  return fetchJson('https://ipwho.is/',3500).then(function(j){
+   if(j&&j.success!==false&&j.country)return{country:j.country,region:j.region||'غير معروف',city:j.city||'غير معروف',countryCode:j.country_code||''};
+   return fetchJson('https://ipapi.co/json/',3500).then(function(k){
+    if(k&&k.country_name)return{country:k.country_name,region:k.region||'غير معروف',city:k.city||'غير معروف',countryCode:k.country_code||''};
+    return{country:'غير معروف',region:'غير معروف',city:'غير معروف',countryCode:''};
+   });
+  });
+ }
+ function buildRecord(g){
+  var name='';try{name=(localStorage.getItem(NAME_KEY)||'').trim();}catch(e){}
+  return{ts:Date.now(),date:new Date().toISOString(),country:g.country||'غير معروف',region:g.region||'غير معروف',city:g.city||'غير معروف',countryCode:g.countryCode||'',lang:navigator.language||'',device:deviceType(),page:location.pathname,name:name};
+ }
+ function logVisit(dbObj){
+  if(isLocal())return Promise.resolve({ok:false,skipped:'local'});
+  try{if(sessionStorage.getItem(LOG_KEY)==='1')return Promise.resolve({ok:true,skipped:'session'});}catch(e){}
+  if(!dbObj||typeof dbObj.ref!=='function')return Promise.resolve({ok:false});
+  return geo().then(function(g){
+   var rec=buildRecord(g);
+   return dbObj.ref('visitorLog').push(rec).then(function(){
+    try{sessionStorage.setItem(LOG_KEY,'1');}catch(e){}
+    return{ok:true,record:rec};
+   });
+  }).catch(function(){return{ok:false};});
+ }
+ function saveName(n){
+  n=String(n||'').trim();
+  if(n.length>=2&&n.length<=80){try{localStorage.setItem(NAME_KEY,n);}catch(e){}}
+ }
+ function captureNames(){
+  document.addEventListener('submit',function(e){
+   var f=e.target;if(!f||!f.querySelector)return;
+   var owner=f.querySelector('input[name="owner"]');
+   if(owner&&owner.value.trim()){saveName(owner.value);return;}
+   if(f.id==='contactForm'){var nm=f.querySelector('input[name="name"]');if(nm)saveName(nm.value);}
+  },true);
+  document.addEventListener('click',function(e){
+   var b=e.target&&e.target.closest?e.target.closest('button'):null;
+   if(!b)return;
+   var oc=b.getAttribute('onclick')||'';
+   if(oc.indexOf('sendComment')===0){
+    var box=b.closest('.comment-form');var inp=box?box.querySelector('input[id^="cn_"]'):null;
+    if(inp)saveName(inp.value);
+   }else if(oc.indexOf('sendSiteComment')===0){
+    var s=document.getElementById('siteCommentName');if(s)saveName(s.value);
+   }
+  },true);
+ }
+ function init(){
+  ensurePill();captureNames();
+  if(window.__gofadaLogStarted)return;window.__gofadaLogStarted=true;
+  var tries=0;
+  (function attempt(){
+   var dbObj=(typeof db!=='undefined'?db:window.db);
+   var ready=(typeof dbReady!=='undefined'?dbReady:window.dbReady);
+   if(dbObj&&ready!==false)logVisit(dbObj);
+   else if(++tries<20)setTimeout(attempt,500);
+  })();
+ }
+ window.GofadaVisitorLog={logVisit:logVisit,buildRecord:buildRecord,geo:geo,saveName:saveName,isLocal:isLocal,LOG_KEY:LOG_KEY,NAME_KEY:NAME_KEY};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- ===== نهاية عداد الزوار الثابت وسجل الزيارات ===== -->
 </body>
 </html>
