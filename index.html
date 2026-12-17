@@ -4952,5 +4952,16 @@ html body #wisdomTheme,html body .nav-pill{border-radius:6px !important}
  setInterval(fix,600);
 })();
 </script>
+
+<style>
+html body .top-frame{border-radius:18px !important;padding:16px 20px !important}
+</style>
+<script>
+(function(){
+ function fix(){document.querySelectorAll('.top-frame').forEach(function(el){el.style.setProperty('border-radius','18px','important');});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setInterval(fix,600);
+})();
+</script>
 </body>
 </html>
