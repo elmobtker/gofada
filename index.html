@@ -5028,5 +5028,63 @@ html body .hero .search-guide.gf-fullwidth>div:last-child{font-size:clamp(11.5px
 html body .gf-guide-line{display:block !important;white-space:nowrap !important}
 @media(max-width:760px){html body .gf-guide-line{white-space:normal !important}html body .hero .search-guide.gf-fullwidth>div:last-child{font-size:14.5px !important}}
 </style>
+
+<!-- ===== دليل سواقين قفادة 2026-12-17 ===== -->
+<style>
+#drivers .gf-drivers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:stretch}
+#drivers .gf-driver{background:#fffdf7;border:1px solid #cfe3d6;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box}
+body.dark #drivers .gf-driver{background:#12303d;border-color:#245266}
+#drivers .gf-driver h3{margin:0;color:#c62828;font-size:22px;text-align:center}
+#drivers .gf-driver .job{text-align:center;font-weight:900;color:#147a5a}
+#drivers .gf-driver .note{text-align:center;line-height:1.8}
+#drivers .gf-driver .phone{text-align:center;font-weight:900;font-size:19px;direction:ltr}
+#drivers .gf-driver .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;align-items:stretch}
+#drivers .gf-driver .acts a{min-height:50px;height:100%;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:900;text-decoration:none}
+#drivers .gf-driver .call{background:linear-gradient(180deg,#d9f2e2,#a7e3bc);color:#14532d}
+#drivers .gf-driver .wa{background:linear-gradient(180deg,#c8f7d4,#86efac);color:#14532d}
+#drivers .gf-drivers-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:10px 0}
+#drivers .gf-drivers-tools input{flex:1 1 260px;min-height:50px;border-radius:12px;padding:8px 14px;font-size:17px}
+#drivers .gf-drivers-tools button{min-height:50px;border-radius:12px;padding:8px 20px;font-weight:900}
+</style>
+<script>
+(function(){
+ var DRIVERS=[["علي السيد موسى", "سائق سيارة أجرة", "01279534401"], ["عبدالله رجب شرتة", "سائق سيارة أجرة (سوزوكي)", "01286294340"], ["أحمد عبدالمنعم", "سائق سيارة أجرة", "01270704052"], ["أحمد حسن جمال", "سائق سيارة أجرة", "01275097061"], ["محمد سعد أبو الفتح", "سائق سيارة أجرة", "01275634626"], ["رضا النقراشي", "سائق سيارة أجرة", "01129424696"], ["رجب فتحي عطية", "سائق سيارة أجرة", "01210768991"], ["عبدالله جابر", "سائق سيارة أجرة", "01271449484"], ["حجاج سلامة", "سائق سيارة أجرة", "01220902611"], ["عبدالدايم راضي", "سائق سيارة أجرة", "01124646547"], ["عيد أنور شلقامي", "سائق سيارة أجرة", "01274331923"], ["رجب زيدان", "سائق سيارة أجرة", "01202426564"]];
+ var NOTE='الذهاب يوميا لمغاغة ومشاوير خاصة داخل المنيا';
+ function build(){
+  if(document.getElementById('drivers'))return;
+  var anchor=document.getElementById('doctors');if(!anchor)return;
+  var sec=document.createElement('section');sec.className='card';sec.id='drivers';
+  sec.setAttribute('aria-label','دليل سواقين قفادة');
+  sec.innerHTML='<h2>🚕 دليل سواقين قفادة</h2>'
+   +'<p style="text-align:center;font-weight:800">سواقين سيارات أجرة من قفادة — الذهاب يوميا لمغاغة ومشاوير خاصة داخل المنيا ('+DRIVERS.length+' سائقا)</p>'
+   +'<div class="gf-drivers-tools"><input id="gfDriverSearch" type="search" placeholder="ابحث باسم السائق أو رقم المحمول" aria-label="بحث في دليل سواقين قفادة">'
+   +'<button type="button" id="gfDriversToggle">إظهار الكل ('+DRIVERS.length+')</button></div>'
+   +'<div class="gf-drivers-grid" id="gfDriversGrid"></div>';
+  anchor.parentNode.insertBefore(sec,anchor);
+  var grid=sec.querySelector('#gfDriversGrid'),input=sec.querySelector('#gfDriverSearch'),toggle=sec.querySelector('#gfDriversToggle'),showAll=false;
+  function render(){
+   var q=(input.value||'').trim();
+   var list=DRIVERS.filter(function(d){return !q||d[0].indexOf(q)>-1||d[2].indexOf(q)>-1||d[1].indexOf(q)>-1;});
+   var shown=(showAll||q)?list:list.slice(0,6);
+   grid.innerHTML=shown.map(function(d){
+    return '<article class="gf-driver"><h3>'+d[0]+'</h3><div class="job">'+d[1]+'</div><div class="note">'+NOTE+'</div>'
+     +'<div class="phone">'+d[2]+'</div><div class="acts"><a class="call" href="tel:+2'+d[2]+'">📞 اتصال</a>'
+     +'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/2'+d[2]+'">💬 واتساب</a></div></article>';
+   }).join('')||'<p style="text-align:center;font-weight:800">لا توجد نتيجة مطابقة في دليل السواقين.</p>';
+   toggle.textContent=showAll?'إخفاء':'إظهار الكل ('+DRIVERS.length+')';
+  }
+  input.addEventListener('input',render);
+  toggle.addEventListener('click',function(){showAll=!showAll;render();});
+  render();
+  var feat=document.querySelector('#featured-services .feat-links');
+  if(feat&&!feat.querySelector('a[href="#drivers"]')){
+   var a=document.createElement('a');a.className='feat-link';a.href='#drivers';a.textContent='🚕 دليل سواقين قفادة';feat.appendChild(a);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+ setTimeout(build,500);
+})();
+</script>
+<!-- ===== نهاية دليل سواقين قفادة ===== -->
 </body>
 </html>
