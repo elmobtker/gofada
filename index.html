@@ -5495,7 +5495,7 @@ function build(){
  var sec=document.createElement('section');sec.className='card';sec.id='market';
  sec.innerHTML='<h2>🛒 السوق الأونلاين</h2>'
  +'<p style="text-align:center;font-weight:700">اشتري وبِع داخل منطقتك: اعرض منتجك مجانا بصورته وسعره، وتواصل المشتري معك مباشرة بالاتصال أو واتساب، والدفع والاستلام بينكما.</p>'
- +'<div style="text-align:center;margin:8px 0"><button class="btn" id="marketAddBtn">🛒 اعرض منتجك للبيع مجانا</button></div>'
+ +'<div style="text-align:center;margin:8px 0"><a class="btn" href="market.html" style="font-size:20px">🛒 ادخل السوق الأونلاين المستقل</a> <button class="btn" id="marketAddBtn">اعرض منتجك للبيع مجانا</button></div>'
  +'<div class="market-tools"><input id="marketSearch" type="search" placeholder="ابحث عن منتج...">'
  +'<select id="marketCat"><option value="">كل الأصناف</option>'+CATS.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select>'
  +'<select id="marketSort"><option value="new">الأحدث</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option></select>'
@@ -5505,7 +5505,7 @@ function build(){
  var cars=document.getElementById('cars-section');
  if(cars&&cars.parentNode)cars.parentNode.insertBefore(sec,cars.nextSibling);else document.body.appendChild(sec);
  var nav=document.querySelector('.btn-row');
- if(nav){var a=document.createElement('a');a.href='#market';a.textContent='🛒 السوق الأونلاين';nav.appendChild(a);}
+ if(nav){var a=document.createElement('a');a.href='market.html';a.textContent='🛒 السوق الأونلاين';nav.appendChild(a);}
  var modal=document.createElement('div');modal.className='modal';modal.id='marketModal';
  modal.innerHTML='<div class="box"><h3 style="text-align:center;color:#b91c1c">🛒 اعرض منتجك للبيع</h3>'
  +'<label>اسم المنتج *</label><input id="mkName" placeholder="مثال: عسل نحل طبيعي 1 كيلو">'
