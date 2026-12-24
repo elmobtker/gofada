@@ -4187,7 +4187,7 @@ function ensureCounterEls(){
  var stats=document.querySelector('.stats');
  if(stats&&document.createElement){
   var d=document.createElement('div');
-  d.className='gf-visit-stat';d.setAttribute('dir','rtl');
+  d.className='gf-visit-stat';d.style.setProperty('display','none','important');d.setAttribute('dir','rtl');
   d.innerHTML='<b class="gf-visits-num">—</b><span>👁️ زائر</span>';
   stats.appendChild(d);
  }
