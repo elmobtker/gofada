@@ -5622,5 +5622,22 @@ new MutationObserver(function(){if(!busy&&lang!=='ar'){busy=true;walk(document.b
 apply();
 })();
 </script>
+
+<style>
+/* إصلاح 2026-12-24: عداد واحد، لغة بجوار الساعة، شريط متحرك */
+#gfFixedVisits{display:none !important}
+.gf-visit-footer{display:none !important}
+body{padding-top:0 !important}
+#langBox{position:static !important;display:inline-flex;align-items:center;gap:4px;height:44px;min-height:44px;padding:0 12px !important;border:2px solid #0f766e !important;border-radius:12px !important;background:#ecfdf5 !important;box-shadow:none !important;font-size:15px}
+#langBox select{height:40px;font-size:15px}
+.title-tools{align-items:center !important}
+.ticker-move{animation:tick 45s linear infinite !important;animation-play-state:running !important;will-change:transform}
+.ticker:hover .ticker-move{animation-play-state:running !important}
+</style>
+<script>
+(function(){function place(){var lb=document.getElementById('langBox'),tools=document.querySelector('.title-tools'),clock=document.getElementById('clockChip');
+ if(lb&&tools&&lb.parentNode!==tools){if(clock&&clock.nextSibling)tools.insertBefore(lb,clock.nextSibling);else tools.appendChild(lb);}}
+ place();document.addEventListener('DOMContentLoaded',place);setTimeout(place,500);setTimeout(place,2000);})();
+</script>
 </body>
 </html>
