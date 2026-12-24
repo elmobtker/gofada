@@ -4401,7 +4401,7 @@ function initNav(){
  var nav=el('navPill'); if(!nav||nav.dataset.simplified)return; nav.dataset.simplified='1';
  var addItems=[['serviceModal','🛎️ أضف خدمة'],['adModal','📢 أضف إعلان'],['doctorModal','🩺 أضف طبيب'],['carModal','🚗 أضف إعلان سيارة'],['propertyModal','🏠 أضف إعلان عقار'],['jobModal','💼 أضف وظيفة'],['lostModal','🔍 أضف مفقودات'],['inquiryModal','❓ أضف استفسار']];
  var moreLinks=SITE==='gofada'
-  ? [['#services','🛎️ كل الخدمات'],['#cars-section','🚗 السيارات'],['#ads-section','📢 العروض والإعلانات'],['#lost','🔍 مفقودات'],['#jobs','💼 وظائف'],['#inquiry','❓ استفسارات'],['#prayer-section','🕌 مواقيت الصلاة'],['#tools','🧰 خدمات مفيدة'],['#ethics','🤝 أخلاقيات الاستخدام'],['#site-comments','💬 التعليقات'],['#contact','📩 اتصل بنا'],['add-service.mp4','🎬 كيف تضيف خدمتك'],['add-ad.mp4','🎬 كيف تضيف إعلانك']]
+  ? [['#emergency','📞 أرقام الطوارئ'],['#services','🛎️ كل الخدمات'],['#cars-section','🚗 السيارات'],['#ads-section','📢 العروض والإعلانات'],['#lost','🔍 مفقودات'],['#jobs','💼 وظائف'],['#inquiry','❓ استفسارات'],['#prayer-section','🕌 مواقيت الصلاة'],['#tools','🧰 خدمات مفيدة'],['#ethics','🤝 أخلاقيات الاستخدام'],['#site-comments','💬 التعليقات'],['#contact','📩 اتصل بنا'],['add-service.mp4','🎬 كيف تضيف خدمتك'],['add-ad.mp4','🎬 كيف تضيف إعلانك']]
   : [['#services','🛎️ كل الخدمات'],['#directories','📚 الأدلة المتخصصة (769)'],['#cars-section','🚗 السيارات'],['#realestate-section','🏠 العقارات'],['#ads-section','📢 العروض والإعلانات'],['#lost','🔍 مفقودات'],['#jobs','💼 وظائف'],['#inquiry','❓ استفسارات'],['#prayer-section','🕌 مواقيت الصلاة'],['#tools','🧰 خدمات مفيدة'],['#ethics','🤝 أخلاقيات الاستخدام'],['#site-comments','💬 التعليقات'],['#contact','📩 اتصل بنا']];
  nav.innerHTML=
   '<div class="nav-main">'
@@ -4409,7 +4409,7 @@ function initNav(){
   +'<a href="#services">🛎️ الخدمات</a>'
   +'<a href="#doctors">🩺 دليل الأطباء</a>'
   +'<a href="#featured-services">📻 إذاعة القرآن الكريم المصرية</a>'
-  +'<a href="#emergency">📞 أرقام الطوارئ</a>'
+  +'<a href="market.html">🛒 سوق قفادة الإلكتروني</a>'
   +'<span class="add-menu"><button type="button" id="addMenuBtn" aria-haspopup="true" aria-expanded="false">➕ أضف للدليل</button>'
   +'<span class="add-menu-list" id="addMenuList" hidden>'+addItems.map(function(x){return '<button type="button" data-add-modal="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</span></span>'
   +'<button type="button" id="simpleModeBtn" aria-pressed="false">🔎 وضع مبسّط لكبار السن</button>'
