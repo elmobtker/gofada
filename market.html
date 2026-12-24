@@ -8,7 +8,7 @@ header h1{margin:0;font-size:clamp(28px,6vw,52px)}header p{font-size:clamp(15px,
 .tools{display:flex;flex-wrap:wrap;gap:8px;background:#fff;padding:14px;border-radius:18px;box-shadow:0 4px 18px #0001;position:sticky;top:8px;z-index:5}
 .tools input{flex:2 1 220px}.tools select{flex:1 1 160px}
 input,select,textarea{width:100%;padding:12px;border:2px solid #b7d8c2;border-radius:12px;font:inherit;background:#fff}
-button,.btn{background:linear-gradient(#dcfce7,#86efac);color:#14532d;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button,.btn{background:linear-gradient(#dcfce7,#86efac);color:#14532d;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.cats button{background:#fff;border:2px solid #198754}.cats button.on{background:#198754;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .card{background:linear-gradient(160deg,#fff8e7,#eafff1);border:3px solid #d4af37;border-radius:20px;padding:16px;box-shadow:0 5px 20px #0002;display:flex;flex-direction:column;gap:8px}
@@ -101,7 +101,7 @@ function render(){var query=q.value.trim();
   +'<div>'+(o.length?'<b>عروض المشترين ('+o.length+') — الأعلى '+o[0].price+' جنيه</b>'+o.slice(0,5).map(function(v){return '<div>💰 '+esc(v.price)+' جنيه — '+esc(v.name)+(v.message?' — '+esc(v.message):'')+'</div>'}).join(''):'لا عروض بعد — كن أول من يقدم عرضا')+'</div>'
   +'<div class="actions"><a class="btn" href="tel:'+esc(x.phone)+'">📞 اتصال</a><a class="btn" href="'+wa+'" target="_blank">💬 اطلب واتساب</a><button onclick="offer(\''+x._id+'\',\''+esc(x.name).replace(/'/g,'')+'\')">💰 قدم عرضك</button></div></div>'}).join('')}
 </script>
-<style>#langBox{position:fixed;top:8px;inset-inline-end:8px;z-index:10000;background:#fff;border:3px solid #d4af37;border-radius:999px;padding:4px 10px;box-shadow:0 6px 20px #0004;font-weight:900}
+<style>#langBox{display:inline-flex;align-items:center;gap:6px;font-size:15px;position:fixed;top:8px;inset-inline-end:8px;z-index:10000;background:#fff;border:3px solid #d4af37;border-radius:10px;padding:4px 10px;box-shadow:0 6px 20px #0004;font-weight:900}
 #langBox select{border:0;background:transparent;font:inherit;font-weight:900;cursor:pointer}
 html[dir=ltr] body{text-align:left}html[dir=ltr] *{text-align:left}
 html[dir=ltr] h1,html[dir=ltr] h2,html[dir=ltr] h3,html[dir=ltr] .name,html[dir=ltr] .price{text-align:center}</style>
