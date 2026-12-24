@@ -4670,7 +4670,7 @@ body.dark .hero .stats>div{background:#1f2937 !important;border-color:#374151 !i
 .hero .stats b{font-size:36px !important;line-height:1.15 !important;color:#166534 !important}
 body.dark .hero .stats b{color:#86efac !important}
 .hero .stats span{font-size:17.5px !important;font-weight:800 !important;text-align:center !important}
-.hero .stats .gf-visit-stat{display:flex !important}
+.hero .stats .gf-visit-stat{display:none !important}
 @media(max-width:640px){
  .hero .share-row.under-search{grid-template-columns:repeat(2,1fr) !important}
  .hero .search-guide{padding:18px 16px !important}
@@ -4684,7 +4684,7 @@ body.dark .hero .stats b{color:#86efac !important}
 <script>
 (function(){
  function showStats(){
-  document.querySelectorAll('.hero .stats>div').forEach(function(d){d.style.display='flex';});
+  document.querySelectorAll('.hero .stats>div:not(.gf-visit-stat)').forEach(function(d){d.style.display='flex';});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showStats);else showStats();
  setInterval(showStats,900);
