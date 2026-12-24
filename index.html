@@ -5657,5 +5657,10 @@ body{padding-top:0 !important}
 @media(min-width:1100px){.top-in .nav-pill{flex:1 1 auto}}
 .nav-main{flex-wrap:wrap;justify-content:center}
 </style>
-<style>#langBox,#langBox select{font-size:12px !important}</style></body>
+<style>#langBox,#langBox select{font-size:12px !important}</style>
+<style>.title-row{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.title-row .nav-pill{width:auto !important;flex:1 1 auto;display:flex !important;flex-wrap:wrap;justify-content:center;gap:6px;background:transparent !important;box-shadow:none !important;padding:0 !important}
+#langBox{overflow:hidden}#langBox select{max-width:92px;background:transparent !important}</style>
+<script>(function(){function mv(){var n=document.getElementById('navPill'),t=document.querySelector('.title-row');if(n&&t&&n.parentNode!==t)t.appendChild(n);}mv();document.addEventListener('DOMContentLoaded',mv);setTimeout(mv,600);setTimeout(mv,2000);})();</script>
+</body>
 </html>
